@@ -37,6 +37,12 @@ Status: **Phase C — Discovery interview.** No site code yet.
   - Take the colours, not the reference's SaaS component style (pill buttons, icon circles, rounded fintech cards).
 - **D4 Typography (2026-12-10):** Clean modern sans + mono (option A). Provisional pair: **Geist** (UI/body/headlines) + **Geist Mono** (labels, dates, data). Self-hosted variable woff2, subset. Distinctiveness comes from scale and weight contrast, tight tracking on large headlines, and the mono detail layer — not from a novelty face. Fallback pair if Geist feels too "startup": IBM Plex Sans + Plex Mono.
 - **D4 Typography (2026-12-10):** Display + neutral body + mono layer. Headlines: Archivo (wide/expanded cuts, variable width axis). Body: Archivo at normal width. Labels/data/technical detail: JetBrains Mono (continuity with README badges). Self-hosted, subset woff2 files.
+- **D5 Hero signature — "signal acquisition" (2026-12-10):** User's own ASCII self-portrait (at his DJ decks) is the hero. Original treatment, not the reference's scatter physics:
+  - Boot: blue scan line sweeps down; rows lock in after brief glyph flicker; ~1.5 s, once.
+  - Desktop hover "focus lens": cells near cursor swap to denser glyphs and shift to signal blue. No scattering.
+  - Mobile: slow scan pass tied to scroll; no touch-drag. Separate lower-res (~70 col) portrait for small screens.
+  - Keep reduced-motion static render + accessible label. Render in JetBrains Mono.
 
 ## Open questions
-- Q5 Hero / signature interaction — user supplied own ASCII self-portrait (~148×78 chars, prototype canvas page with cursor-scatter physics). Art = keep. Behaviour: prototype's motion mirrors the reference's portrait effect almost exactly → proposed replacing with an original treatment (scan-in + cursor "focus lens"). Awaiting: approval of treatment, what the scene depicts, source photo availability (needed for a mobile-sized version).
+- Q6 Hero composition (layout of portrait, name, intro, telemetry strip) — asked 2026-12-10.
+- Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
