@@ -6,16 +6,21 @@ I'm fascinated by how technology can turn unconventional ideas into practical so
 Currently learning Python, HTML, CSS and SQL while experimenting with projects that challenge me to explore new technologies and build beyond what I already know.
 
 <p align="left">
-  <img alt="Python .py" src="docs/images/badge-python.svg?v=2">
-  <img alt="HTML .html" src="docs/images/badge-html.svg?v=2">
-  <img alt="CSS .css" src="docs/images/badge-css.svg?v=2">
-  <img alt="SQL .sql" src="docs/images/badge-sql.svg?v=2">
+  <a href="https://www.w3schools.com/python/"><img alt="Python .py" src="docs/images/badge-python.svg?v=3"></a>
+  <a href="https://www.w3schools.com/html/"><img alt="HTML .html" src="docs/images/badge-html.svg?v=3"></a>
+  <a href="https://www.w3schools.com/css/"><img alt="CSS .css" src="docs/images/badge-css.svg?v=3"></a>
+  <a href="https://www.w3schools.com/sql/"><img alt="SQL .sql" src="docs/images/badge-sql.svg?v=3"></a>
 </p>
 
 Outside of development, I'm into DJing, gaming, automotive technology and motorsport.
 
+<p align="left">
+  <img alt="DJing" src="docs/images/badge-djing.svg?v=3">
+  <img alt="Gaming" src="docs/images/badge-gaming.svg?v=3">
+</p>
+
 **Let's connect**
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/harshbachun/"><img alt="LinkedIn" src="docs/images/button-linkedin.svg?v=2"></a>
+  <a href="https://www.linkedin.com/in/harshbachun/"><img alt="LinkedIn" src="docs/images/button-linkedin.svg?v=3"></a>
 </p>
