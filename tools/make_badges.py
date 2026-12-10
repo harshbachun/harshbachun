@@ -14,6 +14,8 @@ Needs:
   - Verdana installed, so the label widths match what most viewers see
 
 Run:  python tools/make_badges.py
+Then bump the ?v=N on the image links in README.md, so the GitHub app
+(which caches images) fetches the new buttons.
 Regenerating changes only the embedded font bytes (a font timestamp) when
 nothing else changed: don't commit badges whose only diff is that.
 """

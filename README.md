@@ -6,10 +6,10 @@ I'm fascinated by how technology can turn unconventional ideas into practical so
 Currently learning Python, HTML, CSS and SQL while experimenting with projects that challenge me to explore new technologies and build beyond what I already know.
 
 <p align="left">
-  <img alt="Python .py" src="docs/images/badge-python.svg">
-  <img alt="HTML .html" src="docs/images/badge-html.svg">
-  <img alt="CSS .css" src="docs/images/badge-css.svg">
-  <img alt="SQL .sql" src="docs/images/badge-sql.svg">
+  <img alt="Python .py" src="docs/images/badge-python.svg?v=2">
+  <img alt="HTML .html" src="docs/images/badge-html.svg?v=2">
+  <img alt="CSS .css" src="docs/images/badge-css.svg?v=2">
+  <img alt="SQL .sql" src="docs/images/badge-sql.svg?v=2">
 </p>
 
 Outside of development, I'm into DJing, gaming, automotive technology and motorsport.
@@ -17,5 +17,5 @@ Outside of development, I'm into DJing, gaming, automotive technology and motors
 **Let's connect**
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/harshbachun/"><img alt="LinkedIn" src="docs/images/button-linkedin.svg"></a>
+  <a href="https://www.linkedin.com/in/harshbachun/"><img alt="LinkedIn" src="docs/images/button-linkedin.svg?v=2"></a>
 </p>
