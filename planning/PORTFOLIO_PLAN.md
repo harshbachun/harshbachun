@@ -28,6 +28,16 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - Structure: fixed `/home /about /experience /software /hardware /art` slash-nav; tabbed experience; project carousel; hardware cards → long-form "project log" pages; masonry art gallery; staggered fade-in via IntersectionObserver; reduced-motion respected.
 - Lesson: conventional, readable base + one or two signature interactions that express the person.
 
+## Project evaluation (2026-12-10, draft — awaiting user confirmation)
+| Project | Repo | State | Evidence | Verdict (proposed) |
+|---|---|---|---|---|
+| DeskMate — old Android phone → desk panel for Windows PC (PC stats, AI quota, Discord, VALORANT page, shortcuts) | `DeskMate` public, MIT | Released .exe, polished README, ~23k LOC C# + app | Strong screenshots (hero.png etc.) | **Feature** — most complete, shippable |
+| CodeDeck — tablet companion for VS Code (Python) | `codedeck-vscode` public | v0.1.1 early prototype, active, ~21k LOC TS, unit/integration tests | No screenshots yet | **Feature** — needs screenshots/short video; strong origin story (built around own uni module ICDT1201Y) |
+| DriveWell (Nissan March K13) — in-car launcher, parking intercom, learner records w/ Google Sheet sync | `Car-Interfaces` private (Obsidian vault) | Launcher on tablet; **not yet run on car screen**; Kotlin/Compose + web preview | Polished dashboard renders | **Feature as case study, no code link** — pending: permission from driving school, redact learner data, careful use of Nissan marks |
+| BPM Finder — tap-tempo web app | `bpm-finder` public | Small (Jul 2026), HTML/CSS/JS | — | **Lab/archive** entry — shows growth |
+| Academic Knowledge Engine | not found | ? | ? | Need location/state from user |
+- Honesty issue to settle: codebases are large and multi-language (C#, Kotlin, TS) vs stated learning stack → likely built with AI coding agents. Framing of the user's role must be explicit and truthful.
+
 ## Decisions
 - **D1 Personality (2026-12-10):** Lead with *ambition and craft* — "an early-career engineer who's clearly going places." Craft is shown through the site's own execution and honest project write-ups, never through claims or adjectives. Interests (agents, automotive, DJ) are supporting texture, not the headline.
 - **D2 Visual mood (2026-12-10):** Dark & technical (instrument panel / editor feel). Guard rails: must not read as the generic navy+glow dev template — restraint, no neon glows, precise type does the work.
@@ -46,5 +56,6 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **D7 Navigation — telemetry becomes the nav (2026-12-10):** After the hero, the telemetry bar docks to the top as a status bar: current section (`02 / WORK`), section links, thin blue scroll-progress line. Mobile: slim top bar + menu button → full-screen section index. Assumed structure: one-page home (hero → work → about → contact) + per-project pages (to confirm at architecture stage).
 
 ## Open questions
-- Project evaluation in progress (repos: codedeck-vscode, Car-Interfaces, DeskMate, bpm-finder).
+- Q8 Project shortlist + how to describe AI-assisted authorship — asked 2026-12-10.
+- Pending facts: DriveWell ownership/permission; Academic Knowledge Engine location; is "Smart Vehicle Prototype" = DriveWell?
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
