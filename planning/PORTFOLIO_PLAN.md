@@ -35,6 +35,7 @@ Status: **Phase C — Discovery interview.** No site code yet.
   - Base: neutral near-black graphite (~`#0B0B0C`/`#121212`), not navy. Navy shades (800–950: `#002966` `#001433` `#000E24`) only for occasional surfaces/emphasis.
   - Blue used sparingly as the signal colour. Contrast on near-black: 500 `#0066FF` ≈3.9–4.1:1 → large text, UI, fills only; 400 `#3385FF` ≈5.3:1 → minimum for links/small text; 200 `#99C2FF` for highlighted text.
   - Take the colours, not the reference's SaaS component style (pill buttons, icon circles, rounded fintech cards).
+- **D4 Typography (2026-12-10):** Clean modern sans + mono (option A). Provisional pair: **Geist** (UI/body/headlines) + **Geist Mono** (labels, dates, data). Self-hosted variable woff2, subset. Distinctiveness comes from scale and weight contrast, tight tracking on large headlines, and the mono detail layer — not from a novelty face. Fallback pair if Geist feels too "startup": IBM Plex Sans + Plex Mono.
 
 ## Open questions
-- Q4 Typography direction — asked 2026-12-10.
+- Q5 Hero / signature interaction — asked 2026-12-10.
