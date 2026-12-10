@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#121213"/>
+  <g stroke="#1d1e21" stroke-width="1"><line x1="0" y1="0" x2="0" y2="1000"/><line x1="80" y1="0" x2="80" y2="1000"/><line x1="160" y1="0" x2="160" y2="1000"/><line x1="240" y1="0" x2="240" y2="1000"/><line x1="320" y1="0" x2="320" y2="1000"/><line x1="400" y1="0" x2="400" y2="1000"/><line x1="480" y1="0" x2="480" y2="1000"/><line x1="560" y1="0" x2="560" y2="1000"/><line x1="640" y1="0" x2="640" y2="1000"/><line x1="720" y1="0" x2="720" y2="1000"/><line x1="800" y1="0" x2="800" y2="1000"/><line x1="880" y1="0" x2="880" y2="1000"/><line x1="960" y1="0" x2="960" y2="1000"/><line x1="1040" y1="0" x2="1040" y2="1000"/><line x1="1120" y1="0" x2="1120" y2="1000"/><line x1="1200" y1="0" x2="1200" y2="1000"/><line x1="1280" y1="0" x2="1280" y2="1000"/><line x1="1360" y1="0" x2="1360" y2="1000"/><line x1="1440" y1="0" x2="1440" y2="1000"/><line x1="1520" y1="0" x2="1520" y2="1000"/><line x1="1600" y1="0" x2="1600" y2="1000"/><line x1="0" y1="0" x2="1600" y2="0"/><line x1="0" y1="80" x2="1600" y2="80"/><line x1="0" y1="160" x2="1600" y2="160"/><line x1="0" y1="240" x2="1600" y2="240"/><line x1="0" y1="320" x2="1600" y2="320"/><line x1="0" y1="400" x2="1600" y2="400"/><line x1="0" y1="480" x2="1600" y2="480"/><line x1="0" y1="560" x2="1600" y2="560"/><line x1="0" y1="640" x2="1600" y2="640"/><line x1="0" y1="720" x2="1600" y2="720"/><line x1="0" y1="800" x2="1600" y2="800"/><line x1="0" y1="880" x2="1600" y2="880"/><line x1="0" y1="960" x2="1600" y2="960"/></g>
+  <g stroke="#3a3b40" stroke-width="2" fill="none">
+    <path d="M80 120V80h40M1520 80h40v40M1560 880v40h-40M120 920H80v-40"/>
+    <circle cx="1120" cy="500" r="260"/>
+    <circle cx="1120" cy="500" r="180" stroke-dasharray="6 10"/>
+    <path d="M820 500h600M1120 200v600"/>
+  </g>
+  <circle cx="1120" cy="500" r="8" fill="#0066ff"/>
+  <text x="120" y="560" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="300" font-weight="700" fill="#1f2024">07</text>
+  <text x="120" y="840" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#edebe6">SQL GARAGE</text>
+  <text x="120" y="890" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b6a66">DATABASE · DEMO VISUAL</text>
+</svg>

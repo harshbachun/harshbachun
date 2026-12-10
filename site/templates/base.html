@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{page_title}}</title>
+    <meta name="description" content="{{page_description}}" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{page_title}}" />
+    <meta property="og:description" content="{{page_description}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta name="twitter:card" content="summary" />
+    {{robots}}
+    <link rel="preload" href="{{root}}assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{root}}assets/css/tokens.css" />
+    <link rel="stylesheet" href="{{root}}assets/css/base.css" />
+    <link rel="stylesheet" href="{{root}}assets/css/layout.css" />
+    <link rel="stylesheet" href="{{root}}assets/css/components.css" />
+    <link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.classList.add("js");</script>
+    {{head_extra}}
+  </head>
+  <body data-page="{{page_kind}}">
+    <a class="skip-link label" href="#main">Skip to content</a>
+
+    <header class="statusbar" data-docked="{{bar_docked}}" aria-label="Site status and navigation">
+      <div class="wrap statusbar__inner">
+        <a class="statusbar__mark" href="{{root}}" aria-label="Harsh Bachun — home">HB</a>
+        <span class="statusbar__section label" data-statusbar-section>{{bar_section}}</span>
+        <nav class="statusbar__nav label" aria-label="Sections">
+          <ol>
+            {{nav_items}}
+          </ol>
+        </nav>
+        <span class="statusbar__time label" data-telemetry="time-short">{{tz_label}}</span>
+        <button class="statusbar__menu label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Index</button>
+      </div>
+      <div class="statusbar__progress" aria-hidden="true"></div>
+    </header>
+
+    <dialog class="menu" id="menu" aria-label="Section index">
+      <div class="wrap menu__inner">
+        <button class="menu__close label" type="button" data-menu-close>Close</button>
+        <ol class="menu__list">
+          {{menu_items}}
+        </ol>
+      </div>
+    </dialog>
+
+    <main id="main">
+{{main}}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap label">
+        <span>© {{year}} Harsh Bachun</span>
+        {{preview_note}}
+        <span>Hand-built: HTML, CSS, JavaScript. No frameworks.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="{{root}}assets/js/main.js"></script>
+  </body>
+</html>

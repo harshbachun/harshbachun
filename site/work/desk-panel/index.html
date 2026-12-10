@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desk Panel — Harsh Bachun</title>
+    <meta name="description" content="Turns an old phone into a status panel for a PC: system stats, media controls and shortcuts within reach." />
+    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/desk-panel/" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Desk Panel — Harsh Bachun" />
+    <meta property="og:description" content="Turns an old phone into a status panel for a PC: system stats, media controls and shortcuts within reach." />
+    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/desk-panel/" />
+    <meta name="twitter:card" content="summary" />
+    
+    <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.classList.add("js");</script>
+    
+  </head>
+  <body data-page="project">
+    <a class="skip-link label" href="#main">Skip to content</a>
+
+    <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
+      <div class="wrap statusbar__inner">
+        <a class="statusbar__mark" href="../../" aria-label="Harsh Bachun — home">HB</a>
+        <span class="statusbar__section label" data-statusbar-section>01 / Work / Desk Panel</span>
+        <nav class="statusbar__nav label" aria-label="Sections">
+          <ol>
+            <li><a href="../../#work" data-nav="work" aria-current="true">Work</a></li>
+            <li><a href="../../#lab" data-nav="lab">Lab</a></li>
+            <li><a href="../../#about" data-nav="about">About</a></li>
+            <li><a href="../../#contact" data-nav="contact">Contact</a></li>
+          </ol>
+        </nav>
+        <span class="statusbar__time label" data-telemetry="time-short">MRU</span>
+        <button class="statusbar__menu label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Index</button>
+      </div>
+      <div class="statusbar__progress" aria-hidden="true"></div>
+    </header>
+
+    <dialog class="menu" id="menu" aria-label="Section index">
+      <div class="wrap menu__inner">
+        <button class="menu__close label" type="button" data-menu-close>Close</button>
+        <ol class="menu__list">
+          <li><a href="../../#work" data-menu-link><span class="label">01</span>Work</a></li>
+          <li><a href="../../#lab" data-menu-link><span class="label">02</span>Lab</a></li>
+          <li><a href="../../#about" data-menu-link><span class="label">03</span>About</a></li>
+          <li><a href="../../#contact" data-menu-link><span class="label">04</span>Contact</a></li>
+        </ol>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <article>
+        <header class="project-head wrap">
+          <a class="project-head__back label" href="../../#work">← All work</a>
+          <div class="readout__meta label">
+            <span>03</span>
+            <span class="status status--shipped">SHIPPED</span>
+            <span>Tool</span>
+            <span>2026</span>
+          </div>
+          <h1 class="project-head__title">Desk Panel</h1>
+          <p class="project-head__summary">Turns an old phone into a status panel for a PC: system stats, media controls and shortcuts within reach.</p>
+        </header>
+
+        <div class="wrap">
+          <figure class="project-media">
+            <img src="../../assets/img/demo/desk-panel.svg" alt="Demo visual for Desk Panel" width="1600" height="1000" decoding="async" />
+          </figure>
+
+          <div class="project-body">
+            <div class="log">
+              <section class="log__block" aria-labelledby="problem">
+                <h2 class="label" id="problem">Problem</h2>
+                <p>An old phone in a drawer is a perfectly good second screen. Most PC monitoring tools want a whole monitor.</p>
+              </section>
+              <section class="log__block" aria-labelledby="role">
+                <h2 class="label" id="role">Role</h2>
+                <p>Solo project — product design, setup flow and release.</p>
+              </section>
+              <section class="log__block" aria-labelledby="decisions">
+                <h2 class="label" id="decisions">Key decisions</h2>
+                <ul><li>One download that sets up both the PC and the phone.</li><li>USB connection first: no network setup, no pairing codes.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="broke">
+                <h2 class="label" id="broke">What broke</h2>
+                <ul><li>Some phones dropped the USB connection when the screen turned off.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="next">
+                <h2 class="label" id="next">What's next</h2>
+                <ul><li>Custom pages built from a simple config file.</li></ul>
+              </section>
+            </div>
+
+            <dl class="spec" aria-label="Project specification">
+              <div class="spec__row"><dt class="label">Status</dt><dd>SHIPPED</dd></div>
+              <div class="spec__row"><dt class="label">Type</dt><dd>Tool</dd></div>
+              <div class="spec__row"><dt class="label">Year</dt><dd>2026</dd></div>
+              <div class="spec__row"><dt class="label">Built with</dt><dd>Android · Windows · USB</dd></div>
+              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun" rel="noopener" target="_blank">Repository ↗</a></dd></div>
+            </dl>
+          </div>
+
+          <a class="project-next" href="../../work/tap-tempo/">
+            <span class="label">Next project →</span>
+            <span class="project-next__title">Tap Tempo</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap label">
+        <span>© 2026 Harsh Bachun</span>
+        <span class="preview-note">Preview build · demo content</span>
+        <span>Hand-built: HTML, CSS, JavaScript. No frameworks.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.js"></script>
+  </body>
+</html>

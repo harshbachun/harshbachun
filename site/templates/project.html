@@ -1,0 +1,53 @@
+      <article>
+        <header class="project-head wrap">
+          <a class="project-head__back label" href="{{root}}#work">← All work</a>
+          <div class="readout__meta label">
+            <span>{{num}}</span>
+            <span class="status status--{{status_class}}">{{status}}</span>
+            <span>{{type}}</span>
+            <span>{{year}}</span>
+          </div>
+          <h1 class="project-head__title">{{title}}</h1>
+          <p class="project-head__summary">{{summary}}</p>
+        </header>
+
+        <div class="wrap">
+          <figure class="project-media">
+            <img src="{{root}}{{image}}" alt="{{image_alt}}" width="1600" height="1000" decoding="async" />
+          </figure>
+
+          <div class="project-body">
+            <div class="log">
+              <section class="log__block" aria-labelledby="problem">
+                <h2 class="label" id="problem">Problem</h2>
+                <p>{{problem}}</p>
+              </section>
+              <section class="log__block" aria-labelledby="role">
+                <h2 class="label" id="role">Role</h2>
+                <p>{{role}}</p>
+              </section>
+              <section class="log__block" aria-labelledby="decisions">
+                <h2 class="label" id="decisions">Key decisions</h2>
+                <ul>{{decisions}}</ul>
+              </section>
+              <section class="log__block" aria-labelledby="broke">
+                <h2 class="label" id="broke">What broke</h2>
+                <ul>{{broke}}</ul>
+              </section>
+              <section class="log__block" aria-labelledby="next">
+                <h2 class="label" id="next">What's next</h2>
+                <ul>{{next}}</ul>
+              </section>
+            </div>
+
+            <dl class="spec" aria-label="Project specification">
+{{spec_rows}}
+            </dl>
+          </div>
+
+          <a class="project-next" href="{{root}}work/{{next_slug}}/">
+            <span class="label">Next project →</span>
+            <span class="project-next__title">{{next_title}}</span>
+          </a>
+        </div>
+      </article>

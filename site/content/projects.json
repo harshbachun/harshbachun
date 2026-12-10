@@ -1,0 +1,143 @@
+{
+  "_note": "DEMO DATA. Replace with real projects before launch. 'featured': true puts a project in the Work section; all others appear in the Lab index.",
+  "projects": [
+    {
+      "slug": "relay",
+      "title": "Relay",
+      "featured": true,
+      "status": "PROTOTYPE",
+      "year": 2026,
+      "type": "AI agents",
+      "summary": "A small orchestrator that splits a task between specialised AI agents and shows every hand-off as it happens.",
+      "stack": ["Python", "LLM APIs", "SQLite"],
+      "links": { "code": "https://github.com/harshbachun", "demo": "" },
+      "problem": "Multi-agent demos usually hide the interesting part: who decided what, and why. I wanted to see the hand-offs.",
+      "role": "Solo project — product idea, architecture, prompts and the visual trace view.",
+      "decisions": [
+        "One coordinator agent, three narrow specialists, instead of one general agent.",
+        "Every message is stored in SQLite so a run can be replayed step by step.",
+        "Plain HTML trace view first; no front-end framework until it is needed."
+      ],
+      "broke": [
+        "Agents looped by politely handing the same task back and forth. Fixed with a hop limit.",
+        "Long runs blew the context window; summaries between steps now keep it small."
+      ],
+      "next": [
+        "Let a human approve or reject a hand-off mid-run.",
+        "Measure cost and time per run."
+      ]
+    },
+    {
+      "slug": "pit-wall",
+      "title": "Pit Wall",
+      "featured": true,
+      "status": "IN PROGRESS",
+      "year": 2026,
+      "type": "Automotive",
+      "summary": "A live telemetry dashboard for sim racing: speed, gear, tyre temperatures and lap deltas on a second screen.",
+      "stack": ["JavaScript", "Canvas", "WebSockets"],
+      "links": { "code": "https://github.com/harshbachun", "demo": "" },
+      "problem": "In-game HUDs are cluttered. Real pit walls separate what the driver needs now from what the engineer analyses later.",
+      "role": "Solo project — data pipeline, dashboard design and canvas rendering.",
+      "decisions": [
+        "Read the game's UDP telemetry once and fan it out over WebSockets.",
+        "Draw gauges on canvas so 60 updates a second stay smooth.",
+        "Night-mode first: the dashboard sits beside a dark game."
+      ],
+      "broke": [
+        "Packet bursts froze the page; updates are now batched per animation frame."
+      ],
+      "next": [
+        "Record a session and replay it lap by lap.",
+        "Try it on a phone mounted beside the wheel."
+      ]
+    },
+    {
+      "slug": "desk-panel",
+      "title": "Desk Panel",
+      "featured": true,
+      "status": "SHIPPED",
+      "year": 2026,
+      "type": "Tool",
+      "summary": "Turns an old phone into a status panel for a PC: system stats, media controls and shortcuts within reach.",
+      "stack": ["Android", "Windows", "USB"],
+      "links": { "code": "https://github.com/harshbachun", "demo": "" },
+      "problem": "An old phone in a drawer is a perfectly good second screen. Most PC monitoring tools want a whole monitor.",
+      "role": "Solo project — product design, setup flow and release.",
+      "decisions": [
+        "One download that sets up both the PC and the phone.",
+        "USB connection first: no network setup, no pairing codes."
+      ],
+      "broke": [
+        "Some phones dropped the USB connection when the screen turned off."
+      ],
+      "next": [
+        "Custom pages built from a simple config file."
+      ]
+    },
+    {
+      "slug": "tap-tempo",
+      "title": "Tap Tempo",
+      "featured": false,
+      "status": "SHIPPED",
+      "year": 2026,
+      "type": "Web",
+      "summary": "Tap along to a track and get its BPM. My first complete web app.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "links": { "code": "https://github.com/harshbachun", "demo": "" },
+      "problem": "Finding the tempo of a track quickly while preparing a DJ set.",
+      "role": "Solo project.",
+      "decisions": ["Average the last eight taps to smooth out human timing."],
+      "broke": ["Early versions counted double taps on phones."],
+      "next": ["Detect BPM from audio instead of taps."]
+    },
+    {
+      "slug": "keycap-badges",
+      "title": "Keycap Badges",
+      "featured": false,
+      "status": "SHIPPED",
+      "year": 2026,
+      "type": "Tool",
+      "summary": "A Python script that generates 3D push-button SVG badges for a GitHub profile.",
+      "stack": ["Python", "SVG"],
+      "links": { "code": "https://github.com/harshbachun/harshbachun", "demo": "" },
+      "problem": "Standard badges look flat and identical on every profile.",
+      "role": "Solo project.",
+      "decisions": ["Embed a subset of the font in each SVG so it renders the same everywhere."],
+      "broke": ["GitHub cached old images; versioned URLs fixed it."],
+      "next": ["More badge styles."]
+    },
+    {
+      "slug": "cache-lab",
+      "title": "Cache Lab",
+      "featured": false,
+      "status": "EXPERIMENT",
+      "year": 2026,
+      "type": "Hardware",
+      "summary": "An interactive visual of how a CPU cache hits and misses, built to understand a lecture.",
+      "stack": ["JavaScript", "SVG"],
+      "links": { "code": "", "demo": "" },
+      "problem": "Cache mapping is easier to see than to read about.",
+      "role": "Solo study project.",
+      "decisions": ["Step-by-step mode instead of continuous animation."],
+      "broke": ["Set-associative mode is still wrong for odd sizes."],
+      "next": ["Add write-back vs write-through."]
+    },
+    {
+      "slug": "sql-garage",
+      "title": "SQL Garage",
+      "featured": false,
+      "status": "IN PROGRESS",
+      "year": 2026,
+      "type": "Database",
+      "summary": "A practice database of cars, parts and service records for learning SQL joins.",
+      "stack": ["SQL", "SQLite"],
+      "links": { "code": "", "demo": "" },
+      "problem": "Textbook datasets are dull; car data keeps me practising.",
+      "role": "Solo learning project.",
+      "decisions": ["Normalise parts and services into separate tables."],
+      "broke": ["Duplicate service rows from a bad join."],
+      "next": ["Write ten progressively harder queries."]
+    }
+  ]
+}

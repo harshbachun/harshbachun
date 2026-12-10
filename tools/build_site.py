@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Build the portfolio's HTML pages from its content files.
+
+Reads  site/content/profile.json and site/content/projects.json
+and    site/templates/*.html
+Writes site/index.html, site/404.html, site/work/<slug>/index.html,
+       site/sitemap.xml and demo placeholder images in site/assets/img/demo/.
+
+Standard library only. Run from anywhere:
+    python3 tools/build_site.py
+"""
+
+import datetime as dt
+import html
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+TEMPLATES = SITE / "templates"
+CONTENT = SITE / "content"
+
+STATUSES = {"SHIPPED", "PROTOTYPE", "IN PROGRESS", "EXPERIMENT", "ARCHIVED"}
+SECTIONS = [("01", "Work", "work"), ("02", "Lab", "lab"), ("03", "About", "about"), ("04", "Contact", "contact")]
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def fill(template, values):
+    """Replace {{key}} placeholders. Values are inserted as given (escape first)."""
+
+    def sub(match):
+        key = match.group(1)
+        if key not in values:
+            raise KeyError(f"template placeholder '{key}' has no value")
+        return str(values[key])
+
+    return re.sub(r"\{\{(\w+)\}\}", sub, template)
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def slug_class(status):
+    return status.lower().replace(" ", "-")
+
+
+def last_commit_iso():
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cI"],
+            capture_output=True, text=True, check=True,
+        )
+        return out.stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def placeholder_svg(num, project):
+    """A schematic-style demo visual so layouts can be judged before real screenshots exist."""
+    lines = []
+    for x in range(0, 1601, 80):
+        lines.append(f'<line x1="{x}" y1="0" x2="{x}" y2="1000"/>')
+    for y in range(0, 1001, 80):
+        lines.append(f'<line x1="0" y1="{y}" x2="1600" y2="{y}"/>')
+    title = esc(project["title"]).upper()
+    kind = esc(project["type"]).upper()
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#121213"/>
+  <g stroke="#1d1e21" stroke-width="1">{''.join(lines)}</g>
+  <g stroke="#3a3b40" stroke-width="2" fill="none">
+    <path d="M80 120V80h40M1520 80h40v40M1560 880v40h-40M120 920H80v-40"/>
+    <circle cx="1120" cy="500" r="260"/>
+    <circle cx="1120" cy="500" r="180" stroke-dasharray="6 10"/>
+    <path d="M820 500h600M1120 200v600"/>
+  </g>
+  <circle cx="1120" cy="500" r="8" fill="#0066ff"/>
+  <text x="120" y="560" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="300" font-weight="700" fill="#1f2024">{num}</text>
+  <text x="120" y="840" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#edebe6">{title}</text>
+  <text x="120" y="890" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b6a66">{kind} · DEMO VISUAL</text>
+</svg>
+"""
+
+
+def favicon_svg():
+    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#0b0b0c"/>
+  <rect x="7" y="22" width="18" height="3" fill="#0066ff"/>
+  <text x="16" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#edebe6">HB</text>
+</svg>
+"""
+
+
+def placeholder_pdf(text):
+    """Minimal one-page PDF, used as the CV placeholder."""
+    stream = f"BT /F1 20 Tf 72 720 Td ({text}) Tj ET".encode("latin-1")
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for i, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    for off in offsets:
+        out += f"{off:010d} 00000 n \n".encode()
+    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(out)
+
+
+def nav_markup(root, current=None):
+    nav, menu = [], []
+    for num, name, anchor in SECTIONS:
+        current_attr = ' aria-current="true"' if current == anchor else ""
+        nav.append(f'<li><a href="{root}#{anchor}" data-nav="{anchor}"{current_attr}>{name}</a></li>')
+        menu.append(f'<li><a href="{root}#{anchor}" data-menu-link><span class="label">{num}</span>{name}</a></li>')
+    return "\n            ".join(nav), "\n          ".join(menu)
+
+
+def page(base, profile, *, root, title, description, canonical, kind, main,
+         bar_docked, bar_section, current=None, robots="", head_extra=""):
+    nav_items, menu_items = nav_markup(root, current)
+    preview = ""
+    if profile.get("preview_build"):
+        preview = '<span class="preview-note">Preview build · demo content</span>'
+    return fill(base, {
+        "page_title": esc(title),
+        "page_description": esc(description),
+        "canonical": esc(canonical),
+        "robots": robots,
+        "root": root,
+        "head_extra": head_extra,
+        "page_kind": kind,
+        "bar_docked": bar_docked,
+        "bar_section": esc(bar_section),
+        "nav_items": nav_items,
+        "menu_items": menu_items,
+        "tz_label": esc(profile["telemetry"]["tz_label"]),
+        "main": main,
+        "year": dt.date.today().year,
+        "preview_note": preview,
+    })
+
+
+def build():
+    profile = json.loads(read(CONTENT / "profile.json"))
+    projects = json.loads(read(CONTENT / "projects.json"))["projects"]
+    base = read(TEMPLATES / "base.html")
+    site_url = profile["site_url"].rstrip("/") + "/"
+    site_path = urlparse(site_url).path or "/"
+
+    for p in projects:
+        if p["status"] not in STATUSES:
+            raise ValueError(f"{p['slug']}: unknown status {p['status']!r}")
+
+    # Assets that the build owns
+    demo_dir = SITE / "assets" / "img" / "demo"
+    if demo_dir.exists():
+        shutil.rmtree(demo_dir)
+    demo_dir.mkdir(parents=True)
+    for i, p in enumerate(projects, 1):
+        p["num"] = f"{i:02d}"
+        if not p.get("image"):
+            (demo_dir / f"{p['slug']}.svg").write_text(placeholder_svg(p["num"], p), encoding="utf-8")
+            p["image"] = f"assets/img/demo/{p['slug']}.svg"
+            p["image_alt"] = f"Demo visual for {p['title']}"
+    (SITE / "assets" / "img" / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
+    cv_path = SITE / profile["contact"]["cv"]
+    if not cv_path.exists():
+        cv_path.parent.mkdir(parents=True, exist_ok=True)
+        cv_path.write_bytes(placeholder_pdf("Harsh Bachun - CV placeholder"))
+
+    featured = [p for p in projects if p.get("featured")]
+    lab = [p for p in projects if not p.get("featured")]
+
+    # Work readout panels
+    work_items = []
+    for p in featured:
+        stack = "".join(f"<li>{esc(s)}</li>" for s in p["stack"])
+        work_items.append(f"""            <article class="readout" aria-labelledby="w-{p['slug']}">
+              <a class="readout__media" href="work/{p['slug']}/" tabindex="-1" aria-hidden="true">
+                <img src="{p['image']}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              </a>
+              <div class="readout__body">
+                <p class="readout__meta label"><span>{p['num']}</span><span class="status status--{slug_class(p['status'])}">{esc(p['status'])}</span><span>{esc(p['type'])}</span><span>{p['year']}</span></p>
+                <h3 class="readout__title" id="w-{p['slug']}">{esc(p['title'])}</h3>
+                <p class="readout__summary">{esc(p['summary'])}</p>
+                <ul class="readout__stack label" aria-label="Built with">{stack}</ul>
+                <a class="readout__link label" href="work/{p['slug']}/">Open log →<span class="visually-hidden"> for {esc(p['title'])}</span></a>
+              </div>
+            </article>""")
+
+    # Lab index rows
+    lab_items = []
+    for p in lab:
+        lab_items.append(f"""              <li>
+                <a class="lab__row" href="work/{p['slug']}/" data-preview-img="{p['image']}" data-preview-caption="{esc(p['summary'])}">
+                  <span class="lab__num label">{p['num']}</span>
+                  <span class="lab__title">{esc(p['title'])}</span>
+                  <span class="lab__meta"><span class="lab__type label">{esc(p['type'])}</span><span class="lab__year label">{p['year']}</span></span>
+                  <span class="lab__status"><span class="status status--{slug_class(p['status'])} label">{esc(p['status'])}</span></span>
+                </a>
+              </li>""")
+
+    about = profile["about"]
+    about_paragraphs = "\n".join(f"              <p>{esc(t)}</p>" for t in about["paragraphs"])
+    about_readout = "\n".join(
+        f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
+        for k, v in about["readout"]
+    )
+
+    commit_iso = last_commit_iso()
+    commit_date = dt.datetime.fromisoformat(commit_iso).strftime("%d %b").upper()
+    contact = profile["contact"]
+    tel = profile["telemetry"]
+
+    def art(name):
+        return esc(read(SITE / "assets" / "art" / name).rstrip("\n"))
+
+    home_main = fill(read(TEMPLATES / "home.html"), {
+        "portrait_label": esc(profile["portrait_label"]),
+        "portrait_desktop": art("portrait-desktop.txt"),
+        "portrait_mobile": art("portrait-mobile.txt"),
+        "intro": esc(profile["intro"]),
+        "tz_label": esc(tel["tz_label"]),
+        "commit_iso": esc(commit_iso),
+        "commit_fallback": esc(commit_date),
+        "learning": esc(tel["learning"]),
+        "building": esc(tel["building"]),
+        "work_items": "\n".join(work_items),
+        "lab_items": "\n".join(lab_items),
+        "lab_first_image": lab[0]["image"] if lab else "",
+        "lab_first_summary": esc(lab[0]["summary"]) if lab else "",
+        "about_paragraphs": about_paragraphs,
+        "about_readout": about_readout,
+        "contact_invite": esc(contact["invite"]),
+        "email": esc(contact["email"]),
+        "linkedin": esc(contact["linkedin"]),
+        "linkedin_label": esc(contact["linkedin"].replace("https://www.", "").rstrip("/")),
+        "github": esc(contact["github"]),
+        "github_label": esc(contact["github"].replace("https://", "").rstrip("/")),
+        "cv": esc(contact["cv"]),
+    })
+    telemetry_meta = (
+        f'<meta name="hb:github-user" content="{esc(tel["github_user"])}" />'
+        f'<meta name="hb:timezone" content="{esc(tel["timezone"])}" />'
+    )
+    index_html = page(
+        base, profile, root="", title=profile["title"], description=profile["description"],
+        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 / Signal",
+        head_extra=telemetry_meta,
+    )
+    (SITE / "index.html").write_text(index_html, encoding="utf-8")
+
+    # Project pages
+    work_dir = SITE / "work"
+    if work_dir.exists():
+        shutil.rmtree(work_dir)
+    project_tpl = read(TEMPLATES / "project.html")
+    for i, p in enumerate(projects):
+        nxt = projects[(i + 1) % len(projects)]
+        root = "../../"
+        links = p.get("links", {})
+        spec = [("Status", esc(p["status"])), ("Type", esc(p["type"])), ("Year", p["year"]),
+                ("Built with", " · ".join(esc(s) for s in p["stack"]))]
+        if links.get("code"):
+            spec.append(("Code", f'<a href="{esc(links["code"])}" rel="noopener" target="_blank">Repository ↗</a>'))
+        if links.get("demo"):
+            spec.append(("Demo", f'<a href="{esc(links["demo"])}" rel="noopener" target="_blank">Live demo ↗</a>'))
+        main = fill(project_tpl, {
+            "root": root,
+            "num": p["num"],
+            "status": esc(p["status"]),
+            "status_class": slug_class(p["status"]),
+            "type": esc(p["type"]),
+            "year": p["year"],
+            "title": esc(p["title"]),
+            "summary": esc(p["summary"]),
+            "image": p["image"],
+            "image_alt": esc(p.get("image_alt", "")),
+            "problem": esc(p["problem"]),
+            "role": esc(p["role"]),
+            "decisions": "".join(f"<li>{esc(x)}</li>" for x in p["decisions"]),
+            "broke": "".join(f"<li>{esc(x)}</li>" for x in p["broke"]),
+            "next": "".join(f"<li>{esc(x)}</li>" for x in p["next"]),
+            "spec_rows": "\n".join(
+                f'              <div class="spec__row"><dt class="label">{k}</dt><dd>{v}</dd></div>' for k, v in spec
+            ),
+            "next_slug": nxt["slug"],
+            "next_title": esc(nxt["title"]),
+        })
+        out = work_dir / p["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        section = "01 / Work" if p.get("featured") else "02 / Lab"
+        out.write_text(page(
+            base, profile, root=root, title=f"{p['title']} — Harsh Bachun", description=p["summary"],
+            canonical=f"{site_url}work/{p['slug']}/", kind="project", main=main, bar_docked="true",
+            bar_section=f"{section} / {p['title']}", current="work" if p.get("featured") else "lab",
+        ), encoding="utf-8")
+
+    # 404 (served at any path, so links use the site's absolute path)
+    (SITE / "404.html").write_text(page(
+        base, profile, root=site_path, title="No signal — Harsh Bachun", description="Page not found.",
+        canonical=site_url, kind="404", main=fill(read(TEMPLATES / "404.html"), {"root": site_path}),
+        bar_docked="true", bar_section="-- / No signal", robots='<meta name="robots" content="noindex" />',
+    ), encoding="utf-8")
+
+    # Sitemap
+    urls = [site_url] + [f"{site_url}work/{p['slug']}/" for p in projects]
+    today = dt.date.today().isoformat()
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n", encoding="utf-8")
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")
+
+    print(f"Built {1 + len(projects)} pages + 404 ({len(featured)} featured, {len(lab)} lab).")
+
+
+if __name__ == "__main__":
+    build()

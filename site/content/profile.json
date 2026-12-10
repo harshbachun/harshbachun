@@ -1,0 +1,36 @@
+{
+  "name": "Harsh Bachun",
+  "site_url": "https://harshbachun.github.io/harshbachun/",
+  "title": "Harsh Bachun — Software engineering student",
+  "description": "Harsh Bachun is a software engineering student at the University of Mauritius, building toward AI agents and automotive software.",
+  "preview_build": true,
+  "intro": "Software engineering student at the University of Mauritius. Building toward AI agents and automotive software.",
+  "portrait_label": "ASCII-art self-portrait of Harsh at his DJ decks, drawn in text characters.",
+  "telemetry": {
+    "timezone": "Indian/Mauritius",
+    "tz_label": "MRU",
+    "github_user": "harshbachun",
+    "learning": "SQL",
+    "building": "This portfolio"
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a software engineering student who likes turning unconventional ideas into things that actually run. Right now that means learning the fundamentals properly while building tools I want to use myself.",
+      "I'm most drawn to AI agents — systems where specialised parts hand work to each other — and to software that lives inside cars. Away from the screen I DJ, follow motorsport and play more games than I should."
+    ],
+    "readout": [
+      ["Based in", "Mauritius"],
+      ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
+      ["Learning", "Python · HTML · CSS · SQL"],
+      ["Drawn to", "AI agents · automation · automotive software"],
+      ["Off-screen", "DJing · motorsport · gaming"]
+    ]
+  },
+  "contact": {
+    "invite": "Building something, hiring for an internship, or just curious? Open a channel.",
+    "email": "hello@example.com",
+    "linkedin": "https://www.linkedin.com/in/harshbachun/",
+    "github": "https://github.com/harshbachun",
+    "cv": "assets/cv/harsh-bachun-cv.pdf"
+  }
+}

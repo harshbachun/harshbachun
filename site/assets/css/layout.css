@@ -1,0 +1,60 @@
+/* Layout: page wrapper, sections, section headers, footer. */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--s-9) var(--s-10);
+  border-top: 1px solid var(--line);
+}
+
+.section__head {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-8);
+}
+
+.section__index {
+  color: var(--signal-text);
+}
+
+.section__title {
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  font-stretch: var(--wide);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.section__lede {
+  max-width: 38rem;
+  color: var(--text-dim);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--s-6);
+  color: var(--text-faint);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+}
+
+@media (min-width: 64rem) {
+  .section__head {
+    grid-template-columns: 12rem 1fr;
+    align-items: baseline;
+  }
+
+  .section__lede {
+    grid-column: 2;
+  }
+}

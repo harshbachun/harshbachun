@@ -1,7 +1,9 @@
 # Portfolio — Planning Log
 
 Living record of decisions for the Harsh Bachun portfolio (harshbachun/harshbachun).
-Status: **Phase F — Implementation spec drafted (`IMPLEMENTATION_SPEC.md`), awaiting approval.** No site code yet.
+Status: **Working prototype built (milestones 1–5, demo content). Not launched** — no Pages workflow, nothing on `main`.
+
+Preview locally: `python3 tools/build_site.py`, then serve the repo's parent folder so the site sits at `/harshbachun/` (e.g. symlink `site` → `serve/harshbachun`, `python3 -m http.server` in `serve`). Edit content in `site/content/*.json`, never the generated HTML.
 
 ## Fixed constraints
 - Static site, GitHub Pages, no backend. HTML/CSS/JS first; any library must justify itself.
@@ -71,5 +73,6 @@ Status: **Phase F — Implementation spec drafted (`IMPLEMENTATION_SPEC.md`), aw
 - **Project pages:** problem · role · decisions · what broke · next + spec panel.
 
 ## Open questions
-- Q14 Approve implementation spec — asked 2026-12-10.
+- Q14 Prototype review feedback — asked 2026-12-10.
+- Prototype deviations from spec: copy-to-clipboard + Lab preview live in `main.js` (no separate files); scroll-linked mobile scan pass dropped (D11 minimal motion); OG image, Pages workflow, axe scan deferred to milestones 6–7. Fonts total ~130 KB (spec budget 120 KB) — subset further in milestone 6.
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
