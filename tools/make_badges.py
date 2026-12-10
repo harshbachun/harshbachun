@@ -14,8 +14,9 @@ Needs:
   - Verdana installed, so the label widths match what most viewers see
 
 Run:  python tools/make_badges.py
-Then bump the ?v=N on the image links in README.md, so the GitHub app
-(which caches images) fetches the new buttons.
+The GitHub app caches README images by URL. If it keeps showing an old
+button, bump the ?v=N on its link in README.md; if that is not enough,
+give the file a new name.
 Regenerating changes only the embedded font bytes (a font timestamp) when
 nothing else changed: don't commit badges whose only diff is that.
 """
@@ -47,7 +48,7 @@ BUTTONS = [
     ("badge-sql",        "SQL",      ".sql",             "#555",    "#00758f", "#083d4a", "small", "database"),
     ("badge-djing",      "",         "DJing",            "#000",    "#262626", "#52525b", "large", "pioneerdj"),
     ("badge-gaming",     "",         "Gaming",           "#0c1824", "#ff4655", "#8b1e2b", "large", "valorant"),
-    ("button-linkedin",  "",         "LinkedIn",         "#555",    "#0a66c2", "#0b3a6e", "large", "linkedin"),
+    ("linkedin-button",  "",         "LinkedIn",         "#555",    "#0a66c2", "#0b3a6e", "large", "linkedin"),
 ]
 STAGGER = 0.3  # seconds between buttons
 
