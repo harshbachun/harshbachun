@@ -15,7 +15,7 @@ Currently learning Python, HTML, CSS and SQL while experimenting with projects t
 Outside of development, I'm into DJing, gaming, automotive technology and motorsport.
 
 <p align="left">
-  <img alt="DJing" src="docs/images/badge-djing.svg?v=3">
+  <img alt="DJing" src="docs/images/badge-djing.svg?v=4">
   <img alt="Gaming" src="docs/images/badge-gaming.svg?v=3">
 </p>
 
