@@ -76,6 +76,7 @@ ICONS = {
 
 ICON_BOX = {"valorant": 32}  # default 24
 ICON_W = {"pioneerdj": 27.4 / 24}  # width / height, for icons that are not square
+ICON_H = {"linkedin": 25}  # px height overrides (the square "in" logo reads small at font + 5)
 ICON_TALL = {"pioneerdj", "valorant"}  # drawn face - 14 tall (logos with fine detail), not font + 5
 
 
@@ -151,7 +152,7 @@ def build(btn, label_w, delay, jbm):
     font, face_h, inner, outer = SIZES[size]
     rest, hover = 0.2 * font, 0.33 * font
     # icon is font+5 high, then a 5px gap before the label (none when there is no label)
-    icon_h = (face_h - 14 if icon in ICON_TALL else font + 5) if icon else 0
+    icon_h = (ICON_H.get(icon) or (face_h - 14 if icon in ICON_TALL else font + 5)) if icon else 0
     icon_dw = icon_h * ICON_W.get(icon, 1)
     icon_w = (icon_dw + 5 if label else icon_dw) if icon else 0
     label_w = label_w if label else 0
