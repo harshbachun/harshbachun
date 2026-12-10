@@ -29,7 +29,7 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - Lesson: conventional, readable base + one or two signature interactions that express the person.
 
 ## Decisions
-_(none yet)_
+- **D1 Personality (2026-12-10):** Lead with *ambition and craft* — "an early-career engineer who's clearly going places." Craft is shown through the site's own execution and honest project write-ups, never through claims or adjectives. Interests (agents, automotive, DJ) are supporting texture, not the headline.
 
 ## Open questions
-- Q1 Website personality / primary identity lead — asked 2026-12-10.
+- Q2 Visual mood (light/dark, editorial vs technical) — asked 2026-12-10.
