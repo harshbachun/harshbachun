@@ -36,6 +36,7 @@ Status: **Phase C — Discovery interview.** No site code yet.
   - Blue used sparingly as the signal colour. Contrast on near-black: 500 `#0066FF` ≈3.9–4.1:1 → large text, UI, fills only; 400 `#3385FF` ≈5.3:1 → minimum for links/small text; 200 `#99C2FF` for highlighted text.
   - Take the colours, not the reference's SaaS component style (pill buttons, icon circles, rounded fintech cards).
 - **D4 Typography (2026-12-10):** Clean modern sans + mono (option A). Provisional pair: **Geist** (UI/body/headlines) + **Geist Mono** (labels, dates, data). Self-hosted variable woff2, subset. Distinctiveness comes from scale and weight contrast, tight tracking on large headlines, and the mono detail layer — not from a novelty face. Fallback pair if Geist feels too "startup": IBM Plex Sans + Plex Mono.
+- **D4 Typography (2026-12-10):** Display + neutral body + mono layer. Headlines: Archivo (wide/expanded cuts, variable width axis). Body: Archivo at normal width. Labels/data/technical detail: JetBrains Mono (continuity with README badges). Self-hosted, subset woff2 files.
 
 ## Open questions
 - Q5 Hero / signature interaction — asked 2026-12-10.
