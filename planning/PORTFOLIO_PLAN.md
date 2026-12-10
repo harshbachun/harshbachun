@@ -56,7 +56,8 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **D7 Navigation — telemetry becomes the nav (2026-12-10):** After the hero, the telemetry bar docks to the top as a status bar: current section (`02 / WORK`), section links, thin blue scroll-progress line. Mobile: slim top bar + menu button → full-screen section index. Assumed structure: one-page home (hero → work → about → contact) + per-project pages (to confirm at architecture stage).
 - **D8 Project content (2026-12-10):** Build with **demo/placeholder project data** for now. Real projects (including personal, non-academic ones) are added later, so the project system must be data-driven and easy to extend. The evaluation table above is reference only, not the final selection. Deferred: final shortlist, AI-assisted authorship framing, DriveWell permission, Academic Knowledge Engine.
 - **D9 Project presentation — hybrid (2026-12-10):** Top 2–3 projects as large "readout" panels; all others in a spec-sheet **Lab** index (number, title, type, year, status; hover preview on desktop; row → project page). Status labels (default set): `SHIPPED`, `PROTOTYPE`, `IN PROGRESS`, `EXPERIMENT` (+ optional `ARCHIVED`). Data-driven from one project data file.
+- **D10 About section (2026-12-10):** Short first-person paragraph (3–4 honest sentences, no clichés) beside a mono spec-sheet readout (BASED IN / STUDYING / LEARNING / DRAWN TO / OFF-SCREEN). No second photo. Personal interests (DJ, motorsport, gaming) live here as texture. Journey timeline = possible later addition.
 
 ## Open questions
-- Q10 About section format — asked 2026-12-10.
+- Q11 Motion budget / overall animation policy — asked 2026-12-10.
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
