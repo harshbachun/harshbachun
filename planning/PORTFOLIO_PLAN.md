@@ -58,7 +58,17 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **D9 Project presentation — hybrid (2026-12-10):** Top 2–3 projects as large "readout" panels; all others in a spec-sheet **Lab** index (number, title, type, year, status; hover preview on desktop; row → project page). Status labels (default set): `SHIPPED`, `PROTOTYPE`, `IN PROGRESS`, `EXPERIMENT` (+ optional `ARCHIVED`). Data-driven from one project data file.
 - **D10 About section (2026-12-10):** Short first-person paragraph (3–4 honest sentences, no clichés) beside a mono spec-sheet readout (BASED IN / STUDYING / LEARNING / DRAWN TO / OFF-SCREEN). No second photo. Personal interests (DJ, motorsport, gaming) live here as texture. Journey timeline = possible later addition.
 - **D11 Motion budget — minimal (2026-12-10):** Only the hero animates (signal acquisition boot + focus lens). Everything else is static apart from small hover/focus feedback and functional state changes (status bar section readout + progress line update instantly, no flicker). No scroll reveals, no page-transition effects, no custom cursor, no easter eggs (for now). Reduced-motion: hero renders static.
+- **D12 Contact — "open channel" panel (2026-12-10):** Final section in telemetry style: one-line invitation, email with copy-to-clipboard (demo address for now), LinkedIn (`linkedin.com/in/harshbachun`), GitHub (`github.com/harshbachun`), CV download (placeholder PDF). No contact form / no third-party form service.
+
+## Consolidated direction — "Signal Acquisition" (proposed for approval)
+- **Idea:** the site is one precise instrument that powers on. Ambition and craft are shown by execution, not claimed.
+- **Look:** graphite near-black, warm off-white text, Digital Blue as a rare signal colour; Archivo wide headlines, Archivo body, JetBrains Mono for data/labels; hairline rules, no glows, no SaaS cards.
+- **Home flow:** Hero (ASCII portrait at DJ decks → HARSH BACHUN → intro → telemetry) → Work (2–3 readout panels) → Lab (spec-sheet index) → About (story + spec sheet) → Open channel.
+- **Nav:** telemetry docks as status bar (`02 / WORK`, links, progress line); mobile slim bar + full-screen index.
+- **Motion:** hero only (scan boot + focus lens); everything else still.
+- **Project pages:** problem · role · decisions · what broke · next + spec panel.
 
 ## Open questions
-- Q12 Contact section — asked 2026-12-10.
+- Q13 Approve consolidated direction — asked 2026-12-10.
+- URL option (path / custom domain / redirect repo) — needed before deploy config.
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
