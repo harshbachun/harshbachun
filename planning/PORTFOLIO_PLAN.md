@@ -52,6 +52,7 @@ Preview locally: `python3 tools/build_site.py`, then serve the repo's parent fol
 - **D5 Hero signature — "signal acquisition" (2026-12-10):** User's own ASCII self-portrait (at his DJ decks) is the hero. Original treatment, not the reference's scatter physics:
   - Boot: blue scan line sweeps down; rows lock in after brief glyph flicker; ~1.5 s, once.
   - Desktop hover "focus lens": cells near cursor swap to denser glyphs and shift to signal blue. No scattering.
+  - **Revised 2026-12-10 (user decision):** focus lens removed; user's original particle repel restored (characters scatter from pointer, drift back; original physics constants). Mouse/pen only. Scan-line boot kept. Noted to user: this repel is close to the reference site's signature effect.
   - Mobile: slow scan pass tied to scroll; no touch-drag. Separate lower-res (~70 col) portrait for small screens.
   - Keep reduced-motion static render + accessible label. Render in JetBrains Mono.
 - **D6 Hero composition — "instrument stack" (2026-12-10):** Portrait large & centred (main display) → full-width wide-Archivo HARSH BACHUN overlapping its lower edge → one-line intro → telemetry bar (JetBrains Mono). Telemetry is purely engineering (e.g. Mauritius local time, last public commit, currently learning, currently building) — no music items. Boot scan line continues through name + telemetry so the hero powers on as one unit. Stacks naturally on mobile.
