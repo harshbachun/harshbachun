@@ -15,8 +15,8 @@ Currently learning Python, HTML, CSS and SQL while experimenting with projects t
 Outside of development, I'm into DJing, gaming, automotive technology and motorsport.
 
 <p align="left">
-  <img alt="DJing" src="docs/images/badge-djing.svg?v=5">
-  <img alt="Gaming" src="docs/images/badge-gaming.svg?v=5">
+  <a href="https://alphatheta.com/en/product/player/cdj-3000x/black/"><img alt="DJing" src="docs/images/badge-djing.svg?v=5"></a>
+  <a href="https://playvalorant.com"><img alt="Gaming" src="docs/images/badge-gaming.svg?v=5"></a>
 </p>
 
 **Let's connect**
