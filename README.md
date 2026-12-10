@@ -17,5 +17,5 @@ Outside of development, I'm into DJing, gaming, automotive technology and motors
 **Let's connect**
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/harshbachun/"><img alt="LinkedIn /in/harshbachun" src="docs/images/button-linkedin.svg"></a>
+  <a href="https://www.linkedin.com/in/harshbachun/"><img alt="LinkedIn" src="docs/images/button-linkedin.svg"></a>
 </p>
