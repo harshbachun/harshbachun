@@ -45,8 +45,8 @@ BUTTONS = [
     ("badge-html",       "HTML",     ".html",            "#555",    "#e34f26", "#7c2d12", "small", "html5"),
     ("badge-css",        "CSS",      ".css",             "#555",    "#1572b6", "#0c3d66", "small", "css3"),
     ("badge-sql",        "SQL",      ".sql",             "#555",    "#00758f", "#083d4a", "small", "database"),
-    ("badge-djing",      "",         "DJing",            "#000",    "#262626", "#52525b", "small", "pioneerdj"),
-    ("badge-gaming",     "",         "Gaming",           "#0c1824", "#ff4655", "#8b1e2b", "small", "valorant"),
+    ("badge-djing",      "",         "DJing",            "#000",    "#262626", "#52525b", "large", "pioneerdj"),
+    ("badge-gaming",     "",         "Gaming",           "#0c1824", "#ff4655", "#8b1e2b", "large", "valorant"),
     ("button-linkedin",  "",         "LinkedIn",         "#555",    "#0a66c2", "#0b3a6e", "large", "linkedin"),
 ]
 STAGGER = 0.3  # seconds between buttons
@@ -76,7 +76,7 @@ ICONS = {
 
 ICON_BOX = {"valorant": 32}  # default 24
 ICON_W = {"pioneerdj": 27.4 / 24}  # width / height, for icons that are not square
-ICON_TALL = {"pioneerdj"}  # drawn as tall as the face allows (face - 4), so "Pioneer" stays readable
+ICON_TALL = {"pioneerdj", "valorant"}  # drawn face - 14 tall (logos with fine detail), not font + 5
 
 
 def find_chrome():
@@ -151,7 +151,7 @@ def build(btn, label_w, delay, jbm):
     font, face_h, inner, outer = SIZES[size]
     rest, hover = 0.2 * font, 0.33 * font
     # icon is font+5 high, then a 5px gap before the label (none when there is no label)
-    icon_h = (face_h - 4 if icon in ICON_TALL else font + 5) if icon else 0
+    icon_h = (face_h - 14 if icon in ICON_TALL else font + 5) if icon else 0
     icon_dw = icon_h * ICON_W.get(icon, 1)
     icon_w = (icon_dw + 5 if label else icon_dw) if icon else 0
     label_w = label_w if label else 0
@@ -182,14 +182,18 @@ def build(btn, label_w, delay, jbm):
   <style>
     /* JetBrains Mono Bold, subset. SIL Open Font License 1.1, (c) The JetBrains Mono Project Authors. */
     @font-face {{ font-family: "JBM"; font-weight: 700; src: url({font_data_uri(jbm, value)}) format("woff"); }}
-    .top {{ transform: translateY(-{n(rest)}px); transition: transform .1s ease;
+    .top {{ transform: translateY(-{n(rest)}px); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
            animation: press 5s ease-in-out {n(delay)}s infinite; }}
     @keyframes press {{ 0%, 72% {{ transform: translateY(-{n(rest)}px); }} 80%, 86% {{ transform: translateY(-{n(hover)}px); }}
                        89% {{ transform: translateY(0); }} 94%, 100% {{ transform: translateY(-{n(rest)}px); }} }}
     @media (prefers-reduced-motion: reduce) {{ .top {{ animation: none; }} }}
     /* hover on the button shape, not svg:hover: opened on its own, the root svg
-       matches :hover anywhere in the window */
-    .btn:hover .top {{ animation: none; transform: translateY(-{n(hover)}px); }}
+       matches :hover anywhere in the window.
+       Press: 160ms strong ease-out (Emil Kowalski's design-eng rules: press feedback
+       100-160ms, never ease-in on UI). */
+    /* hover only on real pointers: touch screens fire a sticky hover on tap */
+    @media (hover: hover) and (pointer: fine) {{
+      .btn:hover .top {{ animation: none; transform: translateY(-{n(hover)}px); }} }}
     .btn:active .top {{ animation: none; transform: translateY(0); }}
     .btn {{ cursor: pointer; }}
     text {{ font-size: {font}px; font-weight: bold; fill: #fff; }}
