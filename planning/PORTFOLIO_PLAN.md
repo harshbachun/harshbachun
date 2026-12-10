@@ -1,7 +1,7 @@
 # Portfolio — Planning Log
 
 Living record of decisions for the Harsh Bachun portfolio (harshbachun/harshbachun).
-Status: **Phase C — Discovery interview.** No site code yet.
+Status: **Phase F — Implementation spec drafted (`IMPLEMENTATION_SPEC.md`), awaiting approval.** No site code yet.
 
 ## Fixed constraints
 - Static site, GitHub Pages, no backend. HTML/CSS/JS first; any library must justify itself.
@@ -60,7 +60,9 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **D11 Motion budget — minimal (2026-12-10):** Only the hero animates (signal acquisition boot + focus lens). Everything else is static apart from small hover/focus feedback and functional state changes (status bar section readout + progress line update instantly, no flicker). No scroll reveals, no page-transition effects, no custom cursor, no easter eggs (for now). Reduced-motion: hero renders static.
 - **D12 Contact — "open channel" panel (2026-12-10):** Final section in telemetry style: one-line invitation, email with copy-to-clipboard (demo address for now), LinkedIn (`linkedin.com/in/harshbachun`), GitHub (`github.com/harshbachun`), CV download (placeholder PDF). No contact form / no third-party form service.
 
-## Consolidated direction — "Signal Acquisition" (proposed for approval)
+- **D13 Direction approved + URL (2026-12-10):** "Signal Acquisition" approved as below. URL option (a) `harshbachun.github.io/harshbachun/` for now; custom domain later. Relative paths throughout.
+
+## Consolidated direction — "Signal Acquisition" (approved)
 - **Idea:** the site is one precise instrument that powers on. Ambition and craft are shown by execution, not claimed.
 - **Look:** graphite near-black, warm off-white text, Digital Blue as a rare signal colour; Archivo wide headlines, Archivo body, JetBrains Mono for data/labels; hairline rules, no glows, no SaaS cards.
 - **Home flow:** Hero (ASCII portrait at DJ decks → HARSH BACHUN → intro → telemetry) → Work (2–3 readout panels) → Lab (spec-sheet index) → About (story + spec sheet) → Open channel.
@@ -69,6 +71,5 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **Project pages:** problem · role · decisions · what broke · next + spec panel.
 
 ## Open questions
-- Q13 Approve consolidated direction — asked 2026-12-10.
-- URL option (path / custom domain / redirect repo) — needed before deploy config.
+- Q14 Approve implementation spec — asked 2026-12-10.
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
