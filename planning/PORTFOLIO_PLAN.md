@@ -30,6 +30,7 @@ Status: **Phase C — Discovery interview.** No site code yet.
 
 ## Decisions
 - **D1 Personality (2026-12-10):** Lead with *ambition and craft* — "an early-career engineer who's clearly going places." Craft is shown through the site's own execution and honest project write-ups, never through claims or adjectives. Interests (agents, automotive, DJ) are supporting texture, not the headline.
+- **D2 Visual mood (2026-12-10):** Dark & technical (instrument panel / editor feel). Guard rails: must not read as the generic navy+glow dev template — restraint, no neon glows, precise type does the work.
 
 ## Open questions
-- Q2 Visual mood (light/dark, editorial vs technical) — asked 2026-12-10.
+- Q3 Colour direction within dark (navy+electric blue vs graphite+signal accent vs other) — asked 2026-12-10.
