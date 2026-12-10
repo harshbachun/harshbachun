@@ -1,0 +1,35 @@
+# Portfolio — Planning Log
+
+Living record of decisions for the Harsh Bachun portfolio (harshbachun/harshbachun).
+Status: **Phase C — Discovery interview.** No site code yet.
+
+## Fixed constraints
+- Static site, GitHub Pages, no backend. HTML/CSS/JS first; any library must justify itself.
+- Site lives in this repo. `README.md`, `docs/images/*`, `tools/make_badges.py` are preserved untouched.
+- Honest skill framing: learner (Python, HTML, CSS, SQL). No mastery claims, no skill bars.
+- Avoid: template look, badge walls, heavy gradients/glass, gratuitous motion.
+
+## Repository audit (2026-12-10)
+- Contents: `README.md` (profile README), `docs/images/` (7 SVG 3D "keycap" buttons: Python/HTML/CSS/SQL, DJing, Gaming, LinkedIn — JetBrains Mono, embedded font), `tools/make_badges.py` (generator).
+- Default branch `main`, public, Pages not enabled.
+- **URL conflict (open decision):** only a repo named `harshbachun.github.io` is served at `https://harshbachun.github.io/`. Pages from `harshbachun/harshbachun` is served at `https://harshbachun.github.io/harshbachun/`. Options:
+  1. Accept the `/harshbachun/` path (zero cost, slightly odd URL).
+  2. Custom domain (e.g. a `.dev`/`.me`) pointed at this repo — serves at root, most professional, ~yearly fee.
+  3. A tiny `harshbachun.github.io` repo containing only a redirect (conflicts with "no new repo" — needs explicit OK).
+- Pages notes: root `index.html` takes precedence over `README.md`; add `.nojekyll`; use relative asset paths so any of the options above works.
+- Candidate project repos seen: `codedeck-vscode`, `Car-Interfaces` (private), `DeskMate`, `bpm-finder`. No repo found for Academic Knowledge Engine. Project evaluation pending.
+
+## Reference analysis — gazijarin.com (summary)
+- Stack: React + Vite SPA, Bootstrap + MUI (~850 KB JS/CSS). Fonts: NTR (body/headings), Libre Baskerville (long-form logs).
+- Palette is the well-known "Brittany Chiang v4" navy/mint (`#0a192f`, `#112240`, `#ccd6f6`, `#64ffda`) — conventional, widely reused.
+- Memorable parts are **personal, self-built interactions**, not the styling:
+  - Hero: photo sampled into ASCII characters on a 2D canvas; particles fly in, cursor repels them. Typewriter "hi, gazi here."
+  - Opt-in "game mode": canvas overlay platformer; a robot jumps across the page collecting "brain cells". Disabled ≤800px.
+- Structure: fixed `/home /about /experience /software /hardware /art` slash-nav; tabbed experience; project carousel; hardware cards → long-form "project log" pages; masonry art gallery; staggered fade-in via IntersectionObserver; reduced-motion respected.
+- Lesson: conventional, readable base + one or two signature interactions that express the person.
+
+## Decisions
+_(none yet)_
+
+## Open questions
+- Q1 Website personality / primary identity lead — asked 2026-12-10.
