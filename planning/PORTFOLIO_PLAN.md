@@ -57,7 +57,8 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **D8 Project content (2026-12-10):** Build with **demo/placeholder project data** for now. Real projects (including personal, non-academic ones) are added later, so the project system must be data-driven and easy to extend. The evaluation table above is reference only, not the final selection. Deferred: final shortlist, AI-assisted authorship framing, DriveWell permission, Academic Knowledge Engine.
 - **D9 Project presentation — hybrid (2026-12-10):** Top 2–3 projects as large "readout" panels; all others in a spec-sheet **Lab** index (number, title, type, year, status; hover preview on desktop; row → project page). Status labels (default set): `SHIPPED`, `PROTOTYPE`, `IN PROGRESS`, `EXPERIMENT` (+ optional `ARCHIVED`). Data-driven from one project data file.
 - **D10 About section (2026-12-10):** Short first-person paragraph (3–4 honest sentences, no clichés) beside a mono spec-sheet readout (BASED IN / STUDYING / LEARNING / DRAWN TO / OFF-SCREEN). No second photo. Personal interests (DJ, motorsport, gaming) live here as texture. Journey timeline = possible later addition.
+- **D11 Motion budget — minimal (2026-12-10):** Only the hero animates (signal acquisition boot + focus lens). Everything else is static apart from small hover/focus feedback and functional state changes (status bar section readout + progress line update instantly, no flicker). No scroll reveals, no page-transition effects, no custom cursor, no easter eggs (for now). Reduced-motion: hero renders static.
 
 ## Open questions
-- Q11 Motion budget / overall animation policy — asked 2026-12-10.
+- Q12 Contact section — asked 2026-12-10.
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
