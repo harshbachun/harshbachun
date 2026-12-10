@@ -39,4 +39,4 @@ Status: **Phase C — Discovery interview.** No site code yet.
 - **D4 Typography (2026-12-10):** Display + neutral body + mono layer. Headlines: Archivo (wide/expanded cuts, variable width axis). Body: Archivo at normal width. Labels/data/technical detail: JetBrains Mono (continuity with README badges). Self-hosted, subset woff2 files.
 
 ## Open questions
-- Q5 Hero / signature interaction — asked 2026-12-10.
+- Q5 Hero / signature interaction — user supplied own ASCII self-portrait (~148×78 chars, prototype canvas page with cursor-scatter physics). Art = keep. Behaviour: prototype's motion mirrors the reference's portrait effect almost exactly → proposed replacing with an original treatment (scan-in + cursor "focus lens"). Awaiting: approval of treatment, what the scene depicts, source photo availability (needed for a mobile-sized version).
