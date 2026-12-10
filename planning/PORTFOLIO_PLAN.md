@@ -31,6 +31,10 @@ Status: **Phase C — Discovery interview.** No site code yet.
 ## Decisions
 - **D1 Personality (2026-12-10):** Lead with *ambition and craft* — "an early-career engineer who's clearly going places." Craft is shown through the site's own execution and honest project write-ups, never through claims or adjectives. Interests (agents, automotive, DJ) are supporting texture, not the headline.
 - **D2 Visual mood (2026-12-10):** Dark & technical (instrument panel / editor feel). Guard rails: must not read as the generic navy+glow dev template — restraint, no neon glows, precise type does the work.
+- **D3 Colour (2026-12-10, from user's "Digital Blue" reference):** Blue scale 50–950, signal blue `#0066FF` (500).
+  - Base: neutral near-black graphite (~`#0B0B0C`/`#121212`), not navy. Navy shades (800–950: `#002966` `#001433` `#000E24`) only for occasional surfaces/emphasis.
+  - Blue used sparingly as the signal colour. Contrast on near-black: 500 `#0066FF` ≈3.9–4.1:1 → large text, UI, fills only; 400 `#3385FF` ≈5.3:1 → minimum for links/small text; 200 `#99C2FF` for highlighted text.
+  - Take the colours, not the reference's SaaS component style (pill buttons, icon circles, rounded fintech cards).
 
 ## Open questions
-- Q3 Colour direction within dark (navy+electric blue vs graphite+signal accent vs other) — asked 2026-12-10.
+- Q4 Typography direction — asked 2026-12-10.
