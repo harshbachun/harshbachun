@@ -54,8 +54,8 @@ Status: **Phase C — Discovery interview.** No site code yet.
   - Keep reduced-motion static render + accessible label. Render in JetBrains Mono.
 - **D6 Hero composition — "instrument stack" (2026-12-10):** Portrait large & centred (main display) → full-width wide-Archivo HARSH BACHUN overlapping its lower edge → one-line intro → telemetry bar (JetBrains Mono). Telemetry is purely engineering (e.g. Mauritius local time, last public commit, currently learning, currently building) — no music items. Boot scan line continues through name + telemetry so the hero powers on as one unit. Stacks naturally on mobile.
 - **D7 Navigation — telemetry becomes the nav (2026-12-10):** After the hero, the telemetry bar docks to the top as a status bar: current section (`02 / WORK`), section links, thin blue scroll-progress line. Mobile: slim top bar + menu button → full-screen section index. Assumed structure: one-page home (hero → work → about → contact) + per-project pages (to confirm at architecture stage).
+- **D8 Project content (2026-12-10):** Build with **demo/placeholder project data** for now. Real projects (including personal, non-academic ones) are added later, so the project system must be data-driven and easy to extend. The evaluation table above is reference only, not the final selection. Deferred: final shortlist, AI-assisted authorship framing, DriveWell permission, Academic Knowledge Engine.
 
 ## Open questions
-- Q8 Project shortlist + how to describe AI-assisted authorship — asked 2026-12-10.
-- Pending facts: DriveWell ownership/permission; Academic Knowledge Engine location; is "Smart Vehicle Prototype" = DriveWell?
+- Q9 Project presentation format — asked 2026-12-10.
 - Pending fact: source photo / generator for portrait available? (determines how the mobile version is made)
