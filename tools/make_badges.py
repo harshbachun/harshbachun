@@ -76,7 +76,7 @@ ICONS = {
 
 ICON_BOX = {"valorant": 32}  # default 24
 ICON_W = {"pioneerdj": 27.4 / 24}  # width / height, for icons that are not square
-ICON_H = {"linkedin": 25}  # px height overrides (the square "in" logo reads small at font + 5)
+ICON_H = {"linkedin": 28}  # px height overrides (the square "in" logo reads small at font + 5)
 ICON_TALL = {"pioneerdj", "valorant"}  # drawn face - 14 tall (logos with fine detail), not font + 5
 
 
