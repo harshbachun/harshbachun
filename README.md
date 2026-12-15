@@ -12,7 +12,7 @@ Currently learning Python, HTML, CSS and SQL while experimenting with projects t
   <a href="https://www.w3schools.com/sql/"><img alt="SQL .sql" src="docs/images/badge-sql.svg?v=5"></a>
 </p>
 
-Outside of development, I'm into DJing, gaming, automotive technology and motorsport.
+Outside of development, I'm into DJing and motorsport. Usually found gaming when I should probably be doing something more productive. Still figuring out Valorant...
 
 <p align="left">
   <a href="https://alphatheta.com/en/product/player/cdj-3000x/black/"><img alt="DJing" src="docs/images/badge-djing.svg?v=5"></a>
