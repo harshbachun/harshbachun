@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{page_title}}</title>
+    <title>{{tab_title}}</title>
     <meta name="description" content="{{page_description}}" />
     <link rel="canonical" href="{{canonical}}" />
     <meta name="theme-color" content="#0b0b0c" />
@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="{{root}}assets/css/layout.css" />
     <link rel="stylesheet" href="{{root}}assets/css/components.css" />
     <link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
     {{head_extra}}
   </head>
   <body data-page="{{page_kind}}">

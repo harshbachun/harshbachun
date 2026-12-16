@@ -1,6 +1,8 @@
 // Status bar (decision D7): the hero's telemetry docks to the top once the hero
-// leaves the screen. Shows the current section and scroll progress. Updates are
-// instant — no transitions (decision D11).
+// leaves the screen. Shows the current section and scroll progress. Text updates
+// are instant (decision D11). The progress line glides on a spring with no
+// overshoot (Animate UI Scroll Progress: stiffness 250, damping 40), so it
+// doesn't jump on wheel steps; under reduced motion it tracks the scroll exactly.
 
 export function initStatusbar() {
   const bar = document.querySelector(".statusbar");
@@ -21,18 +23,73 @@ export function initStatusbar() {
     ).observe(hero.querySelector(".telemetry") || hero);
   }
 
+  const progress = bar.querySelector(".statusbar__progress");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Spring for the progress line (unit mass, semi-implicit Euler, sub-stepped).
+  const spring = { x: 0, v: 0, target: 0, raf: 0, prev: 0 };
+  const draw = () => {
+    // Width, not scaleX, so the rounded ends keep their shape (Animate UI's
+    // default mode). The line is absolutely positioned, so nothing reflows.
+    progress.style.width = `${(Math.max(0, spring.x) * 100).toFixed(2)}%`;
+  };
+  const glide = (t) => {
+    const dt = Math.min(spring.prev ? (t - spring.prev) / 1000 : 1 / 60, 1 / 30);
+    spring.prev = t;
+    const n = Math.ceil(dt / 0.008);
+    const h = dt / n;
+    for (let i = 0; i < n; i++) {
+      spring.v += (250 * (spring.target - spring.x) - 40 * spring.v) * h;
+      spring.x += spring.v * h;
+    }
+    if (Math.abs(spring.target - spring.x) < 0.0005 && Math.abs(spring.v) < 0.001) {
+      spring.x = spring.target;
+      spring.v = 0;
+      spring.raf = 0;
+      spring.prev = 0;
+      draw();
+      return;
+    }
+    draw();
+    spring.raf = requestAnimationFrame(glide);
+  };
+  const setProgress = (ratio, instant) => {
+    spring.target = ratio;
+    if (instant || reducedMotion.matches) {
+      if (spring.raf) cancelAnimationFrame(spring.raf);
+      spring.raf = 0;
+      spring.prev = 0;
+      spring.x = ratio;
+      spring.v = 0;
+      draw();
+    } else if (!spring.raf) {
+      spring.raf = requestAnimationFrame(glide);
+    }
+  };
+  let first = true;
+
   let frame = 0;
   const update = () => {
     frame = 0;
+    // All reads first, then all writes, so the browser never has to lay the
+    // page out again mid-frame because a write came before a read.
     const max = root.scrollHeight - window.innerHeight;
-    bar.style.setProperty("--progress", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
-    if (!hero || sections.length < 2) return;
-
-    const probe = window.innerHeight * 0.35;
-    let current = sections[0];
-    for (const s of sections) {
-      if (s.getBoundingClientRect().top <= probe) current = s;
+    const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    let current = null;
+    if (hero && sections.length >= 2) {
+      const probe = window.innerHeight * 0.35;
+      current = sections[0];
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= probe) current = s;
+      }
     }
+
+    // The transform goes on the progress line itself: a variable set on the
+    // bar would restyle every element inside it on each scroll frame.
+    // The first paint (and a reload mid-page) starts where the page is.
+    if (progress) setProgress(ratio, first);
+    first = false;
+    if (!current) return;
     const text = current.dataset.section;
     if (label.textContent !== text) label.textContent = text;
     const id = current.id;

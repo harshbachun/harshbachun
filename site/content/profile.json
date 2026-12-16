@@ -1,6 +1,7 @@
 {
   "name": "Harsh Bachun",
   "site_url": "https://harshbachun.github.io/harshbachun/",
+  "short_name": "Harsh B.",
   "title": "Harsh Bachun — Software engineering student",
   "description": "Harsh Bachun is a software engineering student at the University of Mauritius, building toward AI agents and automotive software.",
   "preview_build": true,
@@ -19,7 +20,7 @@
       "I'm most drawn to AI agents — systems where specialised parts hand work to each other — and to software that lives inside cars. Away from the screen I DJ, follow motorsport and play more games than I should."
     ],
     "readout": [
-      ["Based in", "Mauritius"],
+      ["Based in", "Mauritius", "flag-mu"],
       ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
       ["Learning", "Python · HTML · CSS · SQL"],
       ["Drawn to", "AI agents · automation · automotive software"],

@@ -38,6 +38,10 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --wide: 125%;
 
+  /* Motion (Emil Kowalski's curves; used only by the hero and scroll reveal) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   --fs-label: 0.75rem;                                   /* mono labels */
   --fs-small: 0.875rem;
   --fs-body: 1.0625rem;

@@ -2,9 +2,16 @@
 import { initPortrait } from "./portrait.js";
 import { initTelemetry } from "./telemetry.js";
 import { initStatusbar } from "./statusbar.js";
+import { initReveal } from "./reveal.js";
+import { createSwapText } from "./swap-text.js";
+import { initDevCursor } from "./dev-cursor.js";
+import { initScrollFade } from "./scroll-fade.js";
 
 initStatusbar();
+initScrollFade();
 initTelemetry();
+initReveal();
+initDevCursor("Harsh B");
 
 const portrait = document.querySelector("[data-portrait]");
 if (portrait) initPortrait(portrait);
@@ -14,10 +21,21 @@ const labList = document.querySelector("[data-lab-list]");
 if (labList) {
   const img = document.querySelector("[data-lab-preview-img]");
   const caption = document.querySelector("[data-lab-preview-caption]");
+  // The card's index number swaps letter by letter to the hovered row's.
+  const numEl = document.querySelector("[data-lab-preview-num]");
+  const setNum = numEl ? createSwapText(numEl) : null;
   const show = (row) => {
     if (!row || !img) return;
     if (img.getAttribute("src") !== row.dataset.previewImg) img.src = row.dataset.previewImg;
     caption.textContent = row.dataset.previewCaption;
+    const num = row.querySelector(".lab__num")?.textContent.trim();
+    if (setNum && num) setNum(num);
+    // The developer's cursor over the card takes the row's project colour.
+    const visual = img.closest("[data-dev-cursor]");
+    if (visual && row.dataset.cursorColor) {
+      visual.dataset.cursorColor = row.dataset.cursorColor;
+      visual.dataset.cursorInk = row.dataset.cursorInk;
+    }
   };
   labList.addEventListener("pointerover", (e) => show(e.target.closest(".lab__row")));
   labList.addEventListener("focusin", (e) => show(e.target.closest(".lab__row")));

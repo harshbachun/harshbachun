@@ -63,7 +63,7 @@ def last_commit_iso():
         return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def placeholder_svg(num, project):
+def placeholder_svg(num, project, show_num=True):
     """A schematic-style demo visual so layouts can be judged before real screenshots exist."""
     lines = []
     for x in range(0, 1601, 80):
@@ -72,6 +72,8 @@ def placeholder_svg(num, project):
         lines.append(f'<line x1="0" y1="{y}" x2="1600" y2="{y}"/>')
     title = esc(project["title"]).upper()
     kind = esc(project["type"]).upper()
+    number = (f'  <text x="120" y="560" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="300" font-weight="700" fill="#1f2024">{num}</text>\n'
+              if show_num else "")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
   <rect width="1600" height="1000" fill="#121213"/>
   <g stroke="#1d1e21" stroke-width="1">{''.join(lines)}</g>
@@ -82,8 +84,7 @@ def placeholder_svg(num, project):
     <path d="M820 500h600M1120 200v600"/>
   </g>
   <circle cx="1120" cy="500" r="8" fill="#0066ff"/>
-  <text x="120" y="560" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="300" font-weight="700" fill="#1f2024">{num}</text>
-  <text x="120" y="840" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#edebe6">{title}</text>
+{number}  <text x="120" y="840" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#edebe6">{title}</text>
   <text x="120" y="890" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b6a66">{kind} · DEMO VISUAL</text>
 </svg>
 """
@@ -121,6 +122,13 @@ def placeholder_pdf(text):
     return bytes(out)
 
 
+def cursor_attrs(p):
+    """Per-project developer-cursor colour (dev-cursor.js). No colour = Digital Blue default."""
+    if not p.get("cursor_color"):
+        return ""
+    return f' data-cursor-color="{esc(p["cursor_color"])}" data-cursor-ink="{esc(p.get("cursor_ink", "light"))}"'
+
+
 def nav_markup(root, current=None):
     nav, menu = [], []
     for num, name, anchor in SECTIONS:
@@ -131,13 +139,14 @@ def nav_markup(root, current=None):
 
 
 def page(base, profile, *, root, title, description, canonical, kind, main,
-         bar_docked, bar_section, current=None, robots="", head_extra=""):
+         bar_docked, bar_section, current=None, robots="", head_extra="", tab_title=None):
     nav_items, menu_items = nav_markup(root, current)
     preview = ""
     if profile.get("preview_build"):
         preview = '<span class="preview-note">Preview build · demo content</span>'
     return fill(base, {
         "page_title": esc(title),
+        "tab_title": esc(tab_title or title),
         "page_description": esc(description),
         "canonical": esc(canonical),
         "robots": robots,
@@ -177,6 +186,11 @@ def build():
             (demo_dir / f"{p['slug']}.svg").write_text(placeholder_svg(p["num"], p), encoding="utf-8")
             p["image"] = f"assets/img/demo/{p['slug']}.svg"
             p["image_alt"] = f"Demo visual for {p['title']}"
+            if not p.get("featured"):
+                # Lab hover preview: same visual without the big number (the page overlays it, swap-text.js animates it).
+                (demo_dir / f"{p['slug']}-preview.svg").write_text(placeholder_svg(p["num"], p, show_num=False), encoding="utf-8")
+                p["preview_image"] = f"assets/img/demo/{p['slug']}-preview.svg"
+        p.setdefault("preview_image", p["image"])
     (SITE / "assets" / "img" / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
     cv_path = SITE / profile["contact"]["cv"]
     if not cv_path.exists():
@@ -191,7 +205,7 @@ def build():
     for p in featured:
         stack = "".join(f"<li>{esc(s)}</li>" for s in p["stack"])
         work_items.append(f"""            <article class="readout" aria-labelledby="w-{p['slug']}">
-              <a class="readout__media" href="work/{p['slug']}/" tabindex="-1" aria-hidden="true">
+              <a class="readout__media" data-dev-cursor{cursor_attrs(p)} href="work/{p['slug']}/" tabindex="-1" aria-hidden="true">
                 <img src="{p['image']}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
@@ -207,7 +221,7 @@ def build():
     lab_items = []
     for p in lab:
         lab_items.append(f"""              <li>
-                <a class="lab__row" href="work/{p['slug']}/" data-preview-img="{p['image']}" data-preview-caption="{esc(p['summary'])}">
+                <a class="lab__row" href="work/{p['slug']}/"{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-caption="{esc(p['summary'])}">
                   <span class="lab__num label">{p['num']}</span>
                   <span class="lab__title">{esc(p['title'])}</span>
                   <span class="lab__meta"><span class="lab__type label">{esc(p['type'])}</span><span class="lab__year label">{p['year']}</span></span>
@@ -217,10 +231,13 @@ def build():
 
     about = profile["about"]
     about_paragraphs = "\n".join(f"              <p>{esc(t)}</p>" for t in about["paragraphs"])
-    about_readout = "\n".join(
-        f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
-        for k, v in about["readout"]
-    )
+    def readout_row(row):
+        k, v, *extra = row
+        if extra and extra[0] == "flag-mu":
+            flag = '<span class="flag-lines" role="img" aria-label="Flag of Mauritius"><i></i><i></i><i></i><i></i></span>'
+            return f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd class="spec__place">{esc(v)}{flag}</dd></div>'
+        return f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
+    about_readout = "\n".join(readout_row(r) for r in about["readout"])
 
     commit_iso = last_commit_iso()
     commit_date = dt.datetime.fromisoformat(commit_iso).strftime("%d %b").upper()
@@ -242,7 +259,9 @@ def build():
         "building": esc(tel["building"]),
         "work_items": "\n".join(work_items),
         "lab_items": "\n".join(lab_items),
-        "lab_first_image": lab[0]["image"] if lab else "",
+        "lab_first_image": lab[0]["preview_image"] if lab else "",
+        "lab_first_num": lab[0]["num"] if lab else "",
+        "lab_first_cursor": cursor_attrs(lab[0]) if lab else "",
         "lab_first_summary": esc(lab[0]["summary"]) if lab else "",
         "about_paragraphs": about_paragraphs,
         "about_readout": about_readout,
@@ -259,7 +278,7 @@ def build():
         f'<meta name="hb:timezone" content="{esc(tel["timezone"])}" />'
     )
     index_html = page(
-        base, profile, root="", title=profile["title"], description=profile["description"],
+        base, profile, root="", title=profile["title"], tab_title=profile["short_name"], description=profile["description"],
         canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 / Signal",
         head_extra=telemetry_meta,
     )
@@ -306,14 +325,14 @@ def build():
         out.parent.mkdir(parents=True, exist_ok=True)
         section = "01 / Work" if p.get("featured") else "02 / Lab"
         out.write_text(page(
-            base, profile, root=root, title=f"{p['title']} — Harsh Bachun", description=p["summary"],
+            base, profile, root=root, title=f"{p['title']} — Harsh Bachun", tab_title=f"{p['title']} — {profile['short_name']}", description=p["summary"],
             canonical=f"{site_url}work/{p['slug']}/", kind="project", main=main, bar_docked="true",
             bar_section=f"{section} / {p['title']}", current="work" if p.get("featured") else "lab",
         ), encoding="utf-8")
 
     # 404 (served at any path, so links use the site's absolute path)
     (SITE / "404.html").write_text(page(
-        base, profile, root=site_path, title="No signal — Harsh Bachun", description="Page not found.",
+        base, profile, root=site_path, title="No signal — Harsh Bachun", tab_title=f"No signal — {profile['short_name']}", description="Page not found.",
         canonical=site_url, kind="404", main=fill(read(TEMPLATES / "404.html"), {"root": site_path}),
         bar_docked="true", bar_section="-- / No signal", robots='<meta name="robots" content="noindex" />',
     ), encoding="utf-8")

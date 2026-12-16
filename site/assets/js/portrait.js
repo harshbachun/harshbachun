@@ -1,8 +1,11 @@
 // Hero portrait (decision D5, revised).
 // Boot: a scan line sweeps down; rows flicker through random glyphs, then lock.
-// Interaction: Harsh's original particle repel — characters scatter away from
-// the pointer and drift back home. Mouse and pen only, so touch scrolling on
-// phones is never captured. When nothing moves, the loop stops.
+// Interaction: characters are pushed away from the pointer and spring home
+// behind it; a press throws a shockwave. Physics from Bencho's "Particles"
+// (MIT, bencho.dev/licence), chosen over the original prototype's repel after
+// a side-by-side comparison. Mouse and pen only, so touch scrolling on phones
+// is never captured; nothing moves under reduced motion. When everything has
+// settled, the loop parks.
 
 const RAMP = " .:-=+*#%@";
 const INK = "237, 235, 230"; // --text
@@ -12,12 +15,21 @@ const LINE_HEIGHT = 1.1;
 const BOOT_MS = 1500;
 const FLICKER_ROWS = 4;
 
-// Repel physics, carried over from the original prototype.
-const PUSH = 4;
-const LEASH = 0.15;
-const PULL = 0.09;
-const DAMP_ACTIVE = 0.92;
-const DAMP_IDLE = 0.85;
+// Repel physics (Bencho):
+//  - The push falls off with the SQUARE of distance, so the edge is soft and
+//    the centre hard; strength = force/100 * 11 (force 60 -> 6.6).
+//  - One spring for everything: pull 0.05 toward home, damping 0.84 RAISED to
+//    dt (dt in sixtieths of a second), so a dropped frame or a 120Hz screen
+//    decays the same energy as the 60fps frames it replaces.
+//  - A glyph snaps home once its offset is under 0.05 and its speed under
+//    0.02, and the loop parks when none is left moving.
+//  - Press: a shockwave out to 200px, (1 - d/200) * 20 * strength, with
+//    strength = 0.4 + force/100 * 1.2.
+//  - No pointer leash, no drift, no shimmer: it follows the pointer exactly.
+// reach: the push radius in multiples of the glyph size (min 56px).
+// waveForce: the shockwave's peak kick before strength scaling.
+// Values tuned live by Harsh on 2026-12-12 (the tuning panel is gone).
+export const PHYSICS = { force: 60, reach: 14, pull: 0.05, damp: 0.84, waveR: 200, waveForce: 20 };
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrow = window.matchMedia("(max-width: 40rem)");
@@ -61,7 +73,7 @@ export async function initPortrait(figure) {
   let glyphW = 0;
   let glyphH = 0;
 
-  const mouse = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, active: false };
+  const mouse = { x: -1e4, y: -1e4, active: false };
   let running = false;
   let booted = false;
 
@@ -102,8 +114,33 @@ export async function initPortrait(figure) {
     particles = art.cells.map((c) => {
       const hx = c.col * adv + adv / 2;
       const hy = c.row * lh + lh / 2;
-      return { hx, hy, x: hx, y: hy, vx: 0, vy: 0, row: c.row, level: c.level, shimmer: Math.random() * Math.PI * 2 };
+      return { hx, hy, x: hx, y: hy, vx: 0, vy: 0, row: c.row, level: c.level };
     });
+
+    // Optical centring. The art's bounding box is centred, but its weight
+    // isn't: the figure sits left and the decks trail off thinly to the right,
+    // so it reads as off-centre. Shift the canvas so the ink's centre of mass
+    // sits on the page's centre line, clamped so the canvas never leaves its
+    // container. Each glyph weighs the ink it really draws: its pixel coverage
+    // in the atlas (an "@" covers far more than a ".") times its alpha.
+    const atlasData = a.getImageData(0, 0, atlas.width, atlas.height).data;
+    const inkFor = [0];
+    for (let i = 1; i < RAMP.length; i++) {
+      let ink = 0;
+      for (let y = 0; y < glyphH; y++)
+        for (let x = i * glyphW; x < (i + 1) * glyphW; x++) ink += atlasData[(y * atlas.width + x) * 4 + 3];
+      inkFor[i] = ink * alphaFor(i);
+    }
+    let mass = 0;
+    let sum = 0;
+    for (const p of particles) {
+      const w = inkFor[p.level];
+      mass += w;
+      sum += p.hx * w;
+    }
+    const room = Math.max(0, (maxW - width) / 2);
+    const shift = mass ? Math.max(-room, Math.min(room, width / 2 - sum / mass)) : 0;
+    canvas.style.translate = `${shift.toFixed(1)}px 0`;
   }
 
   function drawGlyph(level, x, y, alpha) {
@@ -131,11 +168,61 @@ export async function initPortrait(figure) {
     ctx.globalAlpha = 1;
   }
 
+  // ── Particle repel: one frame. Re-queues itself until everything settles.
+  let prevT = 0;
+  function frame(now) {
+    // dt in sixtieths of a second, clamped so a stalled tab doesn't fling
+    // everything on its first frame back.
+    const dt = prevT ? Math.min(2.5, Math.max(0, (now - prevT) / 16.67)) : 1;
+    prevT = now;
+    const R = Math.max(56, fs * PHYSICS.reach);
+    const S = (PHYSICS.force / 100) * 11;
+    const damp = Math.pow(PHYSICS.damp, dt);
+    let busy = mouse.active;
+    clear();
+    for (const p of particles) {
+      if (mouse.active) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dd = Math.hypot(dx, dy);
+        if (dd < R && dd > 0.01) {
+          const f = Math.pow(1 - dd / R, 2) * S;
+          p.vx += (dx / dd) * f * dt;
+          p.vy += (dy / dd) * f * dt;
+        }
+      }
+      p.vx = (p.vx + (p.hx - p.x) * PHYSICS.pull * dt) * damp;
+      p.vy = (p.vy + (p.hy - p.y) * PHYSICS.pull * dt) * damp;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (Math.abs(p.hx - p.x) < 0.05 && Math.abs(p.hy - p.y) < 0.05 && Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02) {
+        p.x = p.hx; p.y = p.hy; p.vx = 0; p.vy = 0;
+      } else busy = true;
+      drawGlyph(p.level, p.x, p.y, alphaFor(p.level));
+    }
+    ctx.globalAlpha = 1;
+    if (busy) requestAnimationFrame(frame);
+    else running = false;
+  }
+
+  function shockwave(x, y) {
+    const S = 0.4 + (PHYSICS.force / 100) * 1.2;
+    for (const p of particles) {
+      const dx = p.x - x;
+      const dy = p.y - y;
+      const dd = Math.hypot(dx, dy);
+      if (dd > PHYSICS.waveR || dd < 0.01) continue;
+      const f = (1 - dd / PHYSICS.waveR) * PHYSICS.waveForce * S;
+      p.vx += (dx / dd) * f;
+      p.vy += (dy / dd) * f;
+    }
+  }
+
   // ── Boot: signal acquisition ────────────────────────────────────────────
   function boot() {
-    const start = performance.now();
+    const bootStart = performance.now();
     const step = (now) => {
-      const t = Math.min((now - start) / BOOT_MS, 1);
+      const t = Math.min((now - bootStart) / BOOT_MS, 1);
       const eased = 1 - (1 - t) ** 2;
       const scanRow = eased * (art.rows + FLICKER_ROWS);
       clear();
@@ -163,80 +250,55 @@ export async function initPortrait(figure) {
     requestAnimationFrame(step);
   }
 
-  // ── Particle repel ──────────────────────────────────────────────────────
-  function frame(now) {
-    const elapsed = now / 1000;
-    mouse.x += (mouse.tx - mouse.x) * LEASH;
-    mouse.y += (mouse.ty - mouse.y) * LEASH;
-    const radius = Math.max(56, fs * 14);
-    const radiusSq = radius * radius;
-    let moving = false;
-
-    clear();
-    for (const p of particles) {
-      if (mouse.active) {
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < radiusSq) {
-          const dist = Math.sqrt(distSq) || 0.0001;
-          const force = (1 - dist / radius) * PUSH;
-          p.vx += (dx / dist) * force;
-          p.vy += (dy / dist) * force;
-        }
-      }
-      p.vx += (p.hx - p.x) * PULL;
-      p.vy += (p.hy - p.y) * PULL;
-      if (mouse.active) {
-        p.vx += Math.sin(elapsed * 0.5 + p.hy * 0.1) * 0.15;
-        p.vy += Math.cos(elapsed * 0.5 + p.hx * 0.1) * 0.15;
-        p.vx *= DAMP_ACTIVE;
-        p.vy *= DAMP_ACTIVE;
-      } else {
-        p.vx *= DAMP_IDLE;
-        p.vy *= DAMP_IDLE;
-      }
-      p.x += p.vx;
-      p.y += p.vy;
-      if (Math.abs(p.vx) > 0.02 || Math.abs(p.vy) > 0.02 || Math.abs(p.hx - p.x) > 0.5 || Math.abs(p.hy - p.y) > 0.5) {
-        moving = true;
-      }
-      const shimmer = mouse.active ? Math.sin(elapsed * 2 + p.shimmer) * 0.1 : 0;
-      drawGlyph(p.level, p.x, p.y, Math.max(0, Math.min(1, alphaFor(p.level) + shimmer)));
-    }
-    ctx.globalAlpha = 1;
-
-    if (!mouse.active && !moving) {
-      running = false;
-      drawStill();
-      return;
-    }
-    requestAnimationFrame(frame);
-  }
-
   function start() {
     if (running || !booted) return;
     running = true;
+    prevT = 0;
     requestAnimationFrame(frame);
   }
 
-  canvas.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    const rect = canvas.getBoundingClientRect();
-    mouse.tx = e.clientX - rect.left;
-    mouse.ty = e.clientY - rect.top;
-    if (!mouse.active) {
-      mouse.x = mouse.tx;
-      mouse.y = mouse.ty;
-      mouse.active = true;
-    }
+  // Pointer is tracked on the document and hit-tested against the canvas
+  // rect, so layers stacked above the portrait (the name) don't block the
+  // repel and the stacking order stays as it is.
+  const local = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    return x >= 0 && y >= 0 && x <= r.width && y <= r.height ? { x, y } : null;
+  };
+  const release = () => {
+    mouse.active = false;
+    mouse.x = mouse.y = -1e4;
+  };
+
+  // Press: the shockwave. Mouse and pen only, never under reduced motion,
+  // and not when pressing a link or control that happens to sit above it.
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || !booted || reducedMotion.matches) return;
+    if (e.target.closest?.("a, button, input, select, textarea, label")) return;
+    const p = local(e);
+    if (!p) return;
+    shockwave(p.x, p.y);
     start();
   });
 
-  canvas.addEventListener("pointerleave", () => {
-    mouse.active = false;
-    mouse.tx = mouse.ty = -1e4;
-  });
+  document.addEventListener("pointermove", (e) => {
+    // Touch never repels (phones must scroll), and neither does anything
+    // under reduced motion: the portrait stays still. Read live, so changing
+    // the OS setting applies without a reload.
+    if (e.pointerType === "touch" || reducedMotion.matches) return;
+    const p = local(e);
+    if (!p) {
+      if (mouse.active) release();
+      return;
+    }
+    mouse.x = p.x;
+    mouse.y = p.y;
+    mouse.active = true;
+    start();
+  }, { passive: true });
+
+  document.documentElement.addEventListener("pointerleave", release);
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => {

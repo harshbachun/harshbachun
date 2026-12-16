@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Harsh Bachun — Software engineering student</title>
+    <title>Harsh B.</title>
     <meta name="description" content="Harsh Bachun is a software engineering student at the University of Mauritius, building toward AI agents and automotive software." />
     <link rel="canonical" href="https://harshbachun.github.io/harshbachun/" />
     <meta name="theme-color" content="#0b0b0c" />
@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
     <meta name="hb:github-user" content="harshbachun" /><meta name="hb:timezone" content="Indian/Mauritius" />
   </head>
   <body data-page="home">
@@ -177,7 +177,7 @@
         <p class="hero__intro">Software engineering student at the University of Mauritius. Building toward AI agents and automotive software.</p>
         <dl class="telemetry label" aria-label="Live status">
           <div class="telemetry__item"><dt>MRU</dt><dd data-telemetry="time">UTC+4</dd></div>
-          <div class="telemetry__item"><dt>Last commit</dt><dd data-telemetry="commit" data-fallback="2026-12-10T19:06:43+00:00">10 DEC</dd></div>
+          <div class="telemetry__item"><dt>Last commit</dt><dd data-telemetry="commit" data-fallback="2026-12-10T20:47:23Z">10 DEC</dd></div>
           <div class="telemetry__item"><dt>Learning</dt><dd>SQL</dd></div>
           <div class="telemetry__item"><dt>Building</dt><dd><span class="telemetry__live" aria-hidden="true"></span>This portfolio</dd></div>
         </dl>
@@ -191,7 +191,7 @@
           </header>
           <div class="readouts">
             <article class="readout" aria-labelledby="w-relay">
-              <a class="readout__media" href="work/relay/" tabindex="-1" aria-hidden="true">
+              <a class="readout__media" data-dev-cursor href="work/relay/" tabindex="-1" aria-hidden="true">
                 <img src="assets/img/demo/relay.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
@@ -203,7 +203,7 @@
               </div>
             </article>
             <article class="readout" aria-labelledby="w-pit-wall">
-              <a class="readout__media" href="work/pit-wall/" tabindex="-1" aria-hidden="true">
+              <a class="readout__media" data-dev-cursor data-cursor-color="#ff3b30" data-cursor-ink="light" href="work/pit-wall/" tabindex="-1" aria-hidden="true">
                 <img src="assets/img/demo/pit-wall.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
@@ -215,7 +215,7 @@
               </div>
             </article>
             <article class="readout" aria-labelledby="w-desk-panel">
-              <a class="readout__media" href="work/desk-panel/" tabindex="-1" aria-hidden="true">
+              <a class="readout__media" data-dev-cursor data-cursor-color="#ffb020" data-cursor-ink="dark" href="work/desk-panel/" tabindex="-1" aria-hidden="true">
                 <img src="assets/img/demo/desk-panel.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
@@ -240,7 +240,7 @@
           <div class="lab">
             <ol class="lab__list" data-lab-list>
               <li>
-                <a class="lab__row" href="work/tap-tempo/" data-preview-img="assets/img/demo/tap-tempo.svg" data-preview-caption="Tap along to a track and get its BPM. My first complete web app.">
+                <a class="lab__row" href="work/tap-tempo/" data-cursor-color="#ff4fa3" data-cursor-ink="light" data-preview-img="assets/img/demo/tap-tempo-preview.svg" data-preview-caption="Tap along to a track and get its BPM. My first complete web app.">
                   <span class="lab__num label">04</span>
                   <span class="lab__title">Tap Tempo</span>
                   <span class="lab__meta"><span class="lab__type label">Web</span><span class="lab__year label">2026</span></span>
@@ -248,7 +248,7 @@
                 </a>
               </li>
               <li>
-                <a class="lab__row" href="work/keycap-badges/" data-preview-img="assets/img/demo/keycap-badges.svg" data-preview-caption="A Python script that generates 3D push-button SVG badges for a GitHub profile.">
+                <a class="lab__row" href="work/keycap-badges/" data-cursor-color="#22c3ee" data-cursor-ink="dark" data-preview-img="assets/img/demo/keycap-badges-preview.svg" data-preview-caption="A Python script that generates 3D push-button SVG badges for a GitHub profile.">
                   <span class="lab__num label">05</span>
                   <span class="lab__title">Keycap Badges</span>
                   <span class="lab__meta"><span class="lab__type label">Tool</span><span class="lab__year label">2026</span></span>
@@ -256,7 +256,7 @@
                 </a>
               </li>
               <li>
-                <a class="lab__row" href="work/cache-lab/" data-preview-img="assets/img/demo/cache-lab.svg" data-preview-caption="An interactive visual of how a CPU cache hits and misses, built to understand a lecture.">
+                <a class="lab__row" href="work/cache-lab/" data-cursor-color="#2ecc71" data-cursor-ink="dark" data-preview-img="assets/img/demo/cache-lab-preview.svg" data-preview-caption="An interactive visual of how a CPU cache hits and misses, built to understand a lecture.">
                   <span class="lab__num label">06</span>
                   <span class="lab__title">Cache Lab</span>
                   <span class="lab__meta"><span class="lab__type label">Hardware</span><span class="lab__year label">2026</span></span>
@@ -264,7 +264,7 @@
                 </a>
               </li>
               <li>
-                <a class="lab__row" href="work/sql-garage/" data-preview-img="assets/img/demo/sql-garage.svg" data-preview-caption="A practice database of cars, parts and service records for learning SQL joins.">
+                <a class="lab__row" href="work/sql-garage/" data-cursor-color="#ff7a1a" data-cursor-ink="light" data-preview-img="assets/img/demo/sql-garage-preview.svg" data-preview-caption="A practice database of cars, parts and service records for learning SQL joins.">
                   <span class="lab__num label">07</span>
                   <span class="lab__title">SQL Garage</span>
                   <span class="lab__meta"><span class="lab__type label">Database</span><span class="lab__year label">2026</span></span>
@@ -274,7 +274,10 @@
             </ol>
             <aside class="lab__preview" aria-hidden="true">
               <figure>
-                <img data-lab-preview-img src="assets/img/demo/tap-tempo.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                <div class="lab__preview-visual" data-dev-cursor data-cursor-color="#ff4fa3" data-cursor-ink="light">
+                  <img data-lab-preview-img src="assets/img/demo/tap-tempo-preview.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                  <span class="lab__preview-num" data-lab-preview-num>04</span>
+                </div>
                 <figcaption data-lab-preview-caption>Tap along to a track and get its BPM. My first complete web app.</figcaption>
               </figure>
             </aside>
@@ -294,7 +297,7 @@
               <p>I&#x27;m most drawn to AI agents — systems where specialised parts hand work to each other — and to software that lives inside cars. Away from the screen I DJ, follow motorsport and play more games than I should.</p>
             </div>
             <dl class="spec">
-              <div class="spec__row"><dt class="label">Based in</dt><dd>Mauritius</dd></div>
+              <div class="spec__row"><dt class="label">Based in</dt><dd class="spec__place">Mauritius<span class="flag-lines" role="img" aria-label="Flag of Mauritius"><i></i><i></i><i></i><i></i></span></dd></div>
               <div class="spec__row"><dt class="label">Studying</dt><dd>BSc (Hons) Software Engineering, University of Mauritius</dd></div>
               <div class="spec__row"><dt class="label">Learning</dt><dd>Python · HTML · CSS · SQL</dd></div>
               <div class="spec__row"><dt class="label">Drawn to</dt><dd>AI agents · automation · automotive software</dd></div>

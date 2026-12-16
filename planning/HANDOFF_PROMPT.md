@@ -1,50 +1,85 @@
-# Handoff prompt — Harsh Bachun portfolio
+# Handoff prompt: Harsh Bachun portfolio
 
-Paste everything below the line into a new Claude Code session on `harshbachun/harshbachun`.
+Paste everything below the line into a new Claude Code session. Last updated 2026-12-17.
 
 ---
 
-You are continuing work on my personal developer portfolio as my Senior Product Designer, UI/UX architect and frontend engineering partner. Work collaboratively: be opinionated, challenge weak ideas, ask one focused question at a time, and don't implement design changes I haven't approved.
+You're continuing work on my personal developer portfolio as my Senior Product Designer, UI/UX architect and frontend engineering partner. Work collaboratively. Be opinionated, challenge weak ideas, and ask one focused question at a time. Don't implement design changes I haven't approved.
 
-## Read first
-1. `planning/PORTFOLIO_PLAN.md` — the decision log (D1–D13 plus revisions). It's the source of truth for every design decision; don't relitigate them.
-2. `planning/IMPLEMENTATION_SPEC.md` — architecture, file layout, quality targets, milestones.
-3. Work on branch `claude/intelligent-bell-vb7mtz`. Never push to `main`; no PR unless I ask.
+## The setup (read this first; it's easy to get wrong)
+- **One repo, two roles.** `harshbachun/harshbachun` is my **GitHub profile repo**. Its root `README.md` is my profile introduction and must never be replaced or reworded unless I ask. The portfolio website is built from the same repo and hosted on GitHub Pages at `https://harshbachun.github.io/harshbachun/`. Only `site/` gets deployed.
+- **The portfolio has its own README: `PORTFOLIO.md` at the repo root** (decided 2026-12-15, not written yet). It holds the build notes and every credit, such as the cursor art, PhoneBox, fonts and Bencho's physics. Credits go there, not on the site.
+- **Work on branch `claude/intelligent-bell-vb7mtz`.** Never push to `main` and don't open a PR unless I ask. At launch, the branch gets merged so that `main`'s `README.md` wins (it's newer than the branch's copy). Then the profile README gets a link to the site.
+- **Local working copy:** my Obsidian vault at `C:\Users\harsh\Documents\Obsidian\harshbachun` is a git checkout of that branch. `private/` (scratch notes and restore points) and `.obsidian/` are gitignored.
 
-## Where things stand
-- A **working prototype** covering milestones 1–5 is built and committed, with **demo content only**. It is **not launched**: no Pages workflow exists, Pages is not enabled, and nothing is on `main`. I explicitly said "no launching for now".
-- Private preview artifact (owner-only): https://claude.ai/artifact/SU6pLC9ZEnU7egGeHYi53k (slug `ce3d21ef-5056-4689-bc10-a6872def4247`). It's a copy of `site/` with links rewritten to explicit `index.html`, a `claude:search` meta added, and no CV PDF or 404 page. In that viewer, the CV download and the live GitHub commit fetch don't work; that's expected.
+## Read next
+1. `planning/PORTFOLIO_PLAN.md` is the decision log: D1–D13, then "Decisions after the prototype (2026-12-11 → 12-15)". It's the source of truth, so don't relitigate anything in it.
+2. `planning/PROJECTS-DRAFT.md` has the drafted real-project write-ups, with my open gaps marked `[Harsh: …]`.
+3. `planning/STRUCTURE.md` covers the folder layout and the rules.
+4. `planning/IMPLEMENTATION_SPEC.md` covers architecture, quality targets and milestones.
 
-## Direction: "Signal Acquisition" (approved)
-- Personality: ambition and craft shown through execution, never claimed. Honest learner framing: learning Python/HTML/CSS/SQL; no skill bars or badge walls.
-- Look: dark and technical. Graphite `#0b0b0c`, warm off-white `#edebe6`, Digital Blue `#0066ff` as a rare signal colour (`#3385ff` for small text/links). No glows, gradients, glass or SaaS cards.
-- Type: Archivo variable (wide 125% headlines, normal-width body) and JetBrains Mono for labels and data. Self-hosted woff2 files.
-- Home: Hero (my ASCII self-portrait at my DJ decks → full-width "Harsh Bachun" → intro → telemetry bar) → 01 Work (featured readout panels) → 02 Lab (spec-sheet index with status labels) → 03 About (short story + spec-sheet readout) → 04 Open channel (email + copy, LinkedIn, GitHub, CV).
-- Navigation: the telemetry docks as a fixed status bar showing `0N / SECTION`, links and a progress line. Phones get a menu button and a full-screen `<dialog>` index.
-- Motion: minimal. Only the hero animates.
-- **Hero, current state (my decision, overriding the earlier "focus lens"):** a scan-line boot (rows lock in behind a blue line with a glyph flicker), then **my original particle repel**: characters scatter from the mouse/pen and drift back, using the physics constants from my original prototype. It ignores touch so phones can scroll. Possible next options I haven't decided on: my original random fly-in entrance instead of or alongside the scan boot, and enabling repel on touch.
+## Where things stand (2026-12-17)
+- The prototype (milestones 1–5) is built with **demo content** and every decision up to 2026-12-15 is in the build source. A fresh `python tools/build_site.py` reproduces the approved preview. **It isn't launched:** there's no Pages workflow, Pages isn't enabled, and nothing has gone to `main`.
+- **Real content is next.** The approved lineup (in `PORTFOLIO_PLAN.md`, 2026-12-15) replaces the 7 demo projects:
+  - Work: 01 Mizu, 02 Deskmate, 03 CodeDeck, 04 Car Interfaces. Car Interfaces is a write-up only, because its repo is private, so the spec row reads "Code: Private".
+  - Lab: AuxLink and BPM Finder.
+  - Each Role line says plainly that the project was built with AI coding tools, mainly Claude Code, as a pair.
+- **Waiting on me:**
+  - Mizu "What broke", Deskmate "What's next", and the CodeDeck pairing story.
+  - Confirm the Role lines.
+  - Context on the Car Interfaces instructor and learners, and whether its screenshots can be used.
+  - Whether BPM Finder was my first complete web app.
+  - Whether the hero tagline keeps "toward AI agents".
+- There's no preview artifact to keep in sync. The local preview server is the reference.
 
 ## Code map
-- `site/` is everything that gets published. `site/content/profile.json` and `site/content/projects.json` are the **only** content sources (demo data now; `featured: true` → Work, otherwise Lab; statuses SHIPPED / PROTOTYPE / IN PROGRESS / EXPERIMENT / ARCHIVED).
-- `site/templates/{base,home,project,404}.html` are filled by `tools/build_site.py` (stdlib Python). It generates `site/index.html`, `site/work/<slug>/index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, demo SVG visuals, the favicon and a placeholder CV PDF. **Never hand-edit generated HTML**: edit content/templates, then run `python3 tools/build_site.py`.
-- CSS: `site/assets/css/{tokens,base,layout,components}.css`. JS (ES modules, no dependencies): `main.js` (also lab preview + copy-to-clipboard), `portrait.js`, `telemetry.js` (Mauritius time, last public push via GitHub API with build-time fallback), `statusbar.js`.
-- Portrait art: `site/assets/art/portrait-desktop.txt` (144×74) and `portrait-mobile.txt` (72 cols, made by `tools/ascii_downsample.py`).
-- Preserve untouched: `README.md` (profile README), `docs/images/*` (README badges), `tools/make_badges.py`.
+- `site/content/profile.json` and `site/content/projects.json` are the **only** content sources. `featured: true` puts a project in Work, otherwise Lab. The statuses are SHIPPED, PROTOTYPE, IN PROGRESS, EXPERIMENT and ARCHIVED. Optional per-project fields are `cursor_color` and `cursor_ink` (light or dark), plus `image` and `image_alt`.
+  - The profile has `short_name` ("Harsh B."), used for tab titles. `og:title` keeps the full name.
+  - In the About readout, a third item `"flag-mu"` on a row adds the Mauritius flag.
+- `site/templates/{base,home,project,404}.html` are filled in by `tools/build_site.py` (stdlib Python). The build generates the HTML pages, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, the favicon, a placeholder CV, and the demo visuals: `<slug>.svg`, plus `<slug>-preview.svg` for Lab rows. **Never hand-edit the generated HTML.**
+- CSS: `site/assets/css/{tokens,base,layout,components}.css`.
+- JS (ES modules, no dependencies, all loaded from `main.js`):
+  - `portrait.js`: scan boot, plus the particle repel using Bencho's physics.
+  - `reveal.js`: scroll reveal.
+  - `dev-cursor.js`: developer cursor with per-project colours.
+  - `statusbar.js`: progress spring.
+  - `scroll-fade.js`: page-edge fades.
+  - `swap-text.js`: Lab preview number swap.
+  - `telemetry.js`: telemetry.
+- Portrait art: `site/assets/art/portrait-desktop.txt` and `portrait-mobile.txt`.
+- Leave these untouched: `README.md` (profile), `docs/images/*` (profile badges), `tools/make_badges.py`.
+- `archive/original-prototype/` is my first single-file prototype, kept for reference.
 
-## How to preview and test
-- Build: `python3 tools/build_site.py`.
-- Serve under the real path: symlink `site` to `<scratch>/serve/harshbachun`, then run `python3 -m http.server 8765` in `serve` and open `/harshbachun/`.
-- Check with Playwright (preinstalled; don't reinstall) at 1440×900 and 390×844 (touch), with JS disabled, and with reduced motion. Also capture a mid-boot frame and a hover-repel frame, and check for console errors.
+## Build and preview
+- Build: `python tools/build_site.py`.
+- Preview: `python tools/serve.py` (port 8781, caching off) and open http://127.0.0.1:8781/, or start "portfolio" from `.claude/launch.json`.
+- Check at desktop and phone widths, with reduced motion, and with JS off. Also check the console for errors.
 
-## Open items (not blocking)
-- Real projects and copy (I said "use demo data for now; personal projects later"). When we get there, settle how to describe AI-assisted authorship honestly. Candidate real projects reviewed earlier: DeskMate (shipped), CodeDeck (prototype, needs screenshots), DriveWell / Car-Interfaces (private; needs permission and data redaction), BPM Finder (lab).
-- Real email and CV, an OG image, an axe accessibility scan, and trimming fonts (~130 KB vs the 120 KB budget). These are milestone 6.
-- Milestone 7, **only when I say launch**: add `.github/workflows/pages.yml` (build + deploy `site/`), I set Settings → Pages → Source: GitHub Actions, verify at `https://harshbachun.github.io/harshbachun/`, then, with my OK, link the site from the profile README. A custom domain may come later; all paths are relative.
-- After each change, update the preview artifact by republishing the changed files (patch mode) with the current version as base.
+## Open items
+- Move the real content into `projects.json`. Real visuals replace the demo SVGs.
+- Write `PORTFOLIO.md` with these credits:
+  - "Cursor: Windows 11 Cursors Concept by Jepri Creations"
+  - PhoneBox by Ersin Koç (MIT)
+  - Bencho's "Particles" (MIT)
+  - Archivo and JetBrains Mono (OFL)
+- READMEs for AuxLink and BPM Finder, so their Lab cards can link to the repos.
+- Milestone 6:
+  - Real email (the placeholder is `hello@example.com`) and CV.
+  - An OG image.
+  - An axe accessibility scan.
+  - Trim the fonts to the 120 KB budget.
+- Decide whether `planning/` stays in the public repo at launch.
+- Milestone 7, **only when I say launch**:
+  1. Add `.github/workflows/pages.yml`, which builds and deploys `site/`.
+  2. I set Pages → Source: GitHub Actions.
+  3. Verify the live site.
+  4. Merge to `main`, keeping `main`'s README.
+  5. With my OK, link the site from the profile README.
 
 ## Working rules
-- Keep `planning/PORTFOLIO_PLAN.md` updated with every decision (short entries), and commit with clear messages.
-- Be token-efficient: don't re-explain settled decisions.
-- Ask me before anything outward-facing: launching, enabling Pages, editing the README, or making the preview shareable.
+- Keep `planning/PORTFOLIO_PLAN.md` updated with every decision (short, dated entries), and commit with clear messages.
+- Before risky changes, make a restore point (a copy under `private/restore-points/`, or a commit).
+- Ask me before anything outward-facing: launching, enabling Pages, editing the profile README, or making anything public.
+- Be token-efficient, and don't re-explain settled decisions.
 
 Start by asking me what I want to change or build next.

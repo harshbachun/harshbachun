@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/serve.py", "8781"],
+      "port": 8781,
+      "autoPort": false
+    }
+  ]
+}

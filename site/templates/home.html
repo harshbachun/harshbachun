@@ -41,7 +41,10 @@
             </ol>
             <aside class="lab__preview" aria-hidden="true">
               <figure>
-                <img data-lab-preview-img src="{{lab_first_image}}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                <div class="lab__preview-visual" data-dev-cursor{{lab_first_cursor}}>
+                  <img data-lab-preview-img src="{{lab_first_image}}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                  <span class="lab__preview-num" data-lab-preview-num>{{lab_first_num}}</span>
+                </div>
                 <figcaption data-lab-preview-caption>{{lab_first_summary}}</figcaption>
               </figure>
             </aside>
