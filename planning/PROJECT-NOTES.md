@@ -4,7 +4,7 @@ Working notes that aren't on the site. The write-ups themselves live in `site/co
 
 ## Pictures
 They live in `site/assets/img/work/` as 1600 × 1000 WebP on a plain `#121213` background. A project shows a placeholder until `image` and `image_alt` are set in `projects.json`.
-- **Corolla Fielder:** decided 2026-12-28 to show the screens as they are, with the number plate and emblem, once Harsh's friend agrees. **Don't publish them before that.** Lead with the home screen, then the equaliser and music screens. Recapture those two with a song playing.
+- **Corolla Fielder:** decided 2026-12-28 to show the screens as they are, with the number plate and emblem, and Harsh's friend has agreed (2026-12-28). The site uses Harsh's own photo of the console in the car, with the background removed; the full-size cutout is in `private/pictures/`. If more screens are added, lead with the home screen, then the equaliser and music screens. Recapture those two with a song playing.
 - **Mizu:** `android-main-night-v2.png` and `android-spill-v2.png` from its repo.
 - **Deskmate:** `hero.png` from its repo.
 - **AuxLink:** `auxlink-first-launch.png` from its vault folder.

@@ -24,6 +24,8 @@
       },
       "cursor_color": "#ff3b30",
       "cursor_ink": "light",
+      "image": "assets/img/work/corolla-fielder.webp",
+      "image_alt": "The launcher running on the screen of the Corolla Fielder's dashboard, above the climate controls. Its home screen shows the red car, the time and a Bluetooth music card.",
       "problem": "The screen in a friend's 2016 Toyota Corolla Fielder runs Android, but nothing on it was made for that car. I'm building it a home screen of its own, with music, radio and sound controls that suit a car.",
       "role": "Solo project: design, Android app, and testing on a tablet and in the car. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
       "decisions": [
