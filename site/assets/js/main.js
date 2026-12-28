@@ -26,7 +26,12 @@ if (labList) {
   const setNum = numEl ? createSwapText(numEl) : null;
   const show = (row) => {
     if (!row || !img) return;
-    if (img.getAttribute("src") !== row.dataset.previewImg) img.src = row.dataset.previewImg;
+    if (img.getAttribute("src") !== row.dataset.previewImg) {
+      // Smaller copies first, so the browser never starts on the full-size one.
+      if (row.dataset.previewSet) img.srcset = row.dataset.previewSet;
+      else img.removeAttribute("srcset");
+      img.src = row.dataset.previewImg;
+    }
     caption.textContent = row.dataset.previewCaption;
     const num = row.querySelector(".lab__num")?.textContent.trim();
     if (setNum && num) setNum(num);

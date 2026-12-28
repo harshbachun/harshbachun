@@ -1,7 +1,7 @@
       <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// About">
         <div class="hero__display">
           <figure class="portrait" data-portrait>
-            <canvas class="portrait__canvas" role="img" aria-label="{{portrait_label}}"></canvas>
+            <canvas class="portrait__canvas" style="{{portrait_size}}" role="img" aria-label="{{portrait_label}}"></canvas>
             <pre class="portrait__text" aria-label="{{portrait_label}}">{{portrait_desktop}}</pre>
           </figure>
         </div>
@@ -56,7 +56,7 @@
             <aside class="lab__preview" aria-hidden="true">
               <figure>
                 <div class="lab__preview-visual" data-dev-cursor{{lab_first_cursor}}>
-                  <img data-lab-preview-img src="{{lab_first_image}}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                  <img data-lab-preview-img src="{{lab_first_image}}"{{lab_first_srcset}} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
                   <span class="lab__preview-num" data-lab-preview-num>{{lab_first_num}}</span>
                 </div>
                 <figcaption data-lab-preview-caption>{{lab_first_summary}}</figcaption>
