@@ -45,11 +45,6 @@
 .key:active { --key-edge: var(--signal); }
 .key:active .key__top { transform: translateY(0); }
 
-.key[data-state="done"] {
-  --key-edge: var(--signal);
-  color: var(--signal-soft);
-}
-
 /* Reduced motion: the face stays put; the colour still responds. */
 @media (prefers-reduced-motion: reduce) {
   .key .key__top,
@@ -734,6 +729,11 @@
 
 .channel__row dd {
   display: contents;
+}
+
+/* One width for all four buttons, set by the longest label. */
+.channel__action {
+  width: 7.5rem;
 }
 
 .channel__value {

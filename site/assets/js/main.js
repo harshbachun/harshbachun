@@ -42,24 +42,3 @@ if (labList) {
   labList.addEventListener("pointerover", (e) => show(e.target.closest(".lab__row")));
   labList.addEventListener("focusin", (e) => show(e.target.closest(".lab__row")));
 }
-
-// Contact: copy email to clipboard, falling back to the mail link.
-const status = document.querySelector("[data-copy-status]");
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  const label = button.querySelector(".key__top") || button;
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(button.dataset.copy);
-      label.textContent = "Copied";
-      button.dataset.state = "done";
-      if (status) status.textContent = "Email address copied to clipboard.";
-      setTimeout(() => {
-        label.textContent = "Copy";
-        delete button.dataset.state;
-        if (status) status.textContent = "";
-      }, 2000);
-    } catch {
-      window.location.href = `mailto:${button.dataset.copy}`;
-    }
-  });
-});

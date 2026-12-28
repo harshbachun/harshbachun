@@ -148,6 +148,9 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: About moved up, full name in the top bar (Harsh asked).** Order and numbers are now 00 About, 01 Work, 02 Lab, 03 Contact, in the menus too. The hero shares About's label. The top bar says "Harsh Bachun" instead of "HB"; phones leave out the project name there, and screens under 360px show only the name. The line above the footer is gone.
 - **2026-12-28: `PORTFOLIO.md` written.** Build notes, credits and licence texts, each checked at its source. Bencho has had paid blocks under other terms since 2026-10-12; "Particles" is a free one, still MIT. Not confirmed: who made the button example Harsh sent on 2026-12-28.
 - **2026-12-28: The Portfolio branch's `README.md` now holds the credits and licensing (Harsh asked).** It replaces `PORTFOLIO.md`. `main`'s `README.md` stays the profile intro, so the launch merge must keep it and add the portfolio's as `PORTFOLIO.md`.
+- **2026-12-28: Section dividers are as wide as the content (Harsh asked),** not the full screen.
+- **2026-12-28: Contact buttons (Harsh asked).** All four are the same width (7.5rem). The email's Copy button is now "Mail me" and opens a new email; the copy code is gone.
+- **2026-12-28: Contact heading is "Let's talk" (Harsh asked),** instead of "Open channel". The line under it now ends "Say hello."
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

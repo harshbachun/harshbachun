@@ -8,8 +8,19 @@
 }
 
 .section {
+  position: relative;
   padding-block: var(--s-9) var(--s-10);
+}
+
+/* Divider, as wide as the content. */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(min(100%, var(--wrap)) - 2 * var(--gutter));
   border-top: 1px solid var(--line);
+  transform: translateX(-50%);
 }
 
 /* Jumping to the first section stops flush under the status bar, so the hero is

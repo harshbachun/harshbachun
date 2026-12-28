@@ -276,6 +276,7 @@ def build():
         "about_readout": about_readout,
         "contact_invite": esc(contact["invite"]),
         "email": esc(contact["email"]),
+        "email_label": esc(contact["email"]).replace("@", "<wbr>@"),
         "linkedin": esc(contact["linkedin"]),
         "linkedin_label": esc(contact["linkedin"].replace("https://www.", "").rstrip("/")).replace("/", "/<wbr>"),
         "github": esc(contact["github"]),
