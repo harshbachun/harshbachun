@@ -4,6 +4,21 @@
 // overshoot (Animate UI Scroll Progress: stiffness 250, damping 40), so it
 // doesn't jump on wheel steps; under reduced motion it tracks the scroll exactly.
 
+// "01 /// Work" with its slashes in their own span, so CSS can fade them
+// (tools/build_site.py writes the same markup).
+function setLabel(label, text) {
+  label.replaceChildren(
+    ...text.split(/(\/+)/).map((part) => {
+      if (!part.startsWith("/")) return part;
+      const slashes = document.createElement("span");
+      slashes.className = "slashes";
+      slashes.setAttribute("aria-hidden", "true");
+      slashes.textContent = part;
+      return slashes;
+    }),
+  );
+}
+
 export function initStatusbar() {
   const bar = document.querySelector(".statusbar");
   if (!bar) return;
@@ -91,7 +106,7 @@ export function initStatusbar() {
     first = false;
     if (!current) return;
     const text = current.dataset.section;
-    if (label.textContent !== text) label.textContent = text;
+    if (label.textContent !== text) setLabel(label, text);
     const id = current.id;
     navLinks.forEach((a) => {
       if (a.dataset.nav === id) a.setAttribute("aria-current", "true");

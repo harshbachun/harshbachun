@@ -12,13 +12,15 @@ const RAMP = " .:-=+*#%@";
 const INK = "237, 235, 230"; // --text
 const LINE_HEIGHT = 1.1;
 
-// Load animation: the original prototype's constants.
-const FADE_SECONDS = 1.5;
-const GATHER_SECONDS = 2.5;
-const SHIMMER_SECONDS = 3;
-const MAX_DELAY = 0.4; // each glyph starts up to this late
-const SCATTER = 0.9; // of the canvas's shorter side (min 220px)
-const LOAD_DAMP = 0.92;
+// Load animation. Values tuned live by Harsh on 2026-12-28: a quick snap into place.
+const FADE_SECONDS = 0.1;
+const GATHER_SECONDS = 0.2;
+const GATHER_PULL = 0.21; // spring strength once gathered
+const SHIMMER_SECONDS = 0.3; // how long the sway and twinkle last
+const SHIMMER_ALPHA = 0.05; // twinkle strength (0 = none)
+const MAX_DELAY = 0.2; // each glyph starts up to this late
+const SCATTER = 0.1; // of the canvas's shorter side (min 220px)
+const LOAD_DAMP = 0.76;
 
 // Repel physics (Bencho):
 //  - The push falls off with the SQUARE of distance, so the edge is soft and
@@ -60,10 +62,8 @@ const alphaFor = (level) => 0.28 + 0.72 * (level / 9);
 export async function initPortrait(figure) {
   const canvas = figure.querySelector("canvas");
   const ctx = canvas.getContext("2d");
-  const sources = {
-    desktop: parse(figure.querySelector(".portrait__text--desktop").textContent),
-    mobile: parse(figure.querySelector(".portrait__text--mobile").textContent),
-  };
+  // One portrait at every screen size, scaled to fit.
+  const art = parse(figure.querySelector(".portrait__text").textContent);
 
   try {
     await document.fonts.load('12px "JetBrains Mono"');
@@ -71,7 +71,7 @@ export async function initPortrait(figure) {
     /* fall back to whatever monospace is available */
   }
 
-  let art, fs, adv, lh, width, height, dpr;
+  let fs, adv, lh, width, height, dpr;
   let particles = [];
   // Glyph atlas: each ramp character pre-drawn once, then copied with drawImage.
   const atlas = document.createElement("canvas");
@@ -83,7 +83,6 @@ export async function initPortrait(figure) {
   let booted = false;
 
   function layout() {
-    art = narrow.matches ? sources.mobile : sources.desktop;
     const display = figure.parentElement;
     const maxW = display.clientWidth;
     const maxH = window.innerHeight * (narrow.matches ? 0.5 : 0.6);
@@ -251,14 +250,14 @@ export async function initPortrait(figure) {
         const gather = 1 - (1 - Math.min(age / GATHER_SECONDS, 1)) ** 3;
         // The shimmer and sway ease out over their last half second.
         const life = Math.min(1, Math.max(0, (SHIMMER_SECONDS - age) / 0.5));
-        const pull = 0.01 + gather * 0.08;
+        const pull = 0.01 + gather * GATHER_PULL;
         const swayX = Math.sin(elapsed * 0.5 + p.hy * 0.1) * 0.15 * life;
         const swayY = Math.cos(elapsed * 0.5 + p.hx * 0.1) * 0.15 * life;
         p.vx = (p.vx + ((p.hx - p.x) * pull + swayX) * dt) * damp;
         p.vy = (p.vy + ((p.hy - p.y) * pull + swayY) * dt) * damp;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        const shimmer = Math.sin(elapsed * 2 + p.phase) * 0.1 * life;
+        const shimmer = Math.sin(elapsed * 2 + p.phase) * SHIMMER_ALPHA * life;
         const alpha = Math.min(1, alphaFor(p.level) * fade + shimmer);
         if (alpha > 0.003) drawGlyph(p.level, p.x, p.y, alpha);
       }

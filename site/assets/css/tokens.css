@@ -66,4 +66,6 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --bar-h: 3rem;
   --radius: 2px;
+  --radius-tag: 6px;
+  --radius-frame: clamp(12px, 1.25vw, 18px); /* picture frames */
 }

@@ -39,7 +39,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
   - `scroll-fade.js`: page-edge fades.
   - `swap-text.js`: Lab preview number swap.
   - `telemetry.js`: telemetry.
-- Portrait art: `site/assets/art/portrait-desktop.txt` and `portrait-mobile.txt`.
+- Portrait art: `site/assets/art/portrait-desktop.txt`, used at every screen size.
 - Leave these untouched: `README.md` (profile), `docs/images/*` (profile badges), `tools/make_badges.py`.
 - `archive/original-prototype/` is my first single-file prototype, kept for reference.
 
@@ -57,8 +57,6 @@ You're continuing work on my personal developer portfolio as my Senior Product D
   - Archivo and JetBrains Mono (OFL)
 - READMEs for AuxLink and BPM Finder, so their Lab cards can link to the repos.
 - Milestone 6:
-  - Real CV (the email is in, 2026-12-28).
-  - An OG image.
   - An axe accessibility scan.
   - Trim the fonts to the 120 KB budget.
 - Decide whether `planning/` stays in the public repo at launch.

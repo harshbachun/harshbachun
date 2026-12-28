@@ -131,6 +131,14 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Real contact email added; working branch renamed to `Portfolio`** (it was `claude/intelligent-bell-vb7mtz`). The CV is still a placeholder.
 - **2026-12-28: Raised buttons (Harsh's reference, in the site's colours).** Copy, Open, Download, Index and Close are now keys: `.key` is the edge, `.key__top` the face. The face sits 4px up, lifts to 6px on hover and pushes flat when pressed (100ms). The edge is `--line-strong`, Digital Blue on hover and press, with rounded corners (a quarter of the button's height, as in the reference). Under reduced motion the face stays still. This is a small exception to D11 (only the hero animates).
 - **2026-12-28: Link preview image added (Harsh picked version A).** The hero portrait with the name across it and the same intro as the site, 1200×630, in `site/assets/img/link-preview.png`. Every page uses it. It's a fixed picture, so redraw it if the intro changes. Real LinkedIn and WhatsApp previews can only be checked after launch.
+- **2026-12-28: FLX4 and Color Page pictures stay as they are.** Harsh says both already show demo content, so neither holds up the launch.
+- **2026-12-28: Publishing file prepared, not launched.** `.github/workflows/pages.yml` builds the site and publishes it when site files change on `main`. It leaves out `site/content` and `site/templates`. The GitHub profile README stays as it is (Harsh). At launch: turn off `preview_build`, merge to `main`, set Pages to GitHub Actions.
+- **2026-12-28: Real CV added.** One page, made from the projects and Harsh's LinkedIn export, in LinkedIn's section order. The site serves `site/assets/cv/harsh-bachun-cv.pdf`; the editable source is `private/cv/cv.html` (local only).
+- **2026-12-28: Rounded corners (Harsh asked).** Picture frames in Work, the Lab preview and project pages use `--radius-frame` (12px on phones, up to 18px on wide screens). Status tags and the cursor label use `--radius-tag` (6px). Buttons keep their own rounding; hairlines and full-width sections stay square.
+- **2026-12-28: Plain "-" only (Harsh asked).** No long dashes in the site's text, tab titles, list markers or the CV. Use "-" in new text too.
+- **2026-12-28: Section labels read "01 /// WORK" (Harsh asked),** with the slashes at 40% opacity, on the page and in the status bar. A project page adds its name after a single faint slash.
+- **2026-12-28: One ASCII portrait at every size (Harsh asked).** Phones show the same art as desktop, scaled to fit. The separate phone version (`portrait-mobile.txt`) is removed.
+- **2026-12-28: Start animation tuned by Harsh.** The portrait now snaps together quickly from close by, with a brief, faint twinkle. Values are at the top of `portrait.js`; the tuning page is in `private/tune-intro/` (local only).
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

@@ -105,18 +105,9 @@
   overflow: hidden;
 }
 
-.portrait__text--mobile {
-  display: none;
-}
-
 @media (max-width: 40rem) {
-  .portrait__text--desktop {
-    display: none;
-  }
-
-  .portrait__text--mobile {
-    display: block;
-    font-size: clamp(3px, 1.55vw, 7px);
+  .portrait__text {
+    font-size: 1vw; /* the full portrait, fitted to the column */
   }
 }
 
@@ -361,7 +352,7 @@
   display: inline-block;
   padding: 0.2em 0.55em;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-tag);
   color: var(--text-dim);
   white-space: nowrap;
 }
@@ -393,7 +384,9 @@
 }
 
 .readout__media {
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
   background: var(--surface);
 }
 
@@ -554,7 +547,9 @@
   }
 
   .lab__preview figure {
+    overflow: hidden;
     border: 1px solid var(--line);
+    border-radius: var(--radius-frame);
     background: var(--surface);
   }
 
@@ -778,7 +773,9 @@
 }
 
 .project-media {
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
   background: var(--surface);
 }
 
@@ -818,7 +815,7 @@
 }
 
 .log__block li::before {
-  content: "—";
+  content: "-";
   position: absolute;
   left: 0;
   color: var(--text-faint);
@@ -985,7 +982,7 @@
 }
 .dev-cursor-tag {
   padding: 0.2rem 0.45rem;
-  border-radius: 4px;
+  border-radius: var(--radius-tag);
   background: var(--cursor-bg, var(--signal));
   color: var(--cursor-fg, var(--text));
   transition: background-color 150ms ease, color 150ms ease;

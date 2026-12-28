@@ -22,6 +22,11 @@
   color: var(--signal-text);
 }
 
+/* The "///" in section labels, on the page and in the status bar */
+.slashes {
+  opacity: 0.4;
+}
+
 .section__title {
   font-size: var(--fs-h2);
   font-weight: 750;

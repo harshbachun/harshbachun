@@ -139,6 +139,11 @@ def cursor_attrs(p):
     return f' data-cursor-color="{esc(p["cursor_color"])}" data-cursor-ink="{esc(p.get("cursor_ink", "light"))}"'
 
 
+def section_label(text):
+    """Section label with its slashes wrapped, so CSS can fade them (statusbar.js does the same)."""
+    return re.sub(r" (/+) ", r' <span class="slashes" aria-hidden="true">\1</span> ', esc(text))
+
+
 def nav_markup(root, current=None):
     nav, menu = [], []
     for num, name, anchor in SECTIONS:
@@ -166,7 +171,7 @@ def page(base, profile, *, root, title, description, canonical, kind, main,
         "head_extra": head_extra,
         "page_kind": kind,
         "bar_docked": bar_docked,
-        "bar_section": esc(bar_section),
+        "bar_section": section_label(bar_section),
         "nav_items": nav_items,
         "menu_items": menu_items,
         "tz_label": esc(profile["telemetry"]["tz_label"]),
@@ -272,7 +277,6 @@ def build():
     home_main = fill(read(TEMPLATES / "home.html"), {
         "portrait_label": esc(profile["portrait_label"]),
         "portrait_desktop": art("portrait-desktop.txt"),
-        "portrait_mobile": art("portrait-mobile.txt"),
         "intro": esc(profile["intro"]),
         "tz_label": esc(tel["tz_label"]),
         "commit_iso": esc(commit_iso),
@@ -301,7 +305,7 @@ def build():
     )
     index_html = page(
         base, profile, root="", title=profile["title"], tab_title=profile["short_name"], description=profile["description"],
-        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 / Signal",
+        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 /// Signal",
         head_extra=telemetry_meta,
     )
     (SITE / "index.html").write_text(index_html, encoding="utf-8")
@@ -349,18 +353,18 @@ def build():
         })
         out = work_dir / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        section = "01 / Work" if p.get("featured") else "02 / Lab"
+        section = "01 /// Work" if p.get("featured") else "02 /// Lab"
         out.write_text(page(
-            base, profile, root=root, title=f"{p['title']} — Harsh Bachun", tab_title=f"{p['title']} — {profile['short_name']}", description=p["summary"],
+            base, profile, root=root, title=f"{p['title']} - Harsh Bachun", tab_title=f"{p['title']} - {profile['short_name']}", description=p["summary"],
             canonical=f"{site_url}work/{p['slug']}/", kind="project", main=main, bar_docked="true",
             bar_section=f"{section} / {p['title']}", current="work" if p.get("featured") else "lab",
         ), encoding="utf-8")
 
     # 404 (served at any path, so links use the site's absolute path)
     (SITE / "404.html").write_text(page(
-        base, profile, root=site_path, title="No signal — Harsh Bachun", tab_title=f"No signal — {profile['short_name']}", description="Page not found.",
+        base, profile, root=site_path, title="No signal - Harsh Bachun", tab_title=f"No signal - {profile['short_name']}", description="Page not found.",
         canonical=site_url, kind="404", main=fill(read(TEMPLATES / "404.html"), {"root": site_path}),
-        bar_docked="true", bar_section="-- / No signal", robots='<meta name="robots" content="noindex" />',
+        bar_docked="true", bar_section="-- /// No signal", robots='<meta name="robots" content="noindex" />',
     ), encoding="utf-8")
 
     # Sitemap
