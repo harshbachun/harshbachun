@@ -123,6 +123,7 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Harsh set the project order (replaces the order above).** Work: 01 Corolla Fielder, 02 my.t Box, 03 Mizu, 04 Deskmate, 05 Virtual DDJ-FLX4. Lab: 06 CodeDeck, 07 Color Page, 08 AuxLink, 09 BPM Finder. Virtual DDJ-FLX4 has a full write-up; its reason (practising without a controller and laptop) is confirmed by Harsh. CodeDeck and Color Page keep their full pages in the Lab.
 - **2026-12-28: Project pictures.** my.t Box sits in its preview's TV frame, and CodeDeck, Color Page and Virtual DDJ-FLX4 in tablet frames. All have transparent backgrounds, with no grey wall behind them. Only Corolla Fielder still has a placeholder.
 - **2026-12-28: Corolla Fielder has its picture.** Harsh's friend agreed to show the number plate and emblem. It's Harsh's photo of the console in the car, cut out on a transparent background. No project uses a placeholder now.
+- **2026-12-28: About section reworded** to match the hero intro and the projects: giving devices a second life, instead of AI agents. "Drawn to" is now old electronics, custom apps and car interfaces. The GitHub profile README is unchanged.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

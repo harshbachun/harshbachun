@@ -16,14 +16,14 @@
   },
   "about": {
     "paragraphs": [
-      "I'm a software engineering student who likes turning unconventional ideas into things that actually run. Right now that means learning the fundamentals properly while building tools I want to use myself.",
-      "I'm most drawn to AI agents — systems where specialised parts hand work to each other — and to software that lives inside cars. Away from the screen I DJ, follow motorsport and play more games than I should."
+      "I'm a software engineering student who likes giving devices a second life. A TV box, an Android tablet and the screen in a friend's car have all become something they weren't sold as.",
+      "Most of my projects start with something I want to use myself, and I learn the fundamentals as I build. Away from the screen I DJ, follow motorsport and play more games than I should."
     ],
     "readout": [
       ["Based in", "Mauritius", "flag-mu"],
       ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
       ["Learning", "Python · HTML · CSS · SQL"],
-      ["Drawn to", "AI agents · automation · automotive software"],
+      ["Drawn to", "Old electronics · custom apps · car interfaces"],
       ["Off-screen", "DJing · motorsport · gaming"]
     ]
   },
