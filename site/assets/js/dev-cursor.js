@@ -44,7 +44,7 @@ export function initDevCursor(label = "Harsh B") {
   arrow.setAttribute("aria-hidden", "true");
   // Arrow: "Windows 11 Cursors Concept" (light) by Jepri Creations,
   // https://www.deviantart.com/jepricreations, used under the pack's terms
-  // (free use with clear credit and a link; credited in PORTFOLIO.md).
+  // (free use with clear credit and a link; credited in the Portfolio branch's README).
   // Traced as vector from the pack's tailless arrow (32-unit grid): its edges
   // and corner radii were measured from the pixels. It's not symmetric: the
   // top edge falls at ~44deg, the bottom rises at ~26deg and curves in slightly (a swept-back

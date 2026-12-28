@@ -7,9 +7,9 @@ Paste everything below the line into a new Claude Code session. Last updated 202
 You're continuing work on my personal developer portfolio as my Senior Product Designer, UI/UX architect and frontend engineering partner. Work collaboratively. Be opinionated, challenge weak ideas, and ask one focused question at a time. Don't implement design changes I haven't approved.
 
 ## The setup (read this first; it's easy to get wrong)
-- **One repo, two roles.** `harshbachun/harshbachun` is my **GitHub profile repo**. Its root `README.md` is my profile introduction and must never be replaced or reworded unless I ask. The portfolio website is built from the same repo and hosted on GitHub Pages at `https://harshbachun.github.io/harshbachun/`. Only `site/` gets deployed.
-- **The portfolio has its own README: `PORTFOLIO.md` at the repo root** (written 2026-12-28). It holds the build notes and every credit, such as the cursor art, PhoneBox, fonts and Bencho's physics. Credits go there, not on the site.
-- **Work on branch `Portfolio`.** Never push to `main` and don't open a PR unless I ask. At launch, the branch gets merged so that `main`'s `README.md` wins (it's newer than the branch's copy). Then the profile README gets a link to the site.
+- **One repo, two roles.** `harshbachun/harshbachun` is my **GitHub profile repo**. On `main`, the root `README.md` is my profile introduction and must never be replaced or reworded unless I ask. The portfolio website is built from the same repo and hosted on GitHub Pages at `https://harshbachun.github.io/harshbachun/`. Only `site/` gets deployed.
+- **The portfolio's README is `README.md` on the `Portfolio` branch** (changed 2026-12-28; it was `PORTFOLIO.md`). It holds the build notes and every credit, such as the cursor art, PhoneBox, fonts and Bencho's physics. Credits go there, not on the site.
+- **Work on branch `Portfolio`.** Never push to `main` and don't open a PR unless I ask. The two branches have different `README.md` files on purpose. At launch, resolve the merge so `main` keeps its own `README.md` (the profile intro) and gets the portfolio's as `PORTFOLIO.md`. Never merge with GitHub's button. Then the profile README gets a link to the site.
 - **Local working copy:** my Obsidian vault at `C:\Users\harsh\Documents\Obsidian\harshbachun` is a git checkout of that branch. `private/` (scratch notes and restore points) and `.obsidian/` are gitignored.
 
 ## Read next
@@ -40,7 +40,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
   - `swap-text.js`: Lab preview number swap.
   - `telemetry.js`: telemetry.
 - Portrait art: `site/assets/art/portrait-desktop.txt`, used at every screen size.
-- Leave these untouched: `README.md` (profile), `docs/images/*` (profile badges), `tools/make_badges.py`.
+- Leave these untouched: `main`'s `README.md` (profile), `docs/images/*` (profile badges), `tools/make_badges.py`.
 - `archive/original-prototype/` is my first single-file prototype, kept for reference.
 
 ## Build and preview
@@ -50,7 +50,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 
 ## Open items
 - Virtual DDJ-FLX4 shows Pioneer DJ artwork (see `planning/PROJECT-NOTES.md`).
-- Write `PORTFOLIO.md` with these credits:
+- Done, in the Portfolio branch's `README.md`:
   - "Cursor: Windows 11 Cursors Concept by Jepri Creations"
   - PhoneBox by Ersin Koç (MIT)
   - Bencho's "Particles" (MIT)
@@ -64,7 +64,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
   1. Add `.github/workflows/pages.yml`, which builds and deploys `site/`.
   2. I set Pages → Source: GitHub Actions.
   3. Verify the live site.
-  4. Merge to `main`, keeping `main`'s README.
+  4. Merge to `main`, keeping `main`'s README and adding the portfolio's as `PORTFOLIO.md`.
   5. With my OK, link the site from the profile README.
 
 ## Working rules

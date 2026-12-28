@@ -3,7 +3,7 @@
 // characters start scattered, fade in and drift together into the portrait.
 // Interaction: characters are pushed away from the pointer and spring home
 // behind it; a press throws a shockwave. Physics from Bencho's "Particles"
-// (MIT, Copyright (c) 2026 Lorenzo Cabra; full text in PORTFOLIO.md), chosen over the original prototype's repel after
+// (MIT, Copyright (c) 2026 Lorenzo Cabra; full text in the Portfolio branch's README), chosen over the original prototype's repel after
 // a side-by-side comparison. Mouse and pen only, so touch scrolling on phones
 // is never captured; nothing moves under reduced motion. When everything has
 // settled, the loop parks.

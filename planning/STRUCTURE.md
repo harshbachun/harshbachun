@@ -17,8 +17,7 @@ harshbachun/                  vault root = repo root
 ├─ private/                   gitignored: scratch notes, never pushed
 ├─ .claude/launch.json        local preview server (serves site/ on :8781)
 ├─ .github/workflows/pages.yml  added only at launch (milestone 7)
-├─ PORTFOLIO.md               portfolio README: build notes and credits (not deployed)
-└─ README.md                  GitHub profile README (from the repo; don't overwrite)
+└─ README.md                  on Portfolio: build notes, credits and licensing. On main: the GitHub profile intro (don't overwrite)
 ```
 
 ## Rules

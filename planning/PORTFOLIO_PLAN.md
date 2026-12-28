@@ -141,12 +141,13 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Start animation tuned by Harsh.** The portrait now snaps together quickly from close by, with a brief, faint twinkle. Values are at the top of `portrait.js`; the tuning page is in `private/tune-intro/` (local only).
 - **2026-12-28: The top bar's section label and the clocks swap letter by letter (Harsh asked).** Same Swapping Text effect as the Lab preview number. A small exception to D11; under reduced motion they change at once.
 - **2026-12-28: Pre-launch check.** All nine pages work at 1440, 390 and 320px. Harsh chose three fixes: the footer now says "Plain HTML, CSS and JavaScript. No frameworks.", "Building" shows Corolla Fielder, and long addresses wrap after a slash on phones. Left as they are for now:
-  - `PORTFOLIO.md` with the credits isn't written.
+  - ~~`PORTFOLIO.md` with the credits isn't written.~~ Written, now `README.md`.
   - The home page's `<title>` is only "Harsh B.".
   - AuxLink has no README, so its Lab row has no link.
 - **2026-12-28: Hero readout and footer trimmed (Harsh asked).** The hero shows only the local time and "Learning"; "Last commit" and "Building" are gone, so the site no longer contacts GitHub. The footer is only the centered copyright line; the "Preview build" label and the line about HTML, CSS and JavaScript are gone.
 - **2026-12-28: About moved up, full name in the top bar (Harsh asked).** Order and numbers are now 00 About, 01 Work, 02 Lab, 03 Contact, in the menus too. The hero shares About's label. The top bar says "Harsh Bachun" instead of "HB"; phones leave out the project name there, and screens under 360px show only the name. The line above the footer is gone.
 - **2026-12-28: `PORTFOLIO.md` written.** Build notes, credits and licence texts, each checked at its source. Bencho has had paid blocks under other terms since 2026-10-12; "Particles" is a free one, still MIT. Not confirmed: who made the button example Harsh sent on 2026-12-28.
+- **2026-12-28: The Portfolio branch's `README.md` now holds the credits and licensing (Harsh asked).** It replaces `PORTFOLIO.md`. `main`'s `README.md` stays the profile intro, so the launch merge must keep it and add the portfolio's as `PORTFOLIO.md`.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

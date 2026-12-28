@@ -18,7 +18,7 @@ They live in `site/assets/img/work/` as 1600 × 1000 WebP on a plain `#121213` b
 - **AuxLink:** no link until its repo has a README.
 - **BPM Finder:** links to the live app. Its README is only a title.
 
-## Credits for `PORTFOLIO.md`
+## Credits (in the Portfolio branch's `README.md`)
 - Deskmate is based on PhoneBox by Ersin Koç, MIT.
 - my.t Box picture: wallpaper photo of Le Morne by Xavier Coiffic on Unsplash.
 
