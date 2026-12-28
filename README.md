@@ -1,5 +1,5 @@
 ## Hi there! 👋
-I'm Harsh, an aspiring Software Engineer studying at the University of Mauritius.
+I'm [Harsh](https://harshbachun.github.io/harshbachun/), an aspiring Software Engineer studying at the University of Mauritius.
 
 I'm fascinated by how technology can turn unconventional ideas into practical solutions. My interests revolve around software engineering, Agentic AI, multi-agent systems and intelligent automation.
 

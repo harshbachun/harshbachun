@@ -1,0 +1,34 @@
+{
+  "name": "Harsh Bachun",
+  "site_url": "https://harshbachun.github.io/harshbachun/",
+  "short_name": "Harsh B.",
+  "title": "Harsh Bachun - Software engineering student",
+  "description": "Harsh Bachun is a software engineering student at the University of Mauritius who repurposes old electronics and builds custom software and apps.",
+  "intro": "Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps.",
+  "portrait_label": "ASCII-art self-portrait of Harsh at his DJ decks, drawn in text characters.",
+  "telemetry": {
+    "timezone": "Indian/Mauritius",
+    "tz_label": "MRU",
+    "learning": "SQL"
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a software engineering student who likes giving devices a second life. A TV box, an Android tablet and the screen in a friend's car have all become something they weren't sold as.",
+      "Most of my projects start with something I want to use myself, and I learn the fundamentals as I build. Away from the screen I DJ, follow motorsport and play more games than I should."
+    ],
+    "readout": [
+      ["Based in", "Mauritius", "flag-mu"],
+      ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
+      ["Learning", "Python · HTML · CSS · SQL"],
+      ["Drawn to", "Old electronics · custom apps · car interfaces"],
+      ["Off-screen", "DJing · motorsport · gaming"]
+    ]
+  },
+  "contact": {
+    "invite": "Building something, hiring for an internship, or just curious? Say hello.",
+    "email": "harshbachun@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/harshbachun/",
+    "github": "https://github.com/harshbachun",
+    "cv": "assets/cv/harsh-bachun-cv.pdf"
+  }
+}

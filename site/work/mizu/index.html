@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mizu - Harsh B.</title>
+    <meta name="description" content="A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D." />
+    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/mizu/" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mizu - Harsh Bachun" />
+    <meta property="og:description" content="A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D." />
+    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/mizu/" />
+    <meta property="og:image" content="https://harshbachun.github.io/harshbachun/assets/img/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Harsh Bachun. Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps." />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
+    
+  </head>
+  <body data-page="project">
+    <a class="skip-link label" href="#main">Skip to content</a>
+
+    <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
+      <div class="wrap statusbar__inner">
+        <a class="statusbar__mark" href="../../" aria-label="Harsh Bachun - home">Harsh Bachun</a>
+        <span class="statusbar__section label" data-statusbar-section>01 <span class="slashes" aria-hidden="true">///</span> Work<span class="statusbar__page"> <span class="slashes" aria-hidden="true">/</span> Mizu</span></span>
+        <nav class="statusbar__nav label" aria-label="Sections">
+          <ol>
+            <li><a href="../../#about" data-nav="about">About</a></li>
+            <li><a href="../../#work" data-nav="work" aria-current="true">Work</a></li>
+            <li><a href="../../#lab" data-nav="lab">Lab</a></li>
+            <li><a href="../../#contact" data-nav="contact">Contact</a></li>
+          </ol>
+        </nav>
+        <span class="statusbar__time label" data-telemetry="time-short">MRU</span>
+        <button class="statusbar__menu key label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="key__top">Index</span></button>
+      </div>
+      <div class="statusbar__progress" aria-hidden="true"></div>
+    </header>
+
+    <dialog class="menu" id="menu" aria-label="Section index">
+      <div class="wrap menu__inner">
+        <button class="menu__close key label" type="button" data-menu-close><span class="key__top">Close</span></button>
+        <ol class="menu__list">
+          <li><a href="../../#about" data-menu-link><span class="label">00</span>About</a></li>
+          <li><a href="../../#work" data-menu-link><span class="label">01</span>Work</a></li>
+          <li><a href="../../#lab" data-menu-link><span class="label">02</span>Lab</a></li>
+          <li><a href="../../#contact" data-menu-link><span class="label">03</span>Contact</a></li>
+        </ol>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <article>
+        <header class="project-head wrap">
+          <a class="project-head__back label" href="../../#work">← All work</a>
+          <div class="readout__meta label">
+            <span>03</span>
+            <span class="status status--shipped">SHIPPED</span>
+            <span>Automotive</span>
+            <span>2026</span>
+          </div>
+          <h1 class="project-head__title">Mizu</h1>
+          <p class="project-head__summary">A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D.</p>
+        </header>
+
+        <div class="wrap">
+          <figure class="project-media">
+            <img src="../../assets/img/work/mizu.webp" alt="Mizu on two phones: a full cup of water while parked at night, and water splashing out of the cup at 60 km/h with 87% left." width="1600" height="1000" decoding="async" />
+          </figure>
+
+          <div class="project-body">
+            <div class="log">
+              <section class="log__block" aria-labelledby="problem">
+                <h2 class="label" id="problem">Problem</h2>
+                <p>Smooth driving is hard to judge from the driver&#x27;s seat. You only notice harsh braking or a fast corner when a passenger complains. Initial D&#x27;s answer is a paper cup of water in the cup holder: if it spills, you drove badly. Mizu puts that cup on your phone.</p>
+              </section>
+              <section class="log__block" aria-labelledby="role">
+                <h2 class="label" id="role">Role</h2>
+                <p>Solo project: concept, water simulation, Android app, web version and release. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.</p>
+              </section>
+              <section class="log__block" aria-labelledby="decisions">
+                <h2 class="label" id="decisions">Key decisions</h2>
+                <ul><li>A real simulation, not a G-force bar. 265 ml of water in a paper cup runs on a shallow-water model driven by the phone&#x27;s accelerometer, so the spills behave like real ones.</li><li>Drives start and stop on their own: one starts above 10 km/h and ends after a minute stopped. You never have to touch the phone while driving, and the controls dim and ignore taps during a drive.</li><li>Two Android versions from one idea: a native Kotlin app with Material 3, and the web app packaged with Capacitor. The web version also runs in a browser with a simulated car, keyboard and Xbox-controller driving, so it can be tried without a car.</li><li>History is kept for every drive: distance, duration, peak G-force and spills, with log export.</li><li>57 automated tests cover the physics, sensors, controller input and UI.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="broke">
+                <h2 class="label" id="broke">What broke</h2>
+                <ul><li><strong>The water didn&#x27;t behave like water.</strong> It was too wobbly and reacted to everything. The first version faked the slosh with a spring, so I replaced it with a shallow-water simulation tuned to how fast a real cup sloshes, about 3.4 times a second. The phone was also picking up small shakes near that same speed, which kept the water moving. Filtering them out cut the worst slosh in a simulated hand-held test from 7.8 mm to 1.7 mm, and braking and cornering still felt almost the same.</li><li><strong>The first real drive spilled water at a standstill, twice.</strong> Mizu had measured the phone&#x27;s position while it was still being handled, and the phone had moved again by the time the app came back from the background. Now it waits until the phone is still, and measures again if the mount shifts.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="next">
+                <h2 class="label" id="next">What's next</h2>
+                <ul><li>An iPhone version. The research is done.</li><li>A drive recap after each trip. I&#x27;ve written a feasibility study.</li></ul>
+              </section>
+            </div>
+
+            <dl class="spec" aria-label="Project specification">
+              <div class="spec__row"><dt class="label">Status</dt><dd>SHIPPED (v3.0.3)</dd></div>
+              <div class="spec__row"><dt class="label">Type</dt><dd>Automotive</dd></div>
+              <div class="spec__row"><dt class="label">Year</dt><dd>2026</dd></div>
+              <div class="spec__row"><dt class="label">Built with</dt><dd>Kotlin · Material 3 · Capacitor · Web</dd></div>
+              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun/mizu" rel="noopener" target="_blank">Repository ↗</a></dd></div>
+            </dl>
+          </div>
+
+          <a class="project-next" href="../../work/deskmate/">
+            <span class="label">Next project →</span>
+            <span class="project-next__title">Deskmate</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap label">
+        <span>© 2026 Harsh Bachun</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.js"></script>
+  </body>
+</html>

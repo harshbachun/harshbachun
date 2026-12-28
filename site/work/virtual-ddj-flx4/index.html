@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Virtual DDJ-FLX4 - Harsh B.</title>
+    <meta name="description" content="A touchscreen DJ controller for an Android tablet that plays tracks straight from a Rekordbox drive." />
+    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/virtual-ddj-flx4/" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Virtual DDJ-FLX4 - Harsh Bachun" />
+    <meta property="og:description" content="A touchscreen DJ controller for an Android tablet that plays tracks straight from a Rekordbox drive." />
+    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/virtual-ddj-flx4/" />
+    <meta property="og:image" content="https://harshbachun.github.io/harshbachun/assets/img/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Harsh Bachun. Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps." />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
+    
+  </head>
+  <body data-page="project">
+    <a class="skip-link label" href="#main">Skip to content</a>
+
+    <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
+      <div class="wrap statusbar__inner">
+        <a class="statusbar__mark" href="../../" aria-label="Harsh Bachun - home">Harsh Bachun</a>
+        <span class="statusbar__section label" data-statusbar-section>01 <span class="slashes" aria-hidden="true">///</span> Work<span class="statusbar__page"> <span class="slashes" aria-hidden="true">/</span> Virtual DDJ-FLX4</span></span>
+        <nav class="statusbar__nav label" aria-label="Sections">
+          <ol>
+            <li><a href="../../#about" data-nav="about">About</a></li>
+            <li><a href="../../#work" data-nav="work" aria-current="true">Work</a></li>
+            <li><a href="../../#lab" data-nav="lab">Lab</a></li>
+            <li><a href="../../#contact" data-nav="contact">Contact</a></li>
+          </ol>
+        </nav>
+        <span class="statusbar__time label" data-telemetry="time-short">MRU</span>
+        <button class="statusbar__menu key label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="key__top">Index</span></button>
+      </div>
+      <div class="statusbar__progress" aria-hidden="true"></div>
+    </header>
+
+    <dialog class="menu" id="menu" aria-label="Section index">
+      <div class="wrap menu__inner">
+        <button class="menu__close key label" type="button" data-menu-close><span class="key__top">Close</span></button>
+        <ol class="menu__list">
+          <li><a href="../../#about" data-menu-link><span class="label">00</span>About</a></li>
+          <li><a href="../../#work" data-menu-link><span class="label">01</span>Work</a></li>
+          <li><a href="../../#lab" data-menu-link><span class="label">02</span>Lab</a></li>
+          <li><a href="../../#contact" data-menu-link><span class="label">03</span>Contact</a></li>
+        </ol>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <article>
+        <header class="project-head wrap">
+          <a class="project-head__back label" href="../../#work">← All work</a>
+          <div class="readout__meta label">
+            <span>05</span>
+            <span class="status status--prototype">PROTOTYPE</span>
+            <span>Music</span>
+            <span>2026</span>
+          </div>
+          <h1 class="project-head__title">Virtual DDJ-FLX4</h1>
+          <p class="project-head__summary">A touchscreen DJ controller for an Android tablet that plays tracks straight from a Rekordbox drive.</p>
+        </header>
+
+        <div class="wrap">
+          <figure class="project-media">
+            <img src="../../assets/img/work/virtual-ddj-flx4.webp" alt="The app on a Galaxy Tab A9+: two synced tracks with their waveforms on top, and the full DJ controller with jog wheels, mixer and pads below." width="1600" height="1000" decoding="async" />
+          </figure>
+
+          <div class="project-body">
+            <div class="log">
+              <section class="log__block" aria-labelledby="problem">
+                <h2 class="label" id="problem">Problem</h2>
+                <p>I wanted to practise mixing without setting up a controller and a laptop. The DDJ-FLX4 has a layout made for learning, so I rebuilt it on a tablet I already had.</p>
+              </section>
+              <section class="log__block" aria-labelledby="role">
+                <h2 class="label" id="role">Role</h2>
+                <p>Solo project: idea, web prototype, Android app and testing on the tablet. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction and made the design calls, and the AI wrote much of the code.</p>
+              </section>
+              <section class="log__block" aria-labelledby="decisions">
+                <h2 class="label" id="decisions">Key decisions</h2>
+                <ul><li>Prototype on the web, then go native. The browser version settled the layout and how each control moves. The Android app reuses the same map of control positions.</li><li>Every finger counts. Each touch holds one control until it lifts, so both jog wheels, a fader and the pads can move at once.</li><li>The light stays still. On a real controller the highlights don&#x27;t turn with the knob, so only the pointer and rim texture move.</li><li>No computer needed. It reads a drive exported from Rekordbox, with its playlists, beats and cues, and never writes to it.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="broke">
+                <h2 class="label" id="broke">What broke</h2>
+                <ul><li><strong>The first press stuttered.</strong> The tablet prepared each visual effect the first time it was used, which could freeze the screen for up to 118 ms. The app now prepares them at launch, and the worst case dropped to 31 ms.</li><li><strong>Rekordbox wouldn&#x27;t let me in.</strong> The tablet can act as a controller over USB, and messages take about 1.7 ms there and back. But on the free plan, Rekordbox&#x27;s MIDI settings are locked, so I haven&#x27;t been able to try it there yet.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="next">
+                <h2 class="label" id="next">What's next</h2>
+                <ul><li>Judge it by ear and in a real session. So far, most testing has been with scripted touches.</li><li>Try it as a controller in Rekordbox, or in Mixxx, which is free.</li><li>Custom layouts and vibration feedback.</li></ul>
+              </section>
+            </div>
+
+            <dl class="spec" aria-label="Project specification">
+              <div class="spec__row"><dt class="label">Status</dt><dd>PROTOTYPE</dd></div>
+              <div class="spec__row"><dt class="label">Type</dt><dd>Music</dd></div>
+              <div class="spec__row"><dt class="label">Year</dt><dd>2026</dd></div>
+              <div class="spec__row"><dt class="label">Built with</dt><dd>Kotlin · Android · TypeScript</dd></div>
+              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun/ddj-flx4" rel="noopener" target="_blank">Repository ↗</a></dd></div>
+            </dl>
+          </div>
+
+          <a class="project-next" href="../../work/codedeck/">
+            <span class="label">Next project →</span>
+            <span class="project-next__title">CodeDeck</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap label">
+        <span>© 2026 Harsh Bachun</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.js"></script>
+  </body>
+</html>

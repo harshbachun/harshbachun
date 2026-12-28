@@ -1,0 +1,78 @@
+/* Layout: page wrapper, sections, section headers, footer. */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--s-9) var(--s-10);
+}
+
+/* Divider, as wide as the content. */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(min(100%, var(--wrap)) - 2 * var(--gutter));
+  border-top: 1px solid var(--line);
+  transform: translateX(-50%);
+}
+
+/* Jumping to the first section stops flush under the status bar, so the hero is
+   fully out of view and the bar shows. */
+.hero + .section {
+  scroll-margin-top: calc(-1 * var(--s-5));
+}
+
+.section__head {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-8);
+}
+
+.section__index {
+  color: var(--signal-text);
+}
+
+/* The "///" in section labels, on the page and in the status bar */
+.slashes {
+  opacity: 0.4;
+}
+
+.section__title {
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  font-stretch: var(--wide);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.section__lede {
+  max-width: 38rem;
+  color: var(--text-dim);
+}
+
+.site-footer {
+  padding-block: var(--s-6);
+  color: var(--text-faint);
+}
+
+.site-footer .wrap {
+  text-align: center;
+}
+
+@media (min-width: 64rem) {
+  .section__head {
+    grid-template-columns: 12rem 1fr;
+    align-items: baseline;
+  }
+
+  .section__lede {
+    grid-column: 2;
+  }
+}

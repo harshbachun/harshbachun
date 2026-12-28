@@ -1,0 +1,1038 @@
+/* Components. Motion policy (D11): only the hero animates; everything else is still. */
+
+/* ── Buttons ──────────────────────────────────────────────────────────
+   A raised key: .key is the edge underneath, .key__top is the face that
+   lifts on hover and pushes down when pressed. */
+
+.key {
+  --key-edge: var(--line-strong);
+  --key-height: 2.75rem;
+  --key-pad: var(--s-4);
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--key-height) / 4);
+  background: var(--key-edge);
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:focus-visible {
+  outline-offset: 7px; /* clears the lifted face */
+}
+
+.key__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--key-height);
+  padding-inline: var(--key-pad);
+  border: 1px solid var(--key-edge);
+  border-radius: inherit;
+  background: var(--surface);
+  transform: translateY(-4px);
+  transition: transform 100ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .key:hover { --key-edge: var(--signal); }
+  .key:hover .key__top { transform: translateY(-6px); }
+}
+
+.key:active { --key-edge: var(--signal); }
+.key:active .key__top { transform: translateY(0); }
+
+/* Reduced motion: the face stays put; the colour still responds. */
+@media (prefers-reduced-motion: reduce) {
+  .key .key__top,
+  .key:hover .key__top,
+  .key:active .key__top {
+    transform: translateY(-4px);
+    transition: none;
+  }
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: var(--s-7) var(--s-5);
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--bar-h) + var(--s-6));
+  }
+}
+
+.hero__display {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.portrait {
+  margin: 0;
+  color: var(--text);
+}
+
+.portrait__canvas {
+  display: none;
+}
+
+.portrait__text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(2.5px, 0.44vw, 6.5px);
+  line-height: 1.1;
+  color: var(--text-dim);
+  white-space: pre;
+  overflow: hidden;
+}
+
+@media (max-width: 40rem) {
+  .portrait__text {
+    font-size: 1vw; /* the full portrait, fitted to the column */
+  }
+}
+
+.js .portrait__canvas {
+  display: block;
+}
+
+.js .portrait__text {
+  display: none !important;
+}
+
+.hero__name {
+  position: relative;
+  margin-top: -0.32em;
+  /* Fit "Harsh Bachun" (8.32em wide at 125% stretch, measured) inside the
+     column, not the window: past --wrap the column stops growing, so sizing by
+     100vw alone overflowed it on wide screens. 8.5 leaves a little slack. */
+  font-size: min(var(--fs-display), calc((min(100vw, var(--wrap)) - 2 * var(--gutter)) / 8.5));
+  /* Shrink to the text and centre it as a flex item, so if it ever is wider
+     than the column it overflows evenly on both sides, never just the right. */
+  align-self: center;
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-align: center;
+  /* Knock the portrait's characters out around the letters so the name stays clean. */
+  -webkit-text-stroke: 0.09em var(--bg);
+  paint-order: stroke fill;
+}
+
+.hero__intro {
+  max-width: 42rem;
+  margin: var(--s-5) auto 0;
+  color: var(--text-dim);
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ── Telemetry readout ───────────────────────────────────────────────── */
+
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+}
+
+.telemetry__item {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.telemetry__item dt {
+  color: var(--text-faint);
+}
+
+.telemetry__item dd {
+  color: var(--text);
+}
+
+/* ── Status bar (docked telemetry) ───────────────────────────────────── */
+
+.statusbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--bar-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.statusbar[data-docked="false"] {
+  visibility: hidden;
+}
+
+.statusbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.statusbar__mark {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.statusbar__section {
+  color: var(--signal-text);
+  white-space: nowrap;
+}
+
+/* Room for the full name: phones show the section without the project's name,
+   and the narrowest ones show the name alone. */
+@media (max-width: 39.99rem) {
+  .statusbar__inner {
+    gap: var(--s-4);
+  }
+  .statusbar__page {
+    display: none;
+  }
+}
+@media (max-width: 24.3rem) {
+  .statusbar__inner {
+    gap: var(--s-3);
+  }
+  .statusbar__mark {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 22.49rem) {
+  .statusbar .statusbar__section {
+    display: none;
+  }
+}
+@media (min-width: 56rem) and (max-width: 63.99rem) {
+  .statusbar__page {
+    display: none;
+  }
+}
+
+.statusbar__nav {
+  display: none;
+  margin-left: auto;
+}
+
+.statusbar__nav ol {
+  display: flex;
+  gap: var(--s-5);
+}
+
+.statusbar__nav a {
+  color: var(--text-dim);
+  padding-block: var(--s-3);
+}
+
+.statusbar__nav a[aria-current="true"] {
+  color: var(--text);
+}
+@media (hover: hover) and (pointer: fine) {
+  .statusbar__nav a:hover { color: var(--text); }
+}
+
+.statusbar__nav a[aria-current="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--s-2);
+  background: var(--signal);
+  vertical-align: 0.1em;
+}
+
+.statusbar__time {
+  display: none;
+  color: var(--text-faint);
+}
+
+.statusbar__menu {
+  --key-height: 2.125rem; /* leaves room for the lift inside the bar */
+  --key-pad: var(--s-3);
+  position: relative;
+  margin-left: auto;
+}
+
+/* Keeps the touch target the full height of the bar. */
+.statusbar__menu::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.statusbar__progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0; /* statusbar.js sets the width directly */
+  height: 2px;
+  border-radius: 999px;
+  background: var(--signal);
+}
+
+@media (min-width: 56rem) {
+  .statusbar__nav {
+    display: block;
+  }
+
+  .statusbar__time {
+    display: block;
+  }
+
+  .statusbar__menu {
+    display: none;
+  }
+}
+
+/* Mobile section index */
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.menu::backdrop {
+  background: var(--bg);
+}
+
+.menu__inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--s-4) var(--s-7);
+}
+
+.menu__close {
+  --key-pad: var(--s-3);
+  align-self: flex-end;
+}
+
+.menu__list {
+  margin-top: auto;
+  counter-reset: menu;
+}
+
+.menu__list a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+  font-size: clamp(2rem, 10vw, 3rem);
+  font-weight: 750;
+  font-stretch: var(--wide);
+  line-height: 1;
+}
+
+.menu__list .label {
+  color: var(--signal-text);
+}
+
+/* ── Status label ─────────────────────────────────────────────────────── */
+
+.status {
+  display: inline-block;
+  padding: 0.2em 0.55em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-tag);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.status--shipped {
+  border-color: var(--signal);
+  color: var(--signal-soft);
+}
+
+.status--in-progress {
+  color: var(--text);
+}
+
+.status--archived {
+  color: var(--text-faint);
+  border-style: dashed;
+}
+
+/* ── Work: readout panels ─────────────────────────────────────────────── */
+
+.readouts {
+  display: grid;
+  gap: var(--s-9);
+}
+
+.readout {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.readout__media {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+}
+
+.readout__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.readout__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  color: var(--text-faint);
+}
+
+.readout__title {
+  margin-top: var(--s-4);
+  font-size: var(--fs-h3);
+  font-weight: 750;
+  font-stretch: var(--wide);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.readout__summary {
+  margin-top: var(--s-3);
+  max-width: 34rem;
+  color: var(--text-dim);
+}
+
+.readout__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin-top: var(--s-5);
+  color: var(--text-faint);
+}
+
+.readout__link {
+  display: inline-flex;
+  margin-top: var(--s-5);
+  padding-block: var(--s-2);
+  color: var(--signal-text);
+  border-bottom: 1px solid currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .readout__link:hover { color: var(--signal-soft); }
+}
+
+@media (min-width: 64rem) {
+  .readout {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--s-6);
+    align-items: end;
+  }
+
+  .readout__media {
+    grid-column: 1 / span 7;
+  }
+
+  .readout__body {
+    grid-column: 9 / span 4;
+    padding-bottom: var(--s-2);
+  }
+}
+
+/* ── Lab index ────────────────────────────────────────────────────────── */
+
+.lab {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.lab__list {
+  border-bottom: 1px solid var(--line);
+}
+
+.lab__row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-areas:
+    "num title status"
+    ". meta meta";
+  gap: var(--s-1) var(--s-4);
+  align-items: baseline;
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.lab__row:focus-visible .lab__title {
+  color: var(--signal-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.lab__row:hover .lab__title { color: var(--signal-soft); }
+}
+
+.lab__num {
+  grid-area: num;
+  color: var(--text-faint);
+}
+
+.lab__title {
+  grid-area: title;
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-stretch: 112%;
+}
+
+.lab__type,
+.lab__year {
+  color: var(--text-faint);
+}
+
+.lab__meta {
+  grid-area: meta;
+  display: flex;
+  gap: var(--s-4);
+}
+
+.lab__status {
+  grid-area: status;
+  justify-self: end;
+}
+
+.lab__preview {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .lab {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--s-6);
+  }
+
+  .lab__list {
+    grid-column: 1 / span 8;
+    align-self: start; /* a short list keeps its bottom line under the last row */
+  }
+
+  .lab__row {
+    grid-template-columns: 3rem 1fr 9rem 4rem 8.5rem;
+    grid-template-areas: "num title meta meta status";
+  }
+
+  .lab__meta {
+    display: contents;
+  }
+
+  .lab__preview {
+    display: block;
+    grid-column: 9 / span 4;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--bar-h) + var(--s-5));
+  }
+
+  .lab__preview figure {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-frame);
+    background: var(--surface);
+  }
+
+  .lab__preview img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  /* The card's big index number is text over the image (not baked into it),
+     so it can swap letter by letter. Sized and placed in container units to
+     sit where the demo art had it: 7.5% in, baseline at 56%, 18.75% of the
+     width tall. */
+  .lab__preview-visual {
+    position: relative;
+    container-type: inline-size;
+  }
+  .lab__preview-num {
+    position: absolute;
+    left: 7.5%;
+    top: calc(56% - 0.76em);
+    font-family: var(--font-mono);
+    font-size: 18.75cqi;
+    font-weight: 700;
+    line-height: 1;
+    color: #1f2024; /* the demo art's faint numeral tone */
+    pointer-events: none;
+  }
+
+  .lab__preview-visual[data-picture] .lab__preview-num {
+    visibility: hidden; /* real pictures don't carry the number */
+  }
+
+  .lab__preview figcaption {
+    padding: var(--s-3) var(--s-4);
+    border-top: 1px solid var(--line);
+    color: var(--text-dim);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+}
+
+/* ── About ────────────────────────────────────────────────────────────── */
+
+.about {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.about__story p {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  max-width: 36rem;
+}
+
+.about__story p + p {
+  margin-top: var(--s-5);
+  color: var(--text-dim);
+}
+
+.spec {
+  border-top: 1px solid var(--line);
+}
+
+.spec__row {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.spec__row dt {
+  color: var(--text-faint);
+}
+
+.spec__row dd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* "Based in" row: the place on the left, its flag pushed to the row's end. */
+.spec__place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+/* Mauritius flag as four spaced lines, top to bottom red, blue, yellow,
+   green, with rounded ends: a readout's rule lines rather than a picture of a
+   flag (Harsh's reference). Size and spacing tuned live by Harsh
+   (2026-12-28). Official colours; drawn in CSS so it stays crisp at any zoom. */
+.flag-lines {
+  --bar: 3px;
+  --gap: 2px;
+  flex: none;
+  display: grid;
+  gap: var(--gap);
+  width: 30px;
+  margin-inline-end: var(--s-5); /* sits a little in from the row's end */
+}
+.flag-lines i {
+  height: var(--bar);
+  border-radius: var(--bar);
+}
+.flag-lines i:nth-child(1) { background: #ea2839; }
+.flag-lines i:nth-child(2) { background: #1a206d; }
+.flag-lines i:nth-child(3) { background: #ffd500; }
+.flag-lines i:nth-child(4) { background: #00a551; }
+
+@media (min-width: 40rem) {
+  .spec__row {
+    grid-template-columns: 8.5rem 1fr;
+    gap: var(--s-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .about {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--s-6);
+  }
+
+  .about__story {
+    grid-column: 1 / span 6;
+  }
+
+  .spec {
+    grid-column: 8 / span 5;
+    align-self: start;
+  }
+}
+
+/* ── Open channel ─────────────────────────────────────────────────────── */
+
+.channel__invite {
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+
+.channel__list {
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+
+.channel__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s-1) var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.channel__row dt {
+  grid-column: 1 / -1;
+  color: var(--text-faint);
+}
+
+.channel__row dd {
+  display: contents;
+}
+
+/* One width for all four buttons, set by the longest label. */
+.channel__action {
+  width: 7.5rem;
+}
+
+.channel__value {
+  font-size: clamp(1rem, 0.8rem + 1.2vw, 1.75rem);
+  font-weight: 650;
+  color: var(--text);
+  text-decoration: none;
+  font-stretch: 112%;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.channel__value:hover { color: var(--signal-soft); }
+}
+
+@media (min-width: 48rem) {
+  .channel__row {
+    grid-template-columns: 9rem 1fr auto;
+  }
+
+  .channel__row dt {
+    grid-column: auto;
+  }
+}
+
+/* ── Project page ─────────────────────────────────────────────────────── */
+
+.project-head {
+  padding-block: calc(var(--bar-h) + var(--s-8)) var(--s-7);
+}
+
+.project-head__back {
+  display: inline-block;
+  margin-bottom: var(--s-7);
+  color: var(--text-dim);
+  padding-block: var(--s-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-head__back:hover { color: var(--text); }
+}
+
+.project-head__title {
+  margin-top: var(--s-4);
+  font-size: var(--fs-display);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.project-head__summary {
+  margin-top: var(--s-5);
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.project-media {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+}
+
+.project-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-body {
+  display: grid;
+  gap: var(--s-8);
+  padding-block: var(--s-8) var(--s-10);
+}
+
+.log__block + .log__block {
+  margin-top: var(--s-7);
+}
+
+.log__block h2 {
+  margin-bottom: var(--s-3);
+  color: var(--signal-text);
+}
+
+.log__block p,
+.log__block li {
+  max-width: 38rem;
+}
+
+.log__block li {
+  position: relative;
+  padding-left: var(--s-5);
+}
+
+.log__block li + li {
+  margin-top: var(--s-2);
+}
+
+.log__block li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--text-faint);
+}
+
+.project-next {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-block: var(--s-7);
+}
+
+.project-next__title {
+  display: block;
+  margin-top: var(--s-3);
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  font-stretch: var(--wide);
+  line-height: 0.95;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-next:hover .project-next__title { color: var(--signal-soft); }
+}
+
+@media (min-width: 64rem) {
+  .project-body {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--s-6);
+  }
+
+  .log {
+    grid-column: 1 / span 7;
+  }
+
+  .project-body .spec {
+    grid-column: 9 / span 4;
+    position: sticky;
+    top: calc(var(--bar-h) + var(--s-5));
+  }
+}
+
+/* ── 404 ──────────────────────────────────────────────────────────────── */
+
+.nosignal {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-5);
+}
+
+.nosignal__title {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.nosignal a {
+  color: var(--signal-text);
+}
+
+/* ── Scroll reveal (assets/js/reveal.js) ──────────────────────
+   Each block fades in while rising a short distance. transform and
+   opacity only, so it runs on the compositor and never touches
+   layout. 12px is enough to read as arrival without looking like
+   the block is sliding in from elsewhere. Only active once
+   reveal.js has run. */
+/* Before reveal.js runs: hide from the first paint so nothing flashes.
+   Mirrors TARGETS in reveal.js. */
+.reveal-pending :is(.section__head, .readout, .lab__row, .about__story, .spec__row, .channel__invite, .channel__row) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+.reveal-ready [data-reveal="in"],
+.reveal-ready [data-reveal="done"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: no movement, just a short fade so the arrival still reads. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    transform: none;
+    transition: opacity 200ms var(--ease-out);
+  }
+}
+
+@media print {
+  .reveal-ready [data-reveal],
+  .reveal-pending :is(.section__head, .readout, .lab__row, .about__story, .spec__row, .channel__invite, .channel__row) { opacity: 1; transform: none; }
+}
+
+/* ── Swapping text (assets/js/swap-text.js) ──────────────────────
+   Animate UI's Swapping Text, in plain JS: each letter sits in its own
+   slot, and letters stack in the slot's single grid cell while one swaps
+   for the next, so nothing shifts around them. */
+.swap {
+  display: inline-flex;
+  white-space: pre;
+}
+.swap__slot {
+  display: inline-grid;
+}
+.swap__slot > span {
+  grid-area: 1 / 1;
+}
+
+/* ── Developer's cursor (assets/js/dev-cursor.js) ──
+   Over [data-dev-cursor] areas the native pointer is swapped for an arrow and
+   a "Harsh B" tag. JS adds .has-dev-cursor only for mouse and pen. */
+.has-dev-cursor,
+.has-dev-cursor * {
+  cursor: none;
+}
+.dev-cursor,
+.dev-cursor-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.dev-cursor svg {
+  display: block;
+  /* The cursor's hotspot is (2, 2) on the 32-unit grid, shown at 48px:
+     pull it onto the pointer. */
+  margin: -3px 0 0 -3px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+}
+/* Colours come from the hovered card (--cursor-bg / --cursor-fg, set by
+   dev-cursor.js); Digital Blue and off-white are the defaults. */
+.dev-cursor__line,
+.dev-cursor__fill {
+  transition: fill 150ms ease;
+}
+.dev-cursor__line {
+  fill: var(--cursor-fg, var(--text));
+}
+.dev-cursor__fill {
+  fill: var(--cursor-bg, var(--signal));
+}
+.dev-cursor.is-instant path,
+.dev-cursor-tag.is-instant {
+  transition: none;
+}
+.dev-cursor-tag {
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-tag);
+  background: var(--cursor-bg, var(--signal));
+  color: var(--cursor-fg, var(--text));
+  transition: background-color 150ms ease, color 150ms ease;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ── Page edge fade (assets/js/scroll-fade.js) ──
+   Two fixed gradients of the page colour. Each edge shows only when there's
+   more page past it; the amounts come from JS (0 to 1). The top one sits
+   under the status bar once it docks. */
+.scroll-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--scroll-fade-size, 48px);
+  pointer-events: none;
+}
+.scroll-fade--top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+  opacity: var(--scroll-fade-top, 0);
+}
+.statusbar[data-docked="true"] ~ .scroll-fade--top {
+  top: var(--bar-h);
+}
+.scroll-fade--bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg), transparent);
+  opacity: var(--scroll-fade-bottom, 0);
+}
+.scroll-fade-easing .scroll-fade {
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}

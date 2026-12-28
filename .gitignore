@@ -1,0 +1,18 @@
+# Obsidian vault config and state (local only)
+.obsidian/
+.trash/
+
+# Private notes: never pushed
+private/
+
+# Claude Code local settings (launch.json is fine to commit)
+.claude/settings.local.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deskmate - Harsh B.</title>
+    <meta name="description" content="Turns an old Android phone into a desk panel for a Windows PC: live stats, AI usage limits, Discord, VALORANT and media controls." />
+    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/deskmate/" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Deskmate - Harsh Bachun" />
+    <meta property="og:description" content="Turns an old Android phone into a desk panel for a Windows PC: live stats, AI usage limits, Discord, VALORANT and media controls." />
+    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/deskmate/" />
+    <meta property="og:image" content="https://harshbachun.github.io/harshbachun/assets/img/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Harsh Bachun. Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps." />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
+    
+  </head>
+  <body data-page="project">
+    <a class="skip-link label" href="#main">Skip to content</a>
+
+    <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
+      <div class="wrap statusbar__inner">
+        <a class="statusbar__mark" href="../../" aria-label="Harsh Bachun - home">Harsh Bachun</a>
+        <span class="statusbar__section label" data-statusbar-section>01 <span class="slashes" aria-hidden="true">///</span> Work<span class="statusbar__page"> <span class="slashes" aria-hidden="true">/</span> Deskmate</span></span>
+        <nav class="statusbar__nav label" aria-label="Sections">
+          <ol>
+            <li><a href="../../#about" data-nav="about">About</a></li>
+            <li><a href="../../#work" data-nav="work" aria-current="true">Work</a></li>
+            <li><a href="../../#lab" data-nav="lab">Lab</a></li>
+            <li><a href="../../#contact" data-nav="contact">Contact</a></li>
+          </ol>
+        </nav>
+        <span class="statusbar__time label" data-telemetry="time-short">MRU</span>
+        <button class="statusbar__menu key label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="key__top">Index</span></button>
+      </div>
+      <div class="statusbar__progress" aria-hidden="true"></div>
+    </header>
+
+    <dialog class="menu" id="menu" aria-label="Section index">
+      <div class="wrap menu__inner">
+        <button class="menu__close key label" type="button" data-menu-close><span class="key__top">Close</span></button>
+        <ol class="menu__list">
+          <li><a href="../../#about" data-menu-link><span class="label">00</span>About</a></li>
+          <li><a href="../../#work" data-menu-link><span class="label">01</span>Work</a></li>
+          <li><a href="../../#lab" data-menu-link><span class="label">02</span>Lab</a></li>
+          <li><a href="../../#contact" data-menu-link><span class="label">03</span>Contact</a></li>
+        </ol>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <article>
+        <header class="project-head wrap">
+          <a class="project-head__back label" href="../../#work">← All work</a>
+          <div class="readout__meta label">
+            <span>04</span>
+            <span class="status status--shipped">SHIPPED</span>
+            <span>Tool</span>
+            <span>2026</span>
+          </div>
+          <h1 class="project-head__title">Deskmate</h1>
+          <p class="project-head__summary">Turns an old Android phone into a desk panel for a Windows PC: live stats, AI usage limits, Discord, VALORANT and media controls.</p>
+        </header>
+
+        <div class="wrap">
+          <figure class="project-media">
+            <img src="../../assets/img/work/deskmate.webp" alt="Deskmate on a phone lying on its side: a live VALORANT match on Icebox, buttons for the mic, saving a clip and hold to talk, and graphics card stats." width="1600" height="1000" decoding="async" />
+          </figure>
+
+          <div class="project-body">
+            <div class="log">
+              <section class="log__block" aria-labelledby="problem">
+                <h2 class="label" id="problem">Problem</h2>
+                <p>An old phone in a drawer still makes a good second screen. Most PC monitoring tools want a whole monitor, and the things I check while working or gaming are spread across apps: CPU temperature, how much Claude and Codex usage I have left, who&#x27;s talking in Discord, my VALORANT party.</p>
+              </section>
+              <section class="log__block" aria-labelledby="role">
+                <h2 class="label" id="role">Role</h2>
+                <p>I forked PhoneBox, an open-source phone panel by Ersin Koç (MIT), and turned it into Deskmate. I cut it down to what one Windows PC and one phone need, and built new pages and a one-file installer for friends. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.</p>
+              </section>
+              <section class="log__block" aria-labelledby="decisions">
+                <h2 class="label" id="decisions">Key decisions</h2>
+                <ul><li>One download. DeskmateAgent.exe installs itself, starts with Windows, sits in the tray and pushes the matching app to the phone. Nothing else to install on either side.</li><li>USB first: no account, no server, no pairing codes. The phone only talks to the PC. Wi-Fi pairing by QR code is there once it&#x27;s set up.</li><li>Pages for what I actually use: Home, AI quotas (Claude, Codex), System, Processes, Shortcuts, Discord, VALORANT, Minecraft Map, Music and Sessions (Claude Code, Codex, GitHub).</li><li>Removed what I didn&#x27;t need from the fork, such as translations, packaging, release tooling and the Unix agent. This kept it small enough to maintain alone.</li><li>Written for friends, not developers: a three-step install and an FAQ for each snag (SmartScreen warning, USB debugging, Wi-Fi, updates, uninstall).</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="broke">
+                <h2 class="label" id="broke">What broke</h2>
+                <ul><li>The phone&#x27;s ADB connection dropped now and then. The agent now restarts ADB on its own after two failed rounds.</li><li>The exe isn&#x27;t code-signed, so Windows SmartScreen warns on first run. The README explains how to get past it.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="next">
+                <h2 class="label" id="next">What's next</h2>
+                <ul><li><strong>AI Agent Activity:</strong> a live view of my AI sub-agents at work, each with its own avatar, name and status, so it feels like watching a team. Still an idea I&#x27;m looking into.</li><li><strong>Currently Playing:</strong> the game I&#x27;m playing, taken from my Discord status, with its artwork and details. Still an idea I&#x27;m looking into.</li></ul>
+              </section>
+            </div>
+
+            <dl class="spec" aria-label="Project specification">
+              <div class="spec__row"><dt class="label">Status</dt><dd>SHIPPED (v1.1.0)</dd></div>
+              <div class="spec__row"><dt class="label">Type</dt><dd>Tool</dd></div>
+              <div class="spec__row"><dt class="label">Year</dt><dd>2026</dd></div>
+              <div class="spec__row"><dt class="label">Built with</dt><dd>C# · .NET · Kotlin · ADB</dd></div>
+              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun/DeskMate" rel="noopener" target="_blank">Repository ↗</a></dd></div>
+            </dl>
+          </div>
+
+          <a class="project-next" href="../../work/virtual-ddj-flx4/">
+            <span class="label">Next project →</span>
+            <span class="project-next__title">Virtual DDJ-FLX4</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap label">
+        <span>© 2026 Harsh Bachun</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.js"></script>
+  </body>
+</html>

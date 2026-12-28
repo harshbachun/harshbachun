@@ -1,0 +1,107 @@
+      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// About">
+        <div class="hero__display">
+          <figure class="portrait" data-portrait>
+            <canvas class="portrait__canvas" role="img" aria-label="{{portrait_label}}"></canvas>
+            <pre class="portrait__text" aria-label="{{portrait_label}}">{{portrait_desktop}}</pre>
+          </figure>
+        </div>
+        <h1 class="hero__name" id="hero-name">Harsh Bachun</h1>
+        <p class="hero__intro">{{intro}}</p>
+        <dl class="telemetry label" aria-label="Live status">
+          <div class="telemetry__item"><dt>{{tz_label}}</dt><dd data-telemetry="time">UTC+4</dd></div>
+          <div class="telemetry__item"><dt>Learning</dt><dd>{{learning}}</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title" data-section="00 /// About">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">00 <span class="slashes" aria-hidden="true">///</span> About</p>
+            <h2 class="section__title" id="about-title">About</h2>
+          </header>
+          <div class="about">
+            <div class="about__story">
+{{about_paragraphs}}
+            </div>
+            <dl class="spec">
+{{about_readout}}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title" data-section="01 /// Work">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">01 <span class="slashes" aria-hidden="true">///</span> Work</p>
+            <h2 class="section__title" id="work-title">Selected work</h2>
+          </header>
+          <div class="readouts">
+{{work_items}}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="lab" aria-labelledby="lab-title" data-section="02 /// Lab">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">02 <span class="slashes" aria-hidden="true">///</span> Lab</p>
+            <h2 class="section__title" id="lab-title">Lab</h2>
+            <p class="section__lede">Experiments, study projects and smaller builds. Finished or not, they're all part of the record.</p>
+          </header>
+          <div class="lab">
+            <ol class="lab__list" data-lab-list>
+{{lab_items}}
+            </ol>
+            <aside class="lab__preview" aria-hidden="true">
+              <figure>
+                <div class="lab__preview-visual" data-dev-cursor{{lab_first_cursor}}>
+                  <img data-lab-preview-img src="{{lab_first_image}}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                  <span class="lab__preview-num" data-lab-preview-num>{{lab_first_num}}</span>
+                </div>
+                <figcaption data-lab-preview-caption>{{lab_first_summary}}</figcaption>
+              </figure>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title" data-section="03 /// Contact">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> Contact</p>
+            <h2 class="section__title" id="contact-title">Let's talk</h2>
+          </header>
+          <p class="channel__invite">{{contact_invite}}</p>
+          <dl class="channel__list">
+            <div class="channel__row">
+              <dt class="label">Email</dt>
+              <dd>
+                <a class="channel__value" href="mailto:{{email}}">{{email_label}}</a>
+                <a class="channel__action key label" href="mailto:{{email}}"><span class="key__top">Mail me</span></a>
+              </dd>
+            </div>
+            <div class="channel__row">
+              <dt class="label">LinkedIn</dt>
+              <dd>
+                <a class="channel__value" href="{{linkedin}}" rel="me noopener" target="_blank">{{linkedin_label}}</a>
+                <a class="channel__action key label" href="{{linkedin}}" rel="me noopener" target="_blank"><span class="key__top">Open ↗</span></a>
+              </dd>
+            </div>
+            <div class="channel__row">
+              <dt class="label">GitHub</dt>
+              <dd>
+                <a class="channel__value" href="{{github}}" rel="me noopener" target="_blank">{{github_label}}</a>
+                <a class="channel__action key label" href="{{github}}" rel="me noopener" target="_blank"><span class="key__top">Open ↗</span></a>
+              </dd>
+            </div>
+            <div class="channel__row">
+              <dt class="label">CV</dt>
+              <dd>
+                <a class="channel__value" href="{{cv}}" download>Harsh Bachun - CV (PDF)</a>
+                <a class="channel__action key label" href="{{cv}}" download><span class="key__top">Download ↓</span></a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>

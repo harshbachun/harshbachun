@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harsh B.</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background-color: #121314;
+        color: #f0f0f0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: system-ui, sans-serif;
+      }
+
+      .ascii-container {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        overflow: auto;
+        padding: 2rem 1rem 5.5rem;
+      }
+
+      #ascii-canvas {
+        display: block;
+        flex: none;
+        margin: auto;
+        cursor: crosshair;
+        touch-action: none;
+      }
+
+      .controls {
+        position: fixed;
+        bottom: 16px;
+        background: rgba(30, 30, 30, 0.85);
+        padding: 8px 14px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        backdrop-filter: blur(6px);
+      }
+
+      #zoom-value {
+        min-width: 38px;
+        color: #8892b0;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ascii-container">
+      <canvas
+        id="ascii-canvas"
+        role="img"
+        aria-label="ASCII portrait drawn with characters that scatter away from the cursor and drift back"
+      ></canvas>
+      <pre id="ascii-source" hidden>
+                                                                                                                                                  
+                                                                                                                                                  
+                                                                                                                                                  
+                                                                                                                                                  
+                                                                  .= .                                                                            
+                                                           #@*==@%.   :-::=+-.                                                                    
+                                                         ==-                .+=                                                                   
+                                                        @.      %@@@@%@@@@#    -                                                                  
+                                                       *: . ..:...       .**@@.-                                                                  
+                                                     -+    :-:     -=:: .     #.                                                                  
+                                                   -  -# .:   .-:-         .    @-                                                                
+                                                    @@  -   :.   .  . . .:.:     =*--                                                             
+                                                  *#-          ..      :. ::. .+=  -+-:.                                                          
+                                                 @= . =.  .    ::::::-:--... :- # :  :--.                                                         
+                                                 *%  .  :.-....    . .     :  -:  -:.. -:                                                         
+                                               *+    - +                   :       .* .=-=                                                        
+                                               %=. *                                -. :-:                                                        
+                                               ##-   *@+.      :%=.    :++*%%@*  ..   . =:.                                                       
+                                               +    %@+ *#   @@%%+.=#@@@@@@##*%.   :    - :                                                       
+                                               =*-  @@ :##  ++=*=:=#%.  -#%*@@@  .:    :                                                          
+                                                 +=  @#.-= =*+===+         =:  -  : -+@=:-                                                        
+                                                 .-   @*#- ==++***+-***##@@   =      ..::                                                         
+                                                      = -  ---====+-***+  ++:@@ :@@-                                                              
+                                                      @-@.+=--++==+== :*+=**%@  #@%.                                                              
+                                                     -= = -**====+*+%@##@@%@@#+@@                                                                 
+                                                     @---  -*%#==*   :    -@                                                                      
+                                                @%#@@+.=+.   .+#+=  .--.=#                                                                        
+                                               @@# *. --=-      .=#*=.:@@@                                                                        
+                                             +@*+%+ .-=:==+=    :**%*: +:                                                                         
+                                          +@@@#+##@* .+-=+=+#-      :                                                                             
+                                     +@@@@@%++*+==+@@  -===---=--      @@#-                                                                       
+                                -@@@@@+--:-==++====*%@  :-=-=--+#%@@..+*==@@+                                                                     
+                             =@@@%#*---+#+:==-**==++=@= :.::::::--=- @=**+#%@@                                                                    
+                           :@@#+=---+#+:-+#+--=#*+=+*@@ --==----=-* *@+*%.=%@*@@@                                                                 
+                          +@*+=+##@#=:-#+:-+#-==:*#***: .-:-=-===-: @*=+#.-*=*.@%@@                                                               
+                          %*=++++--=%@+:#*=-+#+=-=+===#@ =+======+ +%=**@ -%=*.-@-#@-                                                             
+                         @#++=--=++==-=@-##--*#+:.@%##%#+ =====-=+ %*+*+@  @#===@--%@@.                                                           
+                        *%-=+****++**+=+*+#:-+*##==:%*#@@+ :=---= *##+*%@ .#@--+%:-+#@@.                                                          
+                        @@*-==+===+++*=+-+#%=+*+#+==-# +@@# .=++= @#+*###  @*#:+%:=*#+#@@                                                         
+                        +@#+======++++***=.#+=++*#**+++-.+@%: .= .@**##-%  @+*==@.++%*+=@                                                         
+                         :#@:=+++++=**+-**:+#-=++#+-=++*+-:+@    #%###==@  @+-%+%:+*#:+%@@                                                        
+                          @:=##*=-====+***+=##=+**#++*+++#+=%@+**%**:#==@ .@*++#*-++#=%==@@                                                       
+                          @=--=###**--+*++=.**-==+*%:++*==*+#*@:.#%:-%*+@ .@  +@=+*+%-=-*@@@                                                      
+                          @*=++=++##%#*+=*#:=#*==**#*=*+#++=+#*=.@-+-%+*@ :@+**@-*++%=+#*#+@                                                      
+                          @%+=+===-=+****+**-+*=-=+*%=#++=+=+#*#*=-=+**+@ :@-++@-=+*%:++*+-@@                                                     
+                          %#=+=+++====-+*#*#+:#*-==++%-#+==-*#*:%-++++*+% .@=++@-++**-++*=-=@@                                                    
+                           @++==+++***==-++*#*##==+=-%*-%#+=+#=:@-=+=*%=#.-%**#@-*+**-+*#+==*@@                                                   
+                           @++++++=-+*++=*******+=-==+%:-##-++:+@-++=+%-#*:**=*%:*=*#-*=+++=-@@@+                                                 
+                           *%====++=--++==*++=**+**==**#==%*+- #@-++-*#-** =#=*@-+***:*++++==%%%@%                                                
+                            @+++=+++*#**++=++*##*-**==+#--=##::*@-===##-++ =%**%===*+:*+++=-*#%:@@                                                
+                            *@++++++==+=+++++**++=-+*+=+#==+%=##*-++=**=** +%***=+=#*-*+++=*%=-:#@+=                                              
+                             @*=+==++=+*+=+++==##+*#+=-=*===#:**%==+=#*-+# +#+#++**#= ++=+=--=+=#@@@@-                                            
+                              @*+++=+++=++=+=++-.-#**%%#*#--*=*%%*-*+#*=+% +#=#++++#*.=++=-*#**#%=-+@@@.                                          
+                              *@+++*+++++++*+++-*####=*#%%#+==*%#%:=+#*=+@ +#**+++***-**=+*#*#+#**++*%@@                                          
+                               @#+++=++**+++==-###*++*#+=#@@@@%@@@+==#*++% *#++*+*+**:*+=**#+=*****%%@@@=                                         
+                                %***=-=+=***--+%*****+*%@@+      ##@@@#**# +#++*+++%%-#**%*=*#***#@@*#**@@                                        
+                                =#*##*--=--++*#*****+*@@+  :-=--     +%@@@:*#++++*+@= %@@=-++-##@+       @-                                       
+                                 :=.+%%##+==+#%*+++#@@@  -====:-===:.    --%@@%#***@*   *@@@-+@@. .::--+==@                                       
+                                 **+  -*###*#*##+*@@@  :=--::--==--:=--.::    #=*##@%      @*@@ .:::::.:-=@                                       
+                                 @*+#+     :=.+%@@@  .=========---++=-=======-  +**#       @%@@ -::-+=--*@@                                       
+                                 @*++-%*=:====**             .::----+--+*=-=-==%*::+#=        # ..*+ =@*  +                                       
+                                 -#*=++=++*=:.==@*.:  . .*:           :=++++=.++=+=+#@@@@@@@@-     .--:===@@@@@              :*#*%@@@@@@@@@@@@@@@ 
+                                 @#=:#=-==+++++:  *@%#@@@@@@@@@@@@@%+.       .@:-++===+==-:-+#%*=#@@-::-+=*=:=@@           ..  %@#+=========----- 
+                                :%=+%+==*=+++***#%#**+++=+#+++#*###%%@@@@@%#@    :*+***#*+=**-.+*+--    +:*++#@#@         -     :%*++**##%@@@@@@@ 
+                                #*+*--==+===+=+==+=+==++++*+=-++=**+-+=+=-+ %@@@@  .=*#%%%#*+***+***-   ***#  --@@      =        :@@%#*=:.        
+                                @+=*====+==++=**++++++=*++***+**=#=++++*+=# *@@. @@:      -=%%#*+=+*%-  -*++*@@#@@@+  :.                          
+                                @+*+===+*++*=*=-=++++++=+=--+===-#+#*++++=* #@- @%%@%:@@@=.     **###@  .=  =...  .  :                            
+                               .@#+-++++=+++=*+++++++++==+*+==**--+=+#@@@@@ @@ %%*#@     +*. -=+#=  =@@ :#*++                                     
+                                @+====++++=+====++++*=+=======*+=+@*+%+   @.@ @@@@@@@+    =@%. +===     =:        .          :-:-+:*.             
+                                @*=-+++==++++++++++*%@@@@@@@##@%@+#@@%-   : =-  -   *#      **+   :@@---@=   @@+::         :=.                    
+                                @@**%%%@%%%%%%%@@@@@@  @:  .    -  . :.  .#.++ +    - +.   --=%%-@@+    ==%:**=.                        :=        
+                                *-=-++. .:::===-==:=   @*  %**+-# @-      - -#-:- @**-@#@@   .     ..=.-    @+ +            -@@@@@@@@@@@%         
+                                  +-.:--:--=++-.  -+=     =+-:::*   .=*=@@++@-  @ .  =     @@@ .@#=   **.*+-% .#@=      :  @@+:             .=#@@ 
+          =:                     =@@@%%%@@#    ::.. +%@   .: .=+* . *#@+. :     -  : .-===:. .:::  :%@#  -..+ ::-*.             :*@@@@@@@@@%%=.   
+ ....   . :..:-::::.:.:--=-:.... ..       + .-   #+--:+.-+%*+#@#*%@@%=::     .===---::::::::.:::-  :. =   @-=       -@@@@@@@@@@#-.                
+ ....:**:    :  :--...   .:=:=::+=  .+:  :: .-.-=***##%#+= ..          .  :=@..::::::::::--:--==+:.*=::      -=+@@@@#-         .:   =             
+ ..... .:=+-..       +%#           . .:-=+*++=-=::.       .. ......:.:::.%@ @-.--====++*++=.@ :          .+@     .#  =-.+                  :*%#+  
+         :-====-=---:  - :.=@@@*=*+-==.           ::::::::::::::::::---=-%@@*:---:..        *   @##%*#@@@@@-            .  .-.   .:*@@*.+=##:     
+                                                                                                                                                  </pre
+      >
+    </div>
+
+    <div class="controls">
+      <label for="zoom">Zoom:</label>
+      <input type="range" id="zoom" min="4" max="20" step="0.5" value="5.5" />
+      <span id="zoom-value">5.5px</span>
+    </div>
+
+    <script>
+      (() => {
+        const canvas = document.getElementById("ascii-canvas");
+        const source = document.getElementById("ascii-source");
+        const zoom = document.getElementById("zoom");
+        const zoomValue = document.getElementById("zoom-value");
+        const ctx = canvas.getContext("2d");
+
+        const INK = "165, 214, 255";
+        const FONT = '"Courier New", Courier, monospace';
+        const LINE_HEIGHT = 1.1;
+        const FADE_SECONDS = 1.5;
+        const REGATHER_SECONDS = 2.5;
+        const SHIMMER_SECONDS = 3;
+        const PUSH = 4;
+        const LEASH = 0.15;
+        const DAMP_ACTIVE = 0.92;
+        const DAMP_IDLE = 0.85;
+        const SCATTER = 0.9;
+
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+
+        // ─── parse <pre> into sparse cells ───────────────────────────────────
+        const lines = source.textContent.replace(/\r/g, "").split("\n");
+        while (lines.length && !lines[0].trim()) lines.shift();
+        while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+
+        const rows = lines.length;
+        const cols = Math.max(1, ...lines.map((line) => line.length));
+        const DENSITY = " .,:;-=+*#%@";
+
+        const cells = [];
+        const charToIndex = new Map();
+        const uniqueChars = [];
+
+        for (let row = 0; row < rows; row++) {
+          const line = lines[row];
+          for (let col = 0; col < line.length; col++) {
+            const char = line[col];
+            if (char === " ") continue;
+
+            let glyphIndex = charToIndex.get(char);
+            if (glyphIndex === undefined) {
+              glyphIndex = uniqueChars.length;
+              charToIndex.set(char, glyphIndex);
+              uniqueChars.push(char);
+            }
+
+            const weight = DENSITY.indexOf(char);
+            cells.push({
+              glyphIndex,
+              col,
+              row,
+              alpha:
+                weight < 0
+                  ? 0.8
+                  : 0.45 + (weight / (DENSITY.length - 1)) * 0.55,
+            });
+          }
+        }
+
+        // ─── state ───────────────────────────────────────────────────────────
+        let particles = [];
+        let fontSize = Number(zoom.value);
+        let advance = 0;
+        let rowGap = 0;
+        let cssWidth = 0;
+        let cssHeight = 0;
+        let dpr = 1;
+        let startTime = 0;
+        let running = false;
+        let settled = false;
+
+        // Offscreen supersampled glyph atlas for crisp rendering at small sizes
+        const atlas = document.createElement("canvas");
+        const atlasCtx = atlas.getContext("2d");
+        let glyphW = 0;
+        let glyphH = 0;
+        let drawW = 0;
+        let drawH = 0;
+
+        const mouse = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, active: false };
+
+        const homeX = (col) => col * advance + advance / 2;
+        const homeY = (row) => row * rowGap + rowGap / 2;
+
+        function clearFullCanvas() {
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.restore();
+        }
+
+        function buildAtlas() {
+          const atlasScale = Math.max(dpr, 4);
+          glyphW = Math.ceil((advance + 2) * atlasScale);
+          glyphH = Math.ceil((rowGap + 2) * atlasScale);
+          drawW = glyphW / atlasScale;
+          drawH = glyphH / atlasScale;
+
+          atlas.width = glyphW * Math.max(1, uniqueChars.length);
+          atlas.height = glyphH;
+
+          atlasCtx.font = `${fontSize * atlasScale}px ${FONT}`;
+          atlasCtx.fillStyle = `rgb(${INK})`;
+          atlasCtx.textAlign = "center";
+          atlasCtx.textBaseline = "middle";
+
+          for (let i = 0; i < uniqueChars.length; i++) {
+            atlasCtx.fillText(
+              uniqueChars[i],
+              i * glyphW + glyphW / 2,
+              glyphH / 2,
+            );
+          }
+        }
+
+        function resizeCanvas() {
+          ctx.font = `${fontSize}px ${FONT}`;
+          advance = ctx.measureText("M").width;
+          rowGap = fontSize * LINE_HEIGHT;
+
+          cssWidth = Math.ceil(cols * advance);
+          cssHeight = Math.ceil(rows * rowGap);
+          dpr = window.devicePixelRatio || 1;
+
+          canvas.width = Math.round(cssWidth * dpr);
+          canvas.height = Math.round(cssHeight * dpr);
+          canvas.style.width = `${cssWidth}px`;
+          canvas.style.height = `${cssHeight}px`;
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          buildAtlas();
+        }
+
+        function createParticles() {
+          const spread = Math.max(220, Math.min(cssWidth, cssHeight) * SCATTER);
+          particles = cells.map((cell) => {
+            const targetX = homeX(cell.col);
+            const targetY = homeY(cell.row);
+            return {
+              glyphX: cell.glyphIndex * glyphW,
+              col: cell.col,
+              row: cell.row,
+              targetX,
+              targetY,
+              x: targetX + (Math.random() - 0.5) * spread * 2,
+              y: targetY + (Math.random() - 0.5) * spread * 2,
+              vx: 0,
+              vy: 0,
+              baseAlpha: cell.alpha,
+              alpha: 0,
+              delay: Math.random() * 0.4,
+              shimmer: Math.random() * Math.PI * 2,
+            };
+          });
+        }
+
+        // ─── render & physics loop ───────────────────────────────────────────
+        function frame(now) {
+          if (!startTime) startTime = now;
+          const elapsed = (now - startTime) / 1000;
+
+          clearFullCanvas();
+
+          mouse.x += (mouse.tx - mouse.x) * LEASH;
+          mouse.y += (mouse.ty - mouse.y) * LEASH;
+
+          const radius = Math.max(56, fontSize * 14);
+          const radiusSq = radius * radius;
+          const halfW = drawW / 2;
+          const halfH = drawH / 2;
+          let stillMoving = false;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const age = elapsed - p.delay;
+            if (age < 0) {
+              stillMoving = true;
+              continue;
+            }
+
+            const fade = Math.min(age / FADE_SECONDS, 1);
+            const easedFade = 1 - (1 - fade) * (1 - fade);
+
+            const active = mouse.active || age < SHIMMER_SECONDS;
+            const shimmer = active
+              ? Math.sin(elapsed * 2 + p.shimmer) * 0.1
+              : 0;
+            p.alpha = Math.max(
+              0,
+              Math.min(1, p.baseAlpha * easedFade + shimmer),
+            );
+
+            const move = Math.min(age / REGATHER_SECONDS, 1);
+            const invMove = 1 - move;
+            const easedMove = 1 - invMove * invMove * invMove;
+
+            if (mouse.active) {
+              const dx = p.x - mouse.x;
+              const dy = p.y - mouse.y;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < radiusSq) {
+                const dist = Math.sqrt(distSq) || 0.0001;
+                const force = (1 - dist / radius) * PUSH;
+                p.vx += (dx / dist) * force;
+                p.vy += (dy / dist) * force;
+              }
+            }
+
+            const pullX = p.targetX - p.x;
+            const pullY = p.targetY - p.y;
+            const pull = 0.01 + easedMove * 0.08;
+            p.vx += pullX * pull;
+            p.vy += pullY * pull;
+
+            let isAtHome = false;
+            if (active) {
+              p.vx += Math.sin(elapsed * 0.5 + p.targetY * 0.1) * 0.15;
+              p.vy += Math.cos(elapsed * 0.5 + p.targetX * 0.1) * 0.15;
+              p.vx *= DAMP_ACTIVE;
+              p.vy *= DAMP_ACTIVE;
+            } else {
+              p.vx *= DAMP_IDLE;
+              p.vy *= DAMP_IDLE;
+              if (age > 4 && Math.abs(pullX) < 0.01 && Math.abs(pullY) < 0.01) {
+                p.x = p.targetX;
+                p.y = p.targetY;
+                p.vx = 0;
+                p.vy = 0;
+                isAtHome = true;
+              }
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (
+              !stillMoving &&
+              (Math.abs(p.vx) > 0.02 ||
+                Math.abs(p.vy) > 0.02 ||
+                Math.abs(p.targetX - p.x) > 0.6 ||
+                Math.abs(p.targetY - p.y) > 0.6)
+            ) {
+              stillMoving = true;
+            }
+
+            if (p.alpha <= 0.003) continue;
+            ctx.globalAlpha = p.alpha;
+
+            const dx = isAtHome
+              ? Math.round((p.x - halfW) * dpr) / dpr
+              : p.x - halfW;
+            const dy = isAtHome
+              ? Math.round((p.y - halfH) * dpr) / dpr
+              : p.y - halfH;
+
+            ctx.drawImage(
+              atlas,
+              p.glyphX,
+              0,
+              glyphW,
+              glyphH,
+              dx,
+              dy,
+              drawW,
+              drawH,
+            );
+          }
+
+          ctx.globalAlpha = 1;
+
+          if (!mouse.active && elapsed > 5 && !stillMoving) {
+            running = false;
+            settled = true;
+            drawStill();
+            return;
+          }
+
+          requestAnimationFrame(frame);
+        }
+
+        function start() {
+          if (running || reducedMotion.matches) return;
+          running = true;
+          settled = false;
+          requestAnimationFrame(frame);
+        }
+
+        function drawStill() {
+          clearFullCanvas();
+          const halfW = drawW / 2;
+          const halfH = drawH / 2;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x = p.targetX;
+            p.y = p.targetY;
+            p.vx = 0;
+            p.vy = 0;
+            p.alpha = p.baseAlpha;
+            ctx.globalAlpha = p.baseAlpha;
+
+            const dx = Math.round((p.x - halfW) * dpr) / dpr;
+            const dy = Math.round((p.y - halfH) * dpr) / dpr;
+
+            ctx.drawImage(
+              atlas,
+              p.glyphX,
+              0,
+              glyphW,
+              glyphH,
+              dx,
+              dy,
+              drawW,
+              drawH,
+            );
+          }
+
+          ctx.globalAlpha = 1;
+          settled = true;
+        }
+
+        // ─── pointer + zoom wiring ───────────────────────────────────────────
+        function trackPointer(e) {
+          const point = e.touches ? e.touches[0] : e;
+          if (!point) return;
+
+          const rect = canvas.getBoundingClientRect();
+          mouse.tx = point.clientX - rect.left;
+          mouse.ty = point.clientY - rect.top;
+
+          if (!mouse.active) {
+            mouse.x = mouse.tx;
+            mouse.y = mouse.ty;
+            mouse.active = true;
+          }
+          start();
+        }
+
+        function releasePointer() {
+          mouse.active = false;
+          mouse.tx = -1e4;
+          mouse.ty = -1e4;
+        }
+
+        function reflow() {
+          const prevAdvance = advance;
+          const prevRowGap = rowGap;
+          resizeCanvas();
+
+          const scaleX = prevAdvance > 0 ? advance / prevAdvance : 1;
+          const scaleY = prevRowGap > 0 ? rowGap / prevRowGap : 1;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.glyphX = cells[i].glyphIndex * glyphW;
+            p.targetX = homeX(p.col);
+            p.targetY = homeY(p.row);
+            p.x *= scaleX;
+            p.y *= scaleY;
+          }
+
+          if (reducedMotion.matches || settled) {
+            drawStill();
+          } else if (!running) {
+            start();
+          }
+        }
+
+        zoom.addEventListener("input", (e) => {
+          fontSize = Number(e.target.value);
+          zoomValue.textContent = `${fontSize}px`;
+          reflow();
+        });
+
+        reducedMotion.addEventListener("change", () => {
+          if (reducedMotion.matches) {
+            running = false;
+            drawStill();
+          } else {
+            startTime = performance.now();
+            start();
+          }
+        });
+
+        // ─── boot ────────────────────────────────────────────────────────────
+        resizeCanvas();
+        createParticles();
+        zoomValue.textContent = `${fontSize}px`;
+
+        canvas.addEventListener("mousemove", trackPointer);
+        canvas.addEventListener("mouseleave", releasePointer);
+        canvas.addEventListener("touchstart", trackPointer, { passive: true });
+        canvas.addEventListener("touchmove", trackPointer, { passive: true });
+        canvas.addEventListener("touchend", releasePointer);
+        canvas.addEventListener("touchcancel", releasePointer);
+
+        if (reducedMotion.matches) {
+          drawStill();
+        } else {
+          startTime = performance.now();
+          start();
+        }
+
+        window.addEventListener("resize", () => {
+          const prevDpr = dpr;
+          const nextDpr = window.devicePixelRatio || 1;
+          if (prevDpr === nextDpr) return;
+          reflow();
+        });
+      })();
+    </script>
+  </body>
+</html>
