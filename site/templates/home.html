@@ -1,4 +1,4 @@
-      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// Signal">
+      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// About">
         <div class="hero__display">
           <figure class="portrait" data-portrait>
             <canvas class="portrait__canvas" role="img" aria-label="{{portrait_label}}"></canvas>
@@ -9,10 +9,25 @@
         <p class="hero__intro">{{intro}}</p>
         <dl class="telemetry label" aria-label="Live status">
           <div class="telemetry__item"><dt>{{tz_label}}</dt><dd data-telemetry="time">UTC+4</dd></div>
-          <div class="telemetry__item"><dt>Last commit</dt><dd data-telemetry="commit" data-fallback="{{commit_iso}}">{{commit_fallback}}</dd></div>
           <div class="telemetry__item"><dt>Learning</dt><dd>{{learning}}</dd></div>
-          <div class="telemetry__item"><dt>Building</dt><dd><span class="telemetry__live" aria-hidden="true"></span>{{building}}</dd></div>
         </dl>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title" data-section="00 /// About">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">00 <span class="slashes" aria-hidden="true">///</span> About</p>
+            <h2 class="section__title" id="about-title">About</h2>
+          </header>
+          <div class="about">
+            <div class="about__story">
+{{about_paragraphs}}
+            </div>
+            <dl class="spec">
+{{about_readout}}
+            </dl>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="work" aria-labelledby="work-title" data-section="01 /// Work">
@@ -51,27 +66,10 @@
         </div>
       </section>
 
-      <section class="section" id="about" aria-labelledby="about-title" data-section="03 /// About">
+      <section class="section" id="contact" aria-labelledby="contact-title" data-section="03 /// Contact">
         <div class="wrap">
           <header class="section__head">
-            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> About</p>
-            <h2 class="section__title" id="about-title">About</h2>
-          </header>
-          <div class="about">
-            <div class="about__story">
-{{about_paragraphs}}
-            </div>
-            <dl class="spec">
-{{about_readout}}
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact" aria-labelledby="contact-title" data-section="04 /// Contact">
-        <div class="wrap">
-          <header class="section__head">
-            <p class="section__index label">04 <span class="slashes" aria-hidden="true">///</span> Contact</p>
+            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> Contact</p>
             <h2 class="section__title" id="contact-title">Open channel</h2>
           </header>
           <p class="channel__invite">{{contact_invite}}</p>

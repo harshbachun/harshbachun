@@ -12,6 +12,12 @@
   border-top: 1px solid var(--line);
 }
 
+/* Jumping to the first section stops flush under the status bar, so the hero is
+   fully out of view and the bar shows. */
+.hero + .section {
+  scroll-margin-top: calc(-1 * var(--s-5));
+}
+
 .section__head {
   display: grid;
   gap: var(--s-3);
@@ -41,16 +47,12 @@
 }
 
 .site-footer {
-  border-top: 1px solid var(--line);
   padding-block: var(--s-6);
   color: var(--text-faint);
 }
 
 .site-footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-3) var(--s-6);
+  text-align: center;
 }
 
 @media (min-width: 64rem) {

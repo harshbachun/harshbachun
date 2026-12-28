@@ -176,15 +176,6 @@
   color: var(--text);
 }
 
-.telemetry__live {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: var(--s-1);
-  background: var(--signal);
-  vertical-align: 0.1em;
-}
-
 /* ── Status bar (docked telemetry) ───────────────────────────────────── */
 
 .statusbar {
@@ -213,11 +204,41 @@
   font-stretch: var(--wide);
   font-size: 0.9375rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .statusbar__section {
-  min-width: 8.5rem;
   color: var(--signal-text);
+  white-space: nowrap;
+}
+
+/* Room for the full name: phones show the section without the project's name,
+   and the narrowest ones show the name alone. */
+@media (max-width: 39.99rem) {
+  .statusbar__inner {
+    gap: var(--s-4);
+  }
+  .statusbar__page {
+    display: none;
+  }
+}
+@media (max-width: 24.3rem) {
+  .statusbar__inner {
+    gap: var(--s-3);
+  }
+  .statusbar__mark {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 22.49rem) {
+  .statusbar .statusbar__section {
+    display: none;
+  }
+}
+@media (min-width: 56rem) and (max-width: 63.99rem) {
+  .statusbar__page {
+    display: none;
+  }
 }
 
 .statusbar__nav {
@@ -877,12 +898,6 @@
 
 .nosignal a {
   color: var(--signal-text);
-}
-
-/* ── Preview-build notice ─────────────────────────────────────────────── */
-
-.preview-note {
-  color: var(--signal-soft);
 }
 
 /* ── Scroll reveal (assets/js/reveal.js) ──────────────────────

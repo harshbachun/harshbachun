@@ -15,7 +15,6 @@ import html
 import json
 import re
 import shutil
-import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -25,7 +24,7 @@ TEMPLATES = SITE / "templates"
 CONTENT = SITE / "content"
 
 STATUSES = {"SHIPPED", "PROTOTYPE", "IN PROGRESS", "EXPERIMENT", "ARCHIVED"}
-SECTIONS = [("01", "Work", "work"), ("02", "Lab", "lab"), ("03", "About", "about"), ("04", "Contact", "contact")]
+SECTIONS = [("00", "About", "about"), ("01", "Work", "work"), ("02", "Lab", "lab"), ("03", "Contact", "contact")]
 
 
 def esc(value):
@@ -60,17 +59,6 @@ def read(path):
 
 def slug_class(status):
     return status.lower().replace(" ", "-")
-
-
-def last_commit_iso():
-    try:
-        out = subprocess.run(
-            ["git", "-C", str(ROOT), "log", "-1", "--format=%cI"],
-            capture_output=True, text=True, check=True,
-        )
-        return out.stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
 def placeholder_svg(num, project, show_num=True):
@@ -139,9 +127,13 @@ def cursor_attrs(p):
     return f' data-cursor-color="{esc(p["cursor_color"])}" data-cursor-ink="{esc(p.get("cursor_ink", "light"))}"'
 
 
-def section_label(text):
-    """Section label with its slashes wrapped, so CSS can fade them (statusbar.js does the same)."""
-    return re.sub(r" (/+) ", r' <span class="slashes" aria-hidden="true">\1</span> ', esc(text))
+def section_label(text, page_name=""):
+    """Section label with its slashes wrapped, so CSS can fade them (statusbar.js does the same).
+    A project page adds its name, which CSS hides where the bar is short of room."""
+    label = re.sub(r" (/+) ", r' <span class="slashes" aria-hidden="true">\1</span> ', esc(text))
+    if page_name:
+        label += f'<span class="statusbar__page"> <span class="slashes" aria-hidden="true">/</span> {esc(page_name)}</span>'
+    return label
 
 
 def nav_markup(root, current=None):
@@ -154,11 +146,8 @@ def nav_markup(root, current=None):
 
 
 def page(base, profile, *, root, title, description, canonical, kind, main,
-         bar_docked, bar_section, current=None, robots="", head_extra="", tab_title=None):
+         bar_docked, bar_section, bar_page="", current=None, robots="", head_extra="", tab_title=None):
     nav_items, menu_items = nav_markup(root, current)
-    preview = ""
-    if profile.get("preview_build"):
-        preview = '<span class="preview-note">Preview build</span>'
     return fill(base, {
         "page_title": esc(title),
         "tab_title": esc(tab_title or title),
@@ -171,13 +160,12 @@ def page(base, profile, *, root, title, description, canonical, kind, main,
         "head_extra": head_extra,
         "page_kind": kind,
         "bar_docked": bar_docked,
-        "bar_section": section_label(bar_section),
+        "bar_section": section_label(bar_section, bar_page),
         "nav_items": nav_items,
         "menu_items": menu_items,
         "tz_label": esc(profile["telemetry"]["tz_label"]),
         "main": main,
         "year": dt.date.today().year,
-        "preview_note": preview,
     })
 
 
@@ -266,8 +254,6 @@ def build():
         return f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
     about_readout = "\n".join(readout_row(r) for r in about["readout"])
 
-    commit_iso = last_commit_iso()
-    commit_date = dt.datetime.fromisoformat(commit_iso).strftime("%d %b").upper()
     contact = profile["contact"]
     tel = profile["telemetry"]
 
@@ -279,10 +265,7 @@ def build():
         "portrait_desktop": art("portrait-desktop.txt"),
         "intro": esc(profile["intro"]),
         "tz_label": esc(tel["tz_label"]),
-        "commit_iso": esc(commit_iso),
-        "commit_fallback": esc(commit_date),
         "learning": esc(tel["learning"]),
-        "building": esc(tel["building"]),
         "work_items": "\n".join(work_items),
         "lab_items": "\n".join(lab_items),
         "lab_first_image": lab[0]["preview_image"] if lab else "",
@@ -294,18 +277,17 @@ def build():
         "contact_invite": esc(contact["invite"]),
         "email": esc(contact["email"]),
         "linkedin": esc(contact["linkedin"]),
-        "linkedin_label": esc(contact["linkedin"].replace("https://www.", "").rstrip("/")),
+        "linkedin_label": esc(contact["linkedin"].replace("https://www.", "").rstrip("/")).replace("/", "/<wbr>"),
         "github": esc(contact["github"]),
-        "github_label": esc(contact["github"].replace("https://", "").rstrip("/")),
+        "github_label": esc(contact["github"].replace("https://", "").rstrip("/")).replace("/", "/<wbr>"),
         "cv": esc(contact["cv"]),
     })
     telemetry_meta = (
-        f'<meta name="hb:github-user" content="{esc(tel["github_user"])}" />'
         f'<meta name="hb:timezone" content="{esc(tel["timezone"])}" />'
     )
     index_html = page(
         base, profile, root="", title=profile["title"], tab_title=profile["short_name"], description=profile["description"],
-        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 /// Signal",
+        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 /// About",
         head_extra=telemetry_meta,
     )
     (SITE / "index.html").write_text(index_html, encoding="utf-8")
@@ -357,7 +339,7 @@ def build():
         out.write_text(page(
             base, profile, root=root, title=f"{p['title']} - Harsh Bachun", tab_title=f"{p['title']} - {profile['short_name']}", description=p["summary"],
             canonical=f"{site_url}work/{p['slug']}/", kind="project", main=main, bar_docked="true",
-            bar_section=f"{section} / {p['title']}", current="work" if p.get("featured") else "lab",
+            bar_section=section, bar_page=p["title"], current="work" if p.get("featured") else "lab",
         ), encoding="utf-8")
 
     # 404 (served at any path, so links use the site's absolute path)

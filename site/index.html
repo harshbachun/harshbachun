@@ -24,20 +24,20 @@
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
-    <meta name="hb:github-user" content="harshbachun" /><meta name="hb:timezone" content="Indian/Mauritius" />
+    <meta name="hb:timezone" content="Indian/Mauritius" />
   </head>
   <body data-page="home">
     <a class="skip-link label" href="#main">Skip to content</a>
 
     <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
       <div class="wrap statusbar__inner">
-        <a class="statusbar__mark" href="" aria-label="Harsh Bachun - home">HB</a>
-        <span class="statusbar__section label" data-statusbar-section>00 <span class="slashes" aria-hidden="true">///</span> Signal</span>
+        <a class="statusbar__mark" href="" aria-label="Harsh Bachun - home">Harsh Bachun</a>
+        <span class="statusbar__section label" data-statusbar-section>00 <span class="slashes" aria-hidden="true">///</span> About</span>
         <nav class="statusbar__nav label" aria-label="Sections">
           <ol>
+            <li><a href="#about" data-nav="about">About</a></li>
             <li><a href="#work" data-nav="work">Work</a></li>
             <li><a href="#lab" data-nav="lab">Lab</a></li>
-            <li><a href="#about" data-nav="about">About</a></li>
             <li><a href="#contact" data-nav="contact">Contact</a></li>
           </ol>
         </nav>
@@ -51,16 +51,16 @@
       <div class="wrap menu__inner">
         <button class="menu__close key label" type="button" data-menu-close><span class="key__top">Close</span></button>
         <ol class="menu__list">
+          <li><a href="#about" data-menu-link><span class="label">00</span>About</a></li>
           <li><a href="#work" data-menu-link><span class="label">01</span>Work</a></li>
           <li><a href="#lab" data-menu-link><span class="label">02</span>Lab</a></li>
-          <li><a href="#about" data-menu-link><span class="label">03</span>About</a></li>
-          <li><a href="#contact" data-menu-link><span class="label">04</span>Contact</a></li>
+          <li><a href="#contact" data-menu-link><span class="label">03</span>Contact</a></li>
         </ol>
       </div>
     </dialog>
 
     <main id="main">
-      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// Signal">
+      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// About">
         <div class="hero__display">
           <figure class="portrait" data-portrait>
             <canvas class="portrait__canvas" role="img" aria-label="ASCII-art self-portrait of Harsh at his DJ decks, drawn in text characters."></canvas>
@@ -144,10 +144,30 @@
         <p class="hero__intro">Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps.</p>
         <dl class="telemetry label" aria-label="Live status">
           <div class="telemetry__item"><dt>MRU</dt><dd data-telemetry="time">UTC+4</dd></div>
-          <div class="telemetry__item"><dt>Last commit</dt><dd data-telemetry="commit" data-fallback="2026-12-28T19:12:14+04:00">28 DEC</dd></div>
           <div class="telemetry__item"><dt>Learning</dt><dd>SQL</dd></div>
-          <div class="telemetry__item"><dt>Building</dt><dd><span class="telemetry__live" aria-hidden="true"></span>This portfolio</dd></div>
         </dl>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title" data-section="00 /// About">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">00 <span class="slashes" aria-hidden="true">///</span> About</p>
+            <h2 class="section__title" id="about-title">About</h2>
+          </header>
+          <div class="about">
+            <div class="about__story">
+              <p>I&#x27;m a software engineering student who likes giving devices a second life. A TV box, an Android tablet and the screen in a friend&#x27;s car have all become something they weren&#x27;t sold as.</p>
+              <p>Most of my projects start with something I want to use myself, and I learn the fundamentals as I build. Away from the screen I DJ, follow motorsport and play more games than I should.</p>
+            </div>
+            <dl class="spec">
+              <div class="spec__row"><dt class="label">Based in</dt><dd class="spec__place">Mauritius<span class="flag-lines" role="img" aria-label="Flag of Mauritius"><i></i><i></i><i></i><i></i></span></dd></div>
+              <div class="spec__row"><dt class="label">Studying</dt><dd>BSc (Hons) Software Engineering, University of Mauritius</dd></div>
+              <div class="spec__row"><dt class="label">Learning</dt><dd>Python · HTML · CSS · SQL</dd></div>
+              <div class="spec__row"><dt class="label">Drawn to</dt><dd>Old electronics · custom apps · car interfaces</dd></div>
+              <div class="spec__row"><dt class="label">Off-screen</dt><dd>DJing · motorsport · gaming</dd></div>
+            </dl>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="work" aria-labelledby="work-title" data-section="01 /// Work">
@@ -276,32 +296,10 @@
         </div>
       </section>
 
-      <section class="section" id="about" aria-labelledby="about-title" data-section="03 /// About">
+      <section class="section" id="contact" aria-labelledby="contact-title" data-section="03 /// Contact">
         <div class="wrap">
           <header class="section__head">
-            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> About</p>
-            <h2 class="section__title" id="about-title">About</h2>
-          </header>
-          <div class="about">
-            <div class="about__story">
-              <p>I&#x27;m a software engineering student who likes giving devices a second life. A TV box, an Android tablet and the screen in a friend&#x27;s car have all become something they weren&#x27;t sold as.</p>
-              <p>Most of my projects start with something I want to use myself, and I learn the fundamentals as I build. Away from the screen I DJ, follow motorsport and play more games than I should.</p>
-            </div>
-            <dl class="spec">
-              <div class="spec__row"><dt class="label">Based in</dt><dd class="spec__place">Mauritius<span class="flag-lines" role="img" aria-label="Flag of Mauritius"><i></i><i></i><i></i><i></i></span></dd></div>
-              <div class="spec__row"><dt class="label">Studying</dt><dd>BSc (Hons) Software Engineering, University of Mauritius</dd></div>
-              <div class="spec__row"><dt class="label">Learning</dt><dd>Python · HTML · CSS · SQL</dd></div>
-              <div class="spec__row"><dt class="label">Drawn to</dt><dd>Old electronics · custom apps · car interfaces</dd></div>
-              <div class="spec__row"><dt class="label">Off-screen</dt><dd>DJing · motorsport · gaming</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact" aria-labelledby="contact-title" data-section="04 /// Contact">
-        <div class="wrap">
-          <header class="section__head">
-            <p class="section__index label">04 <span class="slashes" aria-hidden="true">///</span> Contact</p>
+            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> Contact</p>
             <h2 class="section__title" id="contact-title">Open channel</h2>
           </header>
           <p class="channel__invite">Building something, hiring for an internship, or just curious? Open a channel.</p>
@@ -316,14 +314,14 @@
             <div class="channel__row">
               <dt class="label">LinkedIn</dt>
               <dd>
-                <a class="channel__value" href="https://www.linkedin.com/in/harshbachun/" rel="me noopener" target="_blank">linkedin.com/in/harshbachun</a>
+                <a class="channel__value" href="https://www.linkedin.com/in/harshbachun/" rel="me noopener" target="_blank">linkedin.com/<wbr>in/<wbr>harshbachun</a>
                 <a class="channel__action key label" href="https://www.linkedin.com/in/harshbachun/" rel="me noopener" target="_blank"><span class="key__top">Open ↗</span></a>
               </dd>
             </div>
             <div class="channel__row">
               <dt class="label">GitHub</dt>
               <dd>
-                <a class="channel__value" href="https://github.com/harshbachun" rel="me noopener" target="_blank">github.com/harshbachun</a>
+                <a class="channel__value" href="https://github.com/harshbachun" rel="me noopener" target="_blank">github.com/<wbr>harshbachun</a>
                 <a class="channel__action key label" href="https://github.com/harshbachun" rel="me noopener" target="_blank"><span class="key__top">Open ↗</span></a>
               </dd>
             </div>
@@ -344,8 +342,6 @@
     <footer class="site-footer">
       <div class="wrap label">
         <span>© 2026 Harsh Bachun</span>
-        <span class="preview-note">Preview build</span>
-        <span>Hand-built: HTML, CSS, JavaScript. No frameworks.</span>
       </div>
     </footer>
 

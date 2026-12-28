@@ -4,15 +4,12 @@
   "short_name": "Harsh B.",
   "title": "Harsh Bachun - Software engineering student",
   "description": "Harsh Bachun is a software engineering student at the University of Mauritius who repurposes old electronics and builds custom software and apps.",
-  "preview_build": true,
   "intro": "Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps.",
   "portrait_label": "ASCII-art self-portrait of Harsh at his DJ decks, drawn in text characters.",
   "telemetry": {
     "timezone": "Indian/Mauritius",
     "tz_label": "MRU",
-    "github_user": "harshbachun",
-    "learning": "SQL",
-    "building": "This portfolio"
+    "learning": "SQL"
   },
   "about": {
     "paragraphs": [

@@ -8,7 +8,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 
 ## The setup (read this first; it's easy to get wrong)
 - **One repo, two roles.** `harshbachun/harshbachun` is my **GitHub profile repo**. Its root `README.md` is my profile introduction and must never be replaced or reworded unless I ask. The portfolio website is built from the same repo and hosted on GitHub Pages at `https://harshbachun.github.io/harshbachun/`. Only `site/` gets deployed.
-- **The portfolio has its own README: `PORTFOLIO.md` at the repo root** (decided 2026-12-15, not written yet). It holds the build notes and every credit, such as the cursor art, PhoneBox, fonts and Bencho's physics. Credits go there, not on the site.
+- **The portfolio has its own README: `PORTFOLIO.md` at the repo root** (written 2026-12-28). It holds the build notes and every credit, such as the cursor art, PhoneBox, fonts and Bencho's physics. Credits go there, not on the site.
 - **Work on branch `Portfolio`.** Never push to `main` and don't open a PR unless I ask. At launch, the branch gets merged so that `main`'s `README.md` wins (it's newer than the branch's copy). Then the profile README gets a link to the site.
 - **Local working copy:** my Obsidian vault at `C:\Users\harsh\Documents\Obsidian\harshbachun` is a git checkout of that branch. `private/` (scratch notes and restore points) and `.obsidian/` are gitignored.
 
