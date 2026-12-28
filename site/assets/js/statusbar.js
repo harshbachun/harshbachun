@@ -1,8 +1,10 @@
 // Status bar (decision D7): the hero's telemetry docks to the top once the hero
-// leaves the screen. Shows the current section and scroll progress. Text updates
-// are instant (decision D11). The progress line glides on a spring with no
+// leaves the screen. Shows the current section and scroll progress. The section
+// label swaps letter by letter as you scroll (swap-text.js). The progress line glides on a spring with no
 // overshoot (Animate UI Scroll Progress: stiffness 250, damping 40), so it
 // doesn't jump on wheel steps; under reduced motion it tracks the scroll exactly.
+
+import { createSwapText } from "./swap-text.js";
 
 // "01 /// Work" with its slashes in their own span, so CSS can fade them
 // (tools/build_site.py writes the same markup).
@@ -27,6 +29,21 @@ export function initStatusbar() {
   const sections = [...document.querySelectorAll("[data-section]")];
   const hero = document.querySelector(".hero");
   const root = document.documentElement;
+  let shown = label.textContent;
+  let swap = null;
+  // The first update (or a reload mid-page) shows the right section at once;
+  // after that, each change swaps.
+  const showSection = (text, instant) => {
+    if (text === shown) return;
+    shown = text;
+    if (instant) return setLabel(label, text);
+    if (!swap) {
+      swap = createSwapText(label);
+      label.setAttribute("role", "img"); // lets the span carry a spoken label
+    }
+    swap(text);
+    label.setAttribute("aria-label", text.replace(/ \/+ /g, " "));
+  };
 
   if (hero) {
     bar.dataset.docked = "false";
@@ -103,10 +120,9 @@ export function initStatusbar() {
     // bar would restyle every element inside it on each scroll frame.
     // The first paint (and a reload mid-page) starts where the page is.
     if (progress) setProgress(ratio, first);
+    if (current) showSection(current.dataset.section, first);
     first = false;
     if (!current) return;
-    const text = current.dataset.section;
-    if (label.textContent !== text) setLabel(label, text);
     const id = current.id;
     navLinks.forEach((a) => {
       if (a.dataset.nav === id) a.setAttribute("aria-current", "true");

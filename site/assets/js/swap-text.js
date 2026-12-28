@@ -26,6 +26,7 @@ export function createSwapText(root) {
   root.classList.add("swap");
   root.setAttribute("aria-label", text);
   const slots = [];
+  const fading = new Set(); // extra letters on their way out
 
   const letter = (ch) => {
     const el = document.createElement("span");
@@ -36,6 +37,7 @@ export function createSwapText(root) {
   const addSlot = (ch) => {
     const slot = document.createElement("span");
     slot.className = "swap__slot";
+    slot.classList.toggle("slashes", ch === "/"); // faint, as in section labels
     const el = letter(ch);
     slot.append(el);
     root.append(slot);
@@ -79,6 +81,11 @@ export function createSwapText(root) {
     const chars = [...next];
     const still = reduce.matches;
     let order = 0;
+    // Letters still fading from the last change would push new ones aside.
+    if (chars.length > slots.length) {
+      fading.forEach((slot) => slot.remove());
+      fading.clear();
+    }
 
     chars.forEach((ch, i) => {
       if (!slots[i]) {
@@ -99,6 +106,7 @@ export function createSwapText(root) {
       s.slot.append(el);
       s.el = el;
       s.ch = ch;
+      s.slot.classList.toggle("slashes", ch === "/");
       if (!still) enter(el, delay);
     });
 
@@ -109,8 +117,9 @@ export function createSwapText(root) {
         s.slot.remove();
       } else {
         s.el.getAnimations().forEach((a) => a.cancel());
+        fading.add(s.slot);
         s.slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DURATION, easing: EASE, fill: "forwards" })
-          .finished.then(() => s.slot.remove(), () => {});
+          .finished.then(() => { s.slot.remove(); fading.delete(s.slot); }, () => {});
       }
     }
   };

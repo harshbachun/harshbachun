@@ -139,6 +139,7 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Section labels read "01 /// WORK" (Harsh asked),** with the slashes at 40% opacity, on the page and in the status bar. A project page adds its name after a single faint slash.
 - **2026-12-28: One ASCII portrait at every size (Harsh asked).** Phones show the same art as desktop, scaled to fit. The separate phone version (`portrait-mobile.txt`) is removed.
 - **2026-12-28: Start animation tuned by Harsh.** The portrait now snaps together quickly from close by, with a brief, faint twinkle. Values are at the top of `portrait.js`; the tuning page is in `private/tune-intro/` (local only).
+- **2026-12-28: The top bar's section label and the clocks swap letter by letter (Harsh asked).** Same Swapping Text effect as the Lab preview number. A small exception to D11; under reduced motion they change at once.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.
