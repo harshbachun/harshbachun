@@ -151,6 +151,7 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Section dividers are as wide as the content (Harsh asked),** not the full screen.
 - **2026-12-28: Contact buttons (Harsh asked).** All four are the same width (7.5rem). The email's Copy button is now "Mail me" and opens a new email; the copy code is gone.
 - **2026-12-28: Contact heading is "Let's talk" (Harsh asked),** instead of "Open channel". The line under it now ends "Say hello."
+- **2026-12-28: Launched** at https://harshbachun.github.io/harshbachun/ (Harsh asked). `Portfolio` merged into `main` as `dcac100`; Pages publishes from GitHub Actions. Harsh's name in the profile intro now links to the site; nothing else in the intro changed. To update the live site: work on `Portfolio`, then merge into `main` locally, keeping `main`'s `README.md` and copying the portfolio's to `PORTFOLIO.md`.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.
