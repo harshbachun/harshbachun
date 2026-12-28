@@ -1,6 +1,6 @@
 # Handoff prompt: Harsh Bachun portfolio
 
-Paste everything below the line into a new Claude Code session. Last updated 2026-12-17.
+Paste everything below the line into a new Claude Code session. Last updated 2026-12-28.
 
 ---
 
@@ -14,32 +14,27 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 
 ## Read next
 1. `planning/PORTFOLIO_PLAN.md` is the decision log: D1–D13, then "Decisions after the prototype (2026-12-11 → 12-15)". It's the source of truth, so don't relitigate anything in it.
-2. `planning/PROJECTS-DRAFT.md` has the drafted real-project write-ups, with my open gaps marked `[Harsh: …]`.
+2. `planning/PROJECT-NOTES.md` has the pictures still needed, Lab link rules and Deskmate page research.
 3. `planning/STRUCTURE.md` covers the folder layout and the rules.
 4. `planning/IMPLEMENTATION_SPEC.md` covers architecture, quality targets and milestones.
 
-## Where things stand (2026-12-17)
-- The prototype (milestones 1–5) is built with **demo content** and every decision up to 2026-12-15 is in the build source. A fresh `python tools/build_site.py` reproduces the approved preview. **It isn't launched:** there's no Pages workflow, Pages isn't enabled, and nothing has gone to `main`.
-- **Real content is next.** The approved lineup (in `PORTFOLIO_PLAN.md`, 2026-12-15) replaces the 7 demo projects:
-  - Work: 01 Mizu, 02 Deskmate, 03 CodeDeck, 04 Car Interfaces. Car Interfaces is a write-up only, because its repo is private, so the spec row reads "Code: Private".
-  - Lab: AuxLink and BPM Finder.
-  - Each Role line says plainly that the project was built with AI coding tools, mainly Claude Code, as a pair.
+## Where things stand (2026-12-28)
+- The prototype (milestones 1–5) is built with my real projects and placeholder pictures, and every decision so far is in the build source. A fresh `python tools/build_site.py` reproduces the approved preview. **It isn't launched:** there's no Pages workflow, Pages isn't enabled, and nothing has gone to `main`.
+- **The real projects are in** (2026-12-28). Work: 01 Mizu, 02 Deskmate, 03 CodeDeck, 04 Corolla Fielder (write-up only; its repo is private). Lab: AuxLink and BPM Finder, card lines only, with no pages of their own.
 - **Waiting on me:**
-  - Mizu "What broke", Deskmate "What's next", and the CodeDeck pairing story.
-  - Confirm the Role lines.
-  - Context on the Car Interfaces instructor and learners, and whether its screenshots can be used.
-  - Whether BPM Finder was my first complete web app.
-  - Whether the hero tagline keeps "toward AI agents".
+  - My friend's OK to show the Fielder's number plate and emblem.
+  - Which screenshots to use for each project (`planning/PROJECT-NOTES.md`).
+  - Whether the per-project cursor colours are right.
 - There's no preview artifact to keep in sync. The local preview server is the reference.
 
 ## Code map
 - `site/content/profile.json` and `site/content/projects.json` are the **only** content sources. `featured: true` puts a project in Work, otherwise Lab. The statuses are SHIPPED, PROTOTYPE, IN PROGRESS, EXPERIMENT and ARCHIVED. Optional per-project fields are `cursor_color` and `cursor_ink` (light or dark), plus `image` and `image_alt`.
   - The profile has `short_name` ("Harsh B."), used for tab titles. `og:title` keeps the full name.
   - In the About readout, a third item `"flag-mu"` on a row adds the Mauritius flag.
-- `site/templates/{base,home,project,404}.html` are filled in by `tools/build_site.py` (stdlib Python). The build generates the HTML pages, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, the favicon, a placeholder CV, and the demo visuals: `<slug>.svg`, plus `<slug>-preview.svg` for Lab rows. **Never hand-edit the generated HTML.**
+- `site/templates/{base,home,project,404}.html` are filled in by `tools/build_site.py` (stdlib Python). The build generates the HTML pages, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, the favicon, a placeholder CV, and the placeholder visuals: `<slug>.svg`, plus `<slug>-preview.svg` for Lab rows. **Never hand-edit the generated HTML.**
 - CSS: `site/assets/css/{tokens,base,layout,components}.css`.
 - JS (ES modules, no dependencies, all loaded from `main.js`):
-  - `portrait.js`: scan boot, plus the particle repel using Bencho's physics.
+  - `portrait.js`: particle-gather load, plus the particle repel using Bencho's physics.
   - `reveal.js`: scroll reveal.
   - `dev-cursor.js`: developer cursor with per-project colours.
   - `statusbar.js`: progress spring.
@@ -56,7 +51,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 - Check at desktop and phone widths, with reduced motion, and with JS off. Also check the console for errors.
 
 ## Open items
-- Move the real content into `projects.json`. Real visuals replace the demo SVGs.
+- Real screenshots replace the placeholder SVGs.
 - Write `PORTFOLIO.md` with these credits:
   - "Cursor: Windows 11 Cursors Concept by Jepri Creations"
   - PhoneBox by Ersin Koç (MIT)

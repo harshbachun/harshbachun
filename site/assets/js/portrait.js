@@ -1,5 +1,6 @@
 // Hero portrait (decision D5, revised).
-// Boot: a scan line sweeps down; rows flicker through random glyphs, then lock.
+// Load: the original prototype's animation (archive/original-prototype). The
+// characters start scattered, fade in and drift together into the portrait.
 // Interaction: characters are pushed away from the pointer and spring home
 // behind it; a press throws a shockwave. Physics from Bencho's "Particles"
 // (MIT, bencho.dev/licence), chosen over the original prototype's repel after
@@ -9,11 +10,15 @@
 
 const RAMP = " .:-=+*#%@";
 const INK = "237, 235, 230"; // --text
-const SIGNAL_SOFT = "rgb(153, 194, 255)"; // --signal-soft
-const SCAN = "#0066ff"; // --signal
 const LINE_HEIGHT = 1.1;
-const BOOT_MS = 1500;
-const FLICKER_ROWS = 4;
+
+// Load animation: the original prototype's constants.
+const FADE_SECONDS = 1.5;
+const GATHER_SECONDS = 2.5;
+const SHIMMER_SECONDS = 3;
+const MAX_DELAY = 0.4; // each glyph starts up to this late
+const SCATTER = 0.9; // of the canvas's shorter side (min 220px)
+const LOAD_DAMP = 0.92;
 
 // Repel physics (Bencho):
 //  - The push falls off with the SQUARE of distance, so the edge is soft and
@@ -218,33 +223,51 @@ export async function initPortrait(figure) {
     }
   }
 
-  // ── Boot: signal acquisition ────────────────────────────────────────────
-  function boot() {
-    const bootStart = performance.now();
+  // ── Load: scattered glyphs gather into the portrait ─────────────────────
+  // Same motion as the original, with its per-frame steps scaled by dt so it
+  // runs at the same speed on any refresh rate. Once the shimmer is over, the
+  // repel loop takes over from wherever each glyph is and settles it.
+  function load() {
+    const spread = Math.max(220, Math.min(width, height) * SCATTER);
+    for (const p of particles) {
+      p.x = p.hx + (Math.random() - 0.5) * spread * 2;
+      p.y = p.hy + (Math.random() - 0.5) * spread * 2;
+      p.delay = Math.random() * MAX_DELAY;
+      p.phase = Math.random() * Math.PI * 2;
+    }
+    let elapsed = 0;
+    let prev = 0;
     const step = (now) => {
-      const t = Math.min((now - bootStart) / BOOT_MS, 1);
-      const eased = 1 - (1 - t) ** 2;
-      const scanRow = eased * (art.rows + FLICKER_ROWS);
+      if (booted) return; // a resize finished it early
+      const dt = prev ? Math.min(2.5, Math.max(0, (now - prev) / 16.67)) : 1;
+      prev = now;
+      elapsed += dt / 60;
+      const damp = Math.pow(LOAD_DAMP, dt);
       clear();
       for (const p of particles) {
-        if (p.row > scanRow) continue;
-        if (p.row > scanRow - FLICKER_ROWS) {
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = SIGNAL_SOFT;
-          ctx.fillText(RAMP[1 + Math.floor(Math.random() * 9)], p.hx, p.hy);
-        } else {
-          drawGlyph(p.level, p.hx, p.hy, alphaFor(p.level));
-        }
+        const age = elapsed - p.delay;
+        if (age < 0) continue;
+        const fade = 1 - (1 - Math.min(age / FADE_SECONDS, 1)) ** 2;
+        const gather = 1 - (1 - Math.min(age / GATHER_SECONDS, 1)) ** 3;
+        // The shimmer and sway ease out over their last half second.
+        const life = Math.min(1, Math.max(0, (SHIMMER_SECONDS - age) / 0.5));
+        const pull = 0.01 + gather * 0.08;
+        const swayX = Math.sin(elapsed * 0.5 + p.hy * 0.1) * 0.15 * life;
+        const swayY = Math.cos(elapsed * 0.5 + p.hx * 0.1) * 0.15 * life;
+        p.vx = (p.vx + ((p.hx - p.x) * pull + swayX) * dt) * damp;
+        p.vy = (p.vy + ((p.hy - p.y) * pull + swayY) * dt) * damp;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        const shimmer = Math.sin(elapsed * 2 + p.phase) * 0.1 * life;
+        const alpha = Math.min(1, alphaFor(p.level) * fade + shimmer);
+        if (alpha > 0.003) drawGlyph(p.level, p.x, p.y, alpha);
       }
       ctx.globalAlpha = 1;
-      if (t < 1) {
-        ctx.fillStyle = SCAN;
-        ctx.fillRect(0, Math.round(Math.min(scanRow, art.rows) * lh), width, 1);
+      if (elapsed < SHIMMER_SECONDS + MAX_DELAY) {
         requestAnimationFrame(step);
       } else {
         booted = true;
-        drawStill();
-        if (mouse.active) start();
+        start();
       }
     };
     requestAnimationFrame(step);
@@ -305,7 +328,8 @@ export async function initPortrait(figure) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       layout();
-      if (booted) drawStill();
+      booted = true; // resizing mid-load skips to the finished portrait
+      drawStill();
     }, 150);
   });
 
@@ -314,6 +338,6 @@ export async function initPortrait(figure) {
     booted = true;
     drawStill();
   } else {
-    boot();
+    load();
   }
 }

@@ -431,7 +431,7 @@
   color: var(--signal-soft);
 }
 @media (hover: hover) and (pointer: fine) {
-  .lab__row:hover .lab__title { color: var(--signal-soft); }
+  a.lab__row:hover .lab__title { color: var(--signal-soft); }
 }
 
 .lab__num {
@@ -474,6 +474,7 @@
 
   .lab__list {
     grid-column: 1 / span 8;
+    align-self: start; /* a short list keeps its bottom line under the last row */
   }
 
   .lab__row {
@@ -582,15 +583,15 @@
 
 /* Mauritius flag as four spaced lines, top to bottom red, blue, yellow,
    green, with rounded ends: a readout's rule lines rather than a picture of a
-   flag (Harsh's reference). Bars are 3x their gap, so the four read as one
-   mark. Official colours; drawn in CSS so it stays crisp at any zoom. */
+   flag (Harsh's reference). Size and spacing tuned live by Harsh
+   (2026-12-28). Official colours; drawn in CSS so it stays crisp at any zoom. */
 .flag-lines {
   --bar: 3px;
-  --gap: 1px;
+  --gap: 2px;
   flex: none;
   display: grid;
   gap: var(--gap);
-  width: 1.5rem;
+  width: 30px;
   margin-inline-end: var(--s-5); /* sits a little in from the row's end */
 }
 .flag-lines i {

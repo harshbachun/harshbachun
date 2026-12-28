@@ -32,6 +32,16 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def rich(value):
+    """Escape, then turn **bold** into <strong>."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(value))
+
+
+def has_page(p):
+    """Work projects always get a page; Lab projects only once they have a write-up."""
+    return bool(p.get("featured") or p.get("problem"))
+
+
 def fill(template, values):
     """Replace {{key}} placeholders. Values are inserted as given (escape first)."""
 
@@ -64,7 +74,7 @@ def last_commit_iso():
 
 
 def placeholder_svg(num, project, show_num=True):
-    """A schematic-style demo visual so layouts can be judged before real screenshots exist."""
+    """A schematic-style placeholder, used until a project has a real screenshot."""
     lines = []
     for x in range(0, 1601, 80):
         lines.append(f'<line x1="{x}" y1="0" x2="{x}" y2="1000"/>')
@@ -85,7 +95,7 @@ def placeholder_svg(num, project, show_num=True):
   </g>
   <circle cx="1120" cy="500" r="8" fill="#0066ff"/>
 {number}  <text x="120" y="840" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#edebe6">{title}</text>
-  <text x="120" y="890" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b6a66">{kind} · DEMO VISUAL</text>
+  <text x="120" y="890" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" letter-spacing="4" fill="#6b6a66">{kind} · SCREENSHOT TO COME</text>
 </svg>
 """
 
@@ -143,7 +153,7 @@ def page(base, profile, *, root, title, description, canonical, kind, main,
     nav_items, menu_items = nav_markup(root, current)
     preview = ""
     if profile.get("preview_build"):
-        preview = '<span class="preview-note">Preview build · demo content</span>'
+        preview = '<span class="preview-note">Preview build</span>'
     return fill(base, {
         "page_title": esc(title),
         "tab_title": esc(tab_title or title),
@@ -185,7 +195,7 @@ def build():
         if not p.get("image"):
             (demo_dir / f"{p['slug']}.svg").write_text(placeholder_svg(p["num"], p), encoding="utf-8")
             p["image"] = f"assets/img/demo/{p['slug']}.svg"
-            p["image_alt"] = f"Demo visual for {p['title']}"
+            p["image_alt"] = f"Placeholder image for {p['title']}"
             if not p.get("featured"):
                 # Lab hover preview: same visual without the big number (the page overlays it, swap-text.js animates it).
                 (demo_dir / f"{p['slug']}-preview.svg").write_text(placeholder_svg(p["num"], p, show_num=False), encoding="utf-8")
@@ -220,13 +230,22 @@ def build():
     # Lab index rows
     lab_items = []
     for p in lab:
+        links = p.get("links", {})
+        external = "" if has_page(p) else (links.get("demo") or links.get("code") or "")
+        if has_page(p):
+            tag, href = "a", f' href="work/{p["slug"]}/"'
+        elif external:
+            tag, href = "a", f' href="{esc(external)}" rel="noopener" target="_blank"'
+        else:
+            tag, href = "div", ""
+        arrow = ' <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>' if external else ""
         lab_items.append(f"""              <li>
-                <a class="lab__row" href="work/{p['slug']}/"{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-caption="{esc(p['summary'])}">
+                <{tag} class="lab__row"{href}{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-caption="{esc(p['summary'])}">
                   <span class="lab__num label">{p['num']}</span>
-                  <span class="lab__title">{esc(p['title'])}</span>
+                  <span class="lab__title">{esc(p['title'])}{arrow}</span>
                   <span class="lab__meta"><span class="lab__type label">{esc(p['type'])}</span><span class="lab__year label">{p['year']}</span></span>
                   <span class="lab__status"><span class="status status--{slug_class(p['status'])} label">{esc(p['status'])}</span></span>
-                </a>
+                </{tag}>
               </li>""")
 
     about = profile["about"]
@@ -289,14 +308,18 @@ def build():
     if work_dir.exists():
         shutil.rmtree(work_dir)
     project_tpl = read(TEMPLATES / "project.html")
-    for i, p in enumerate(projects):
-        nxt = projects[(i + 1) % len(projects)]
+    with_pages = [p for p in projects if has_page(p)]
+    for i, p in enumerate(with_pages):
+        nxt = with_pages[(i + 1) % len(with_pages)]
         root = "../../"
         links = p.get("links", {})
-        spec = [("Status", esc(p["status"])), ("Type", esc(p["type"])), ("Year", p["year"]),
-                ("Built with", " · ".join(esc(s) for s in p["stack"]))]
+        status_text = esc(p["status"]) + (f' ({esc(p["version"])})' if p.get("version") else "")
+        spec = [("Status", status_text), ("Type", esc(p["type"])), ("Year", p["year"]),
+                ("Built with", " · ".join(esc(s) for s in p.get("built_with", p["stack"])))]
         if links.get("code"):
             spec.append(("Code", f'<a href="{esc(links["code"])}" rel="noopener" target="_blank">Repository ↗</a>'))
+        elif links.get("code_note"):
+            spec.append(("Code", esc(links["code_note"])))
         if links.get("demo"):
             spec.append(("Demo", f'<a href="{esc(links["demo"])}" rel="noopener" target="_blank">Live demo ↗</a>'))
         main = fill(project_tpl, {
@@ -312,9 +335,9 @@ def build():
             "image_alt": esc(p.get("image_alt", "")),
             "problem": esc(p["problem"]),
             "role": esc(p["role"]),
-            "decisions": "".join(f"<li>{esc(x)}</li>" for x in p["decisions"]),
-            "broke": "".join(f"<li>{esc(x)}</li>" for x in p["broke"]),
-            "next": "".join(f"<li>{esc(x)}</li>" for x in p["next"]),
+            "decisions": "".join(f"<li>{rich(x)}</li>" for x in p["decisions"]),
+            "broke": "".join(f"<li>{rich(x)}</li>" for x in p["broke"]),
+            "next": "".join(f"<li>{rich(x)}</li>" for x in p["next"]),
             "spec_rows": "\n".join(
                 f'              <div class="spec__row"><dt class="label">{k}</dt><dd>{v}</dd></div>' for k, v in spec
             ),
@@ -338,7 +361,7 @@ def build():
     ), encoding="utf-8")
 
     # Sitemap
-    urls = [site_url] + [f"{site_url}work/{p['slug']}/" for p in projects]
+    urls = [site_url] + [f"{site_url}work/{p['slug']}/" for p in with_pages]
     today = dt.date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -347,7 +370,7 @@ def build():
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n", encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"Built {1 + len(projects)} pages + 404 ({len(featured)} featured, {len(lab)} lab).")
+    print(f"Built {1 + len(with_pages)} pages + 404 ({len(featured)} featured, {len(lab)} lab).")
 
 
 if __name__ == "__main__":

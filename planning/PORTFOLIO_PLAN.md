@@ -107,8 +107,17 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **Look:** graphite near-black, warm off-white text, Digital Blue as a rare signal colour; Archivo wide headlines, Archivo body, JetBrains Mono for data/labels; hairline rules, no glows, no SaaS cards.
 - **Home flow:** Hero (ASCII portrait at DJ decks → HARSH BACHUN → intro → telemetry) → Work (2–3 readout panels) → Lab (spec-sheet index) → About (story + spec sheet) → Open channel.
 - **Nav:** telemetry docks as status bar (`02 / WORK`, links, progress line); mobile slim bar + full-screen index.
-- **Motion:** hero scan boot + particle repel (Bencho physics, tuned 2026-12-12); scroll reveal below the hero; developer cursor with per-project colours; status-bar progress spring; page-edge fades. Reduced motion is respected throughout. See the 2026-12-11 → 12-15 decisions.
+- **Motion:** hero particle-gather load (the original prototype's; see 2026-12-28) + particle repel (Bencho physics, tuned 2026-12-12); scroll reveal below the hero; developer cursor with per-project colours; status-bar progress spring; page-edge fades. Reduced motion is respected throughout. See the 2026-12-11 → 12-15 decisions.
 - **Project pages:** problem · role · decisions · what broke · next + spec panel.
+- **2026-12-28: Original loading animation restored; blue scan-line boot removed (revises D5, D6).** Harsh didn't want the scan line. The portrait now loads as in `archive/original-prototype`: characters start scattered, fade in (1.5s) and drift together (2.5s) with a slight shimmer, then the tuned repel takes over. Same constants, but time-based, so the speed doesn't depend on the refresh rate. Reduced motion still shows the finished portrait at once.
+- **2026-12-28: Hero intro reworded.** Automotive software was getting too much attention; Harsh mostly repurposes old electronics and makes custom software and apps. The intro and the meta description now say that.
+- **2026-12-28: Mauritius flag lines tuned.** Harsh tuned them live: 3px bars, 2px gaps (was 1px), 30px wide (was 24px), fully rounded, 24px in from the row's end, official colours unchanged. The temporary panel is removed.
+- **2026-12-28: Car Interfaces is now about the Fielder (revises the 2026-12-15 lineup).** The page covers the launcher for a friend's 2016 Toyota Corolla Fielder. The Nissan March gets a short mention under "What's next". It's now called **Corolla Fielder**, slug `corolla-fielder`.
+- **2026-12-28: Project write-up gaps filled.** Harsh confirmed the Role wording for all four Work projects. Mizu, Deskmate, CodeDeck, Corolla Fielder and BPM Finder are complete in `PROJECTS-DRAFT.md`. Fielder screenshots wait for his friend's OK.
+- **2026-12-28: Real projects are in the build; the demos are gone.** Work: Mizu, Deskmate, CodeDeck, Corolla Fielder. Lab: AuxLink, BPM Finder. Placeholders now read "Screenshot to come".
+  - Lab projects without a write-up get no page. BPM Finder's row opens the live app; AuxLink's row has no link until its repo has a README.
+  - Cursor colours reuse the approved set, pending Harsh's OK: Mizu Digital Blue, Deskmate amber, CodeDeck green, Corolla Fielder red, AuxLink cyan, BPM Finder pink.
+  - `PROJECTS-DRAFT.md` is replaced by `PROJECT-NOTES.md`.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Keycap Badges — Harsh B.</title>
-    <meta name="description" content="A Python script that generates 3D push-button SVG badges for a GitHub profile." />
-    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/keycap-badges/" />
+    <title>Mizu — Harsh B.</title>
+    <meta name="description" content="A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D." />
+    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/mizu/" />
     <meta name="theme-color" content="#0b0b0c" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Keycap Badges — Harsh Bachun" />
-    <meta property="og:description" content="A Python script that generates 3D push-button SVG badges for a GitHub profile." />
-    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/keycap-badges/" />
+    <meta property="og:title" content="Mizu — Harsh Bachun" />
+    <meta property="og:description" content="A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D." />
+    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/mizu/" />
     <meta name="twitter:card" content="summary" />
     
     <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -28,11 +28,11 @@
     <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
       <div class="wrap statusbar__inner">
         <a class="statusbar__mark" href="../../" aria-label="Harsh Bachun — home">HB</a>
-        <span class="statusbar__section label" data-statusbar-section>02 / Lab / Keycap Badges</span>
+        <span class="statusbar__section label" data-statusbar-section>01 / Work / Mizu</span>
         <nav class="statusbar__nav label" aria-label="Sections">
           <ol>
-            <li><a href="../../#work" data-nav="work">Work</a></li>
-            <li><a href="../../#lab" data-nav="lab" aria-current="true">Lab</a></li>
+            <li><a href="../../#work" data-nav="work" aria-current="true">Work</a></li>
+            <li><a href="../../#lab" data-nav="lab">Lab</a></li>
             <li><a href="../../#about" data-nav="about">About</a></li>
             <li><a href="../../#contact" data-nav="contact">Contact</a></li>
           </ol>
@@ -60,56 +60,56 @@
         <header class="project-head wrap">
           <a class="project-head__back label" href="../../#work">← All work</a>
           <div class="readout__meta label">
-            <span>05</span>
+            <span>01</span>
             <span class="status status--shipped">SHIPPED</span>
-            <span>Tool</span>
+            <span>Automotive</span>
             <span>2026</span>
           </div>
-          <h1 class="project-head__title">Keycap Badges</h1>
-          <p class="project-head__summary">A Python script that generates 3D push-button SVG badges for a GitHub profile.</p>
+          <h1 class="project-head__title">Mizu</h1>
+          <p class="project-head__summary">A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D.</p>
         </header>
 
         <div class="wrap">
           <figure class="project-media">
-            <img src="../../assets/img/demo/keycap-badges.svg" alt="Demo visual for Keycap Badges" width="1600" height="1000" decoding="async" />
+            <img src="../../assets/img/demo/mizu.svg" alt="Placeholder image for Mizu" width="1600" height="1000" decoding="async" />
           </figure>
 
           <div class="project-body">
             <div class="log">
               <section class="log__block" aria-labelledby="problem">
                 <h2 class="label" id="problem">Problem</h2>
-                <p>Standard badges look flat and identical on every profile.</p>
+                <p>Smooth driving is hard to judge from the driver&#x27;s seat. You only notice harsh braking or a fast corner when a passenger complains. Initial D&#x27;s answer is a paper cup of water in the cup holder: if it spills, you drove badly. Mizu puts that cup on your phone.</p>
               </section>
               <section class="log__block" aria-labelledby="role">
                 <h2 class="label" id="role">Role</h2>
-                <p>Solo project.</p>
+                <p>Solo project: concept, water simulation, Android app, web version and release. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.</p>
               </section>
               <section class="log__block" aria-labelledby="decisions">
                 <h2 class="label" id="decisions">Key decisions</h2>
-                <ul><li>Embed a subset of the font in each SVG so it renders the same everywhere.</li></ul>
+                <ul><li>A real simulation, not a G-force bar. 265 ml of water in a paper cup runs on a shallow-water model driven by the phone&#x27;s accelerometer, so the spills behave like real ones.</li><li>Drives start and stop on their own: one starts above 10 km/h and ends after a minute stopped. You never have to touch the phone while driving, and the controls dim and ignore taps during a drive.</li><li>Two Android versions from one idea: a native Kotlin app with Material 3, and the web app packaged with Capacitor. The web version also runs in a browser with a simulated car, keyboard and Xbox-controller driving, so it can be tried without a car.</li><li>History is kept for every drive: distance, duration, peak G-force and spills, with log export.</li><li>57 automated tests cover the physics, sensors, controller input and UI.</li></ul>
               </section>
               <section class="log__block" aria-labelledby="broke">
                 <h2 class="label" id="broke">What broke</h2>
-                <ul><li>GitHub cached old images; versioned URLs fixed it.</li></ul>
+                <ul><li><strong>The water didn&#x27;t behave like water.</strong> It was too wobbly and reacted to everything. The first version faked the slosh with a spring, so I replaced it with a shallow-water simulation tuned to how fast a real cup sloshes, about 3.4 times a second. The phone was also picking up small shakes near that same speed, which kept the water moving. Filtering them out cut the worst slosh in a simulated hand-held test from 7.8 mm to 1.7 mm, and braking and cornering still felt almost the same.</li><li><strong>The first real drive spilled water at a standstill, twice.</strong> Mizu had measured the phone&#x27;s position while it was still being handled, and the phone had moved again by the time the app came back from the background. Now it waits until the phone is still, and measures again if the mount shifts.</li></ul>
               </section>
               <section class="log__block" aria-labelledby="next">
                 <h2 class="label" id="next">What's next</h2>
-                <ul><li>More badge styles.</li></ul>
+                <ul><li>An iPhone version. The research is done.</li><li>A drive recap after each trip. I&#x27;ve written a feasibility study.</li></ul>
               </section>
             </div>
 
             <dl class="spec" aria-label="Project specification">
-              <div class="spec__row"><dt class="label">Status</dt><dd>SHIPPED</dd></div>
-              <div class="spec__row"><dt class="label">Type</dt><dd>Tool</dd></div>
+              <div class="spec__row"><dt class="label">Status</dt><dd>SHIPPED (v3.0.3)</dd></div>
+              <div class="spec__row"><dt class="label">Type</dt><dd>Automotive</dd></div>
               <div class="spec__row"><dt class="label">Year</dt><dd>2026</dd></div>
-              <div class="spec__row"><dt class="label">Built with</dt><dd>Python · SVG</dd></div>
-              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun/harshbachun" rel="noopener" target="_blank">Repository ↗</a></dd></div>
+              <div class="spec__row"><dt class="label">Built with</dt><dd>Kotlin · Material 3 · Capacitor · Web</dd></div>
+              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun/mizu" rel="noopener" target="_blank">Repository ↗</a></dd></div>
             </dl>
           </div>
 
-          <a class="project-next" href="../../work/cache-lab/">
+          <a class="project-next" href="../../work/deskmate/">
             <span class="label">Next project →</span>
-            <span class="project-next__title">Cache Lab</span>
+            <span class="project-next__title">Deskmate</span>
           </a>
         </div>
       </article>
@@ -119,7 +119,7 @@
     <footer class="site-footer">
       <div class="wrap label">
         <span>© 2026 Harsh Bachun</span>
-        <span class="preview-note">Preview build · demo content</span>
+        <span class="preview-note">Preview build</span>
         <span>Hand-built: HTML, CSS, JavaScript. No frameworks.</span>
       </div>
     </footer>

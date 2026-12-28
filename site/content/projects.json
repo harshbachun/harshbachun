@@ -1,155 +1,215 @@
 {
-  "_note": "DEMO DATA. Replace with real projects before launch. 'featured': true puts a project in the Work section; all others appear in the Lab index.",
+  "_note": "Real projects (2026-12-28). 'featured': true puts a project in Work; all others go in the Lab index. A Lab project without a 'problem' gets no page: its row links to links.demo, then links.code, or nowhere. **bold** works in the decisions, broke and next lists.",
   "projects": [
     {
-      "slug": "relay",
-      "title": "Relay",
+      "slug": "mizu",
+      "title": "Mizu",
       "featured": true,
-      "status": "PROTOTYPE",
+      "status": "SHIPPED",
       "year": 2026,
-      "type": "AI agents",
-      "summary": "A small orchestrator that splits a task between specialised AI agents and shows every hand-off as it happens.",
-      "stack": ["Python", "LLM APIs", "SQLite"],
-      "links": { "code": "https://github.com/harshbachun", "demo": "" },
-      "problem": "Multi-agent demos usually hide the interesting part: who decided what, and why. I wanted to see the hand-offs.",
-      "role": "Solo project — product idea, architecture, prompts and the visual trace view.",
+      "type": "Automotive",
+      "summary": "A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D.",
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Web"
+      ],
+      "built_with": [
+        "Kotlin",
+        "Material 3",
+        "Capacitor",
+        "Web"
+      ],
+      "version": "v3.0.3",
+      "links": {
+        "code": "https://github.com/harshbachun/mizu",
+        "demo": ""
+      },
+      "problem": "Smooth driving is hard to judge from the driver's seat. You only notice harsh braking or a fast corner when a passenger complains. Initial D's answer is a paper cup of water in the cup holder: if it spills, you drove badly. Mizu puts that cup on your phone.",
+      "role": "Solo project: concept, water simulation, Android app, web version and release. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
       "decisions": [
-        "One coordinator agent, three narrow specialists, instead of one general agent.",
-        "Every message is stored in SQLite so a run can be replayed step by step.",
-        "Plain HTML trace view first; no front-end framework until it is needed."
+        "A real simulation, not a G-force bar. 265 ml of water in a paper cup runs on a shallow-water model driven by the phone's accelerometer, so the spills behave like real ones.",
+        "Drives start and stop on their own: one starts above 10 km/h and ends after a minute stopped. You never have to touch the phone while driving, and the controls dim and ignore taps during a drive.",
+        "Two Android versions from one idea: a native Kotlin app with Material 3, and the web app packaged with Capacitor. The web version also runs in a browser with a simulated car, keyboard and Xbox-controller driving, so it can be tried without a car.",
+        "History is kept for every drive: distance, duration, peak G-force and spills, with log export.",
+        "57 automated tests cover the physics, sensors, controller input and UI."
       ],
       "broke": [
-        "Agents looped by politely handing the same task back and forth. Fixed with a hop limit.",
-        "Long runs blew the context window; summaries between steps now keep it small."
+        "**The water didn't behave like water.** It was too wobbly and reacted to everything. The first version faked the slosh with a spring, so I replaced it with a shallow-water simulation tuned to how fast a real cup sloshes, about 3.4 times a second. The phone was also picking up small shakes near that same speed, which kept the water moving. Filtering them out cut the worst slosh in a simulated hand-held test from 7.8 mm to 1.7 mm, and braking and cornering still felt almost the same.",
+        "**The first real drive spilled water at a standstill, twice.** Mizu had measured the phone's position while it was still being handled, and the phone had moved again by the time the app came back from the background. Now it waits until the phone is still, and measures again if the mount shifts."
       ],
       "next": [
-        "Let a human approve or reject a hand-off mid-run.",
-        "Measure cost and time per run."
+        "An iPhone version. The research is done.",
+        "A drive recap after each trip. I've written a feasibility study."
       ]
     },
     {
-      "slug": "pit-wall",
-      "cursor_color": "#ff3b30",
-      "cursor_ink": "light",
-      "title": "Pit Wall",
+      "slug": "deskmate",
+      "title": "Deskmate",
+      "featured": true,
+      "status": "SHIPPED",
+      "year": 2026,
+      "type": "Tool",
+      "summary": "Turns an old Android phone into a desk panel for a Windows PC: live stats, AI usage limits, Discord, VALORANT and media controls.",
+      "stack": [
+        "C#",
+        ".NET",
+        "Kotlin",
+        "Android"
+      ],
+      "built_with": [
+        "C#",
+        ".NET",
+        "Kotlin",
+        "ADB"
+      ],
+      "version": "v1.1.0",
+      "links": {
+        "code": "https://github.com/harshbachun/DeskMate",
+        "demo": ""
+      },
+      "cursor_color": "#ffb020",
+      "cursor_ink": "dark",
+      "problem": "An old phone in a drawer still makes a good second screen. Most PC monitoring tools want a whole monitor, and the things I check while working or gaming are spread across apps: CPU temperature, how much Claude and Codex usage I have left, who's talking in Discord, my VALORANT party.",
+      "role": "I forked PhoneBox, an open-source phone panel by Ersin Koç (MIT), and turned it into Deskmate. I cut it down to what one Windows PC and one phone need, and built new pages and a one-file installer for friends. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
+      "decisions": [
+        "One download. DeskmateAgent.exe installs itself, starts with Windows, sits in the tray and pushes the matching app to the phone. Nothing else to install on either side.",
+        "USB first: no account, no server, no pairing codes. The phone only talks to the PC. Wi-Fi pairing by QR code is there once it's set up.",
+        "Pages for what I actually use: Home, AI quotas (Claude, Codex), System, Processes, Shortcuts, Discord, VALORANT, Minecraft Map, Music and Sessions (Claude Code, Codex, GitHub).",
+        "Removed what I didn't need from the fork, such as translations, packaging, release tooling and the Unix agent. This kept it small enough to maintain alone.",
+        "Written for friends, not developers: a three-step install and an FAQ for each snag (SmartScreen warning, USB debugging, Wi-Fi, updates, uninstall)."
+      ],
+      "broke": [
+        "The phone's ADB connection dropped now and then. The agent now restarts ADB on its own after two failed rounds.",
+        "The exe isn't code-signed, so Windows SmartScreen warns on first run. The README explains how to get past it."
+      ],
+      "next": [
+        "**AI Agent Activity:** a live view of my AI sub-agents at work, each with its own avatar, name and status, so it feels like watching a team. Still an idea I'm looking into.",
+        "**Currently Playing:** the game I'm playing, taken from my Discord status, with its artwork and details. Still an idea I'm looking into."
+      ]
+    },
+    {
+      "slug": "codedeck",
+      "title": "CodeDeck",
+      "featured": true,
+      "status": "PROTOTYPE",
+      "year": 2026,
+      "type": "Dev tool",
+      "summary": "A touch-first tablet companion for VS Code: see your code live, build Python structures from forms, and run programs from the tablet.",
+      "stack": [
+        "TypeScript",
+        "VS Code",
+        "Android",
+        "Python"
+      ],
+      "built_with": [
+        "TypeScript",
+        "Kotlin",
+        "Python"
+      ],
+      "version": "v0.1.2",
+      "links": {
+        "code": "https://github.com/harshbachun/codedeck-vscode",
+        "demo": ""
+      },
+      "cursor_color": "#2ecc71",
+      "cursor_ink": "dark",
+      "problem": "Learning Python on a laptop means a lot of typing the same structures (functions, ifs, loops) and switching windows to run things. I have a Galaxy Tab A9+ sitting next to the laptop that could hold the controls instead.",
+      "role": "Solo project: idea, VS Code extension, Android app and pairing. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
+      "decisions": [
+        "A companion, not a replacement. VS Code on the computer still does the editing, file handling and running. The tablet is a second interface onto the same session.",
+        "Forms for code structure. Functions, conditionals and loops are built from simple forms. These are based on the topics in my ICDT1201Y introductory programming module.",
+        "Touch controls for the fiddly parts: cursor movement, indentation, insert, undo and redo.",
+        "Two ways in: the Android app, or the same dashboard in a browser."
+      ],
+      "broke": [
+        "Connections run over plain HTTP, so traffic isn't encrypted. Until that's fixed, the README says to use it only on a trusted home network, never on public or university Wi-Fi.",
+        "**Connecting took too much setup.** The app used to open on a screen asking for the laptop's address or a QR scan. Since v0.1.1 it looks for VS Code itself, trying the last address, others that worked before and the laptop's hotspot all at once. It only asks if none of them answer."
+      ],
+      "next": [
+        "Work across several files. Switching between open files came in v0.1.2.",
+        "Debugging, offline use and HTTPS."
+      ]
+    },
+    {
+      "slug": "corolla-fielder",
+      "title": "Corolla Fielder",
       "featured": true,
       "status": "IN PROGRESS",
       "year": 2026,
       "type": "Automotive",
-      "summary": "A live telemetry dashboard for sim racing: speed, gear, tyre temperatures and lap deltas on a second screen.",
-      "stack": ["JavaScript", "Canvas", "WebSockets"],
-      "links": { "code": "https://github.com/harshbachun", "demo": "" },
-      "problem": "In-game HUDs are cluttered. Real pit walls separate what the driver needs now from what the engineer analyses later.",
-      "role": "Solo project — data pipeline, dashboard design and canvas rendering.",
-      "decisions": [
-        "Read the game's UDP telemetry once and fan it out over WebSockets.",
-        "Draw gauges on canvas so 60 updates a second stay smooth.",
-        "Night-mode first: the dashboard sits beside a dark game."
+      "summary": "A custom launcher for a friend's 2016 Toyota Corolla Fielder, designed around the car and its screen.",
+      "stack": [
+        "Kotlin",
+        "Android"
       ],
-      "broke": [
-        "Packet bursts froze the page; updates are now batched per animation frame."
+      "built_with": [
+        "Kotlin",
+        "Android"
       ],
-      "next": [
-        "Record a session and replay it lap by lap.",
-        "Try it on a phone mounted beside the wheel."
-      ]
-    },
-    {
-      "slug": "desk-panel",
-      "cursor_color": "#ffb020",
-      "cursor_ink": "dark",
-      "title": "Desk Panel",
-      "featured": true,
-      "status": "SHIPPED",
-      "year": 2026,
-      "type": "Tool",
-      "summary": "Turns an old phone into a status panel for a PC: system stats, media controls and shortcuts within reach.",
-      "stack": ["Android", "Windows", "USB"],
-      "links": { "code": "https://github.com/harshbachun", "demo": "" },
-      "problem": "An old phone in a drawer is a perfectly good second screen. Most PC monitoring tools want a whole monitor.",
-      "role": "Solo project — product design, setup flow and release.",
-      "decisions": [
-        "One download that sets up both the PC and the phone.",
-        "USB connection first: no network setup, no pairing codes."
-      ],
-      "broke": [
-        "Some phones dropped the USB connection when the screen turned off."
-      ],
-      "next": [
-        "Custom pages built from a simple config file."
-      ]
-    },
-    {
-      "slug": "tap-tempo",
-      "cursor_color": "#ff4fa3",
+      "links": {
+        "code": "",
+        "code_note": "Private",
+        "demo": ""
+      },
+      "cursor_color": "#ff3b30",
       "cursor_ink": "light",
-      "title": "Tap Tempo",
+      "problem": "The screen in a friend's 2016 Toyota Corolla Fielder runs Android, but nothing on it was made for that car. I'm building it a home screen of its own, with music, radio and sound controls that suit a car.",
+      "role": "Solo project: design, Android app, and testing on a tablet and in the car. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
+      "decisions": [
+        "Made for one car. The home screen shows the Fielder itself, with day and night images, a sunset backdrop and two colour themes.",
+        "Native and small. The app has no web page inside and no added libraries, and comes to about 594 KB.",
+        "Sound you can see and shape: a live spectrum, meters styled after a DJ mixer, and an equaliser.",
+        "Tablet first, car second. I check each build on a tablet before it goes near the car, and only record what was seen or measured."
+      ],
+      "broke": [
+        "**The head unit wasn't what it claimed.** Its About screen said Android 12, but diagnosis showed Android 8.1, which can't run the equaliser I'd built. I added a second version that works with the few sound bands the unit has.",
+        "**The first version was too heavy.** It was a web page inside an app, so I rebuilt it as a native one. In an emulator, it starts in 1.1 seconds instead of 2.3 and uses about 55 MB on the home screen instead of 280 MB.",
+        "**The car found what the tablet didn't.** In the first car test of the native app, the D-pad did nothing, song names were missing and the equaliser made the music quieter. All three have fixes that work in the emulator, but they haven't been tried in the car yet."
+      ],
+      "next": [
+        "Take the latest build back to the car to check those fixes and try the built-in radio for the first time.",
+        "After that, the car this one grew out of: a launcher for a 2012 Nissan March used for driving lessons, with an intercom between the instructor's phone and the car's screen, and a record of each learner's progress. It runs on a tablet and hasn't been on the car's screen yet."
+      ]
+    },
+    {
+      "slug": "auxlink",
+      "title": "AuxLink",
+      "featured": false,
+      "status": "EXPERIMENT",
+      "year": 2026,
+      "type": "Automotive",
+      "summary": "Turns an Android phone into a Bluetooth audio receiver for AUX-equipped car stereos.",
+      "stack": [
+        "Kotlin",
+        "Android"
+      ],
+      "links": {
+        "code": "",
+        "demo": ""
+      },
+      "cursor_color": "#22c3ee",
+      "cursor_ink": "dark"
+    },
+    {
+      "slug": "bpm-finder",
+      "title": "BPM Finder",
       "featured": false,
       "status": "SHIPPED",
       "year": 2026,
       "type": "Web",
-      "summary": "Tap along to a track and get its BPM. My first complete web app.",
-      "stack": ["HTML", "CSS", "JavaScript"],
-      "links": { "code": "https://github.com/harshbachun", "demo": "" },
-      "problem": "Finding the tempo of a track quickly while preparing a DJ set.",
-      "role": "Solo project.",
-      "decisions": ["Average the last eight taps to smooth out human timing."],
-      "broke": ["Early versions counted double taps on phones."],
-      "next": ["Detect BPM from audio instead of taps."]
-    },
-    {
-      "slug": "keycap-badges",
-      "cursor_color": "#22c3ee",
-      "cursor_ink": "dark",
-      "title": "Keycap Badges",
-      "featured": false,
-      "status": "SHIPPED",
-      "year": 2026,
-      "type": "Tool",
-      "summary": "A Python script that generates 3D push-button SVG badges for a GitHub profile.",
-      "stack": ["Python", "SVG"],
-      "links": { "code": "https://github.com/harshbachun/harshbachun", "demo": "" },
-      "problem": "Standard badges look flat and identical on every profile.",
-      "role": "Solo project.",
-      "decisions": ["Embed a subset of the font in each SVG so it renders the same everywhere."],
-      "broke": ["GitHub cached old images; versioned URLs fixed it."],
-      "next": ["More badge styles."]
-    },
-    {
-      "slug": "cache-lab",
-      "cursor_color": "#2ecc71",
-      "cursor_ink": "dark",
-      "title": "Cache Lab",
-      "featured": false,
-      "status": "EXPERIMENT",
-      "year": 2026,
-      "type": "Hardware",
-      "summary": "An interactive visual of how a CPU cache hits and misses, built to understand a lecture.",
-      "stack": ["JavaScript", "SVG"],
-      "links": { "code": "", "demo": "" },
-      "problem": "Cache mapping is easier to see than to read about.",
-      "role": "Solo study project.",
-      "decisions": ["Step-by-step mode instead of continuous animation."],
-      "broke": ["Set-associative mode is still wrong for odd sizes."],
-      "next": ["Add write-back vs write-through."]
-    },
-    {
-      "slug": "sql-garage",
-      "cursor_color": "#ff7a1a",
-      "cursor_ink": "light",
-      "title": "SQL Garage",
-      "featured": false,
-      "status": "IN PROGRESS",
-      "year": 2026,
-      "type": "Database",
-      "summary": "A practice database of cars, parts and service records for learning SQL joins.",
-      "stack": ["SQL", "SQLite"],
-      "links": { "code": "", "demo": "" },
-      "problem": "Textbook datasets are dull; car data keeps me practising.",
-      "role": "Solo learning project.",
-      "decisions": ["Normalise parts and services into separate tables."],
-      "broke": ["Duplicate service rows from a bad join."],
-      "next": ["Write ten progressively harder queries."]
+      "summary": "Tap along to a track to find its BPM, with a built-in metronome. My first complete web app.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "code": "",
+        "demo": "https://harshbachun.github.io/bpm-finder/"
+      },
+      "cursor_color": "#ff4fa3",
+      "cursor_ink": "light"
     }
   ]
 }
