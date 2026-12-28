@@ -2,10 +2,17 @@
 
 Working notes that aren't on the site. The write-ups themselves live in `site/content/projects.json`; the draft they came from is in git history and `private/restore-points/2026-12-28-before-real-projects/`.
 
-## Pictures needed
-Each project shows a placeholder until `image` and `image_alt` are set in `projects.json`.
+## Pictures
+They live in `site/assets/img/work/` as 1600 × 1000 WebP on a plain `#121213` background. A project shows a placeholder until `image` and `image_alt` are set in `projects.json`.
 - **Corolla Fielder:** decided 2026-12-28 to show the screens as they are, with the number plate and emblem, once Harsh's friend agrees. **Don't publish them before that.** Lead with the home screen, then the equaliser and music screens. Recapture those two with a song playing.
-- **Mizu, Deskmate, CodeDeck, AuxLink, BPM Finder:** not chosen yet.
+- **Mizu:** `android-main-night-v2.png` and `android-spill-v2.png` from its repo.
+- **Deskmate:** `hero.png` from its repo.
+- **AuxLink:** `auxlink-first-launch.png` from its vault folder.
+- **CodeDeck:** captured 2026-12-28 from its PC simulator, not the tablet, after the app was renamed from Tablet Companion to CodeDeck (that rename is not committed or released yet). A lecture PDF file name is visible.
+- **BPM Finder:** captured 2026-12-28 after tapping at 124 BPM.
+- **my.t Box:** `docs/home.jpg` from its repo, shown inside the TV frame from the project's own browser preview.
+- **Color Page:** v1.1.3 captured in its own tablet preview on the PC, with a frame Resolve sent on 2026-12-18 and the grade pushed to that clip. The clip is `HAWAIIAN_LANDING.mov`; who owns the footage isn't recorded, so confirm before launch.
+- **Virtual DDJ-FLX4:** `docs/showcase.png` from its repo, already public in its README. It shows Pioneer DJ's artwork and logos, two song titles and their artists; the README says to get permission before publishing the artwork. Harsh chose this picture on 2026-12-28.
 
 ## Lab links
 - **AuxLink:** no link until its repo has a README.
@@ -13,6 +20,7 @@ Each project shows a placeholder until `image` and `image_alt` are set in `proje
 
 ## Credits for `PORTFOLIO.md`
 - Deskmate is based on PhoneBox by Ersin Koç, MIT.
+- my.t Box picture: wallpaper photo of Le Morne by Xavier Coiffic on Unsplash.
 
 ## Deskmate candidate pages
 Researched 2026-12-28 from Deskmate's source and the official docs. Nothing is built or tested.

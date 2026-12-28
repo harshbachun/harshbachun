@@ -2,6 +2,86 @@
   "_note": "Real projects (2026-12-28). 'featured': true puts a project in Work; all others go in the Lab index. A Lab project without a 'problem' gets no page: its row links to links.demo, then links.code, or nowhere. **bold** works in the decisions, broke and next lists.",
   "projects": [
     {
+      "slug": "corolla-fielder",
+      "title": "Corolla Fielder",
+      "featured": true,
+      "status": "IN PROGRESS",
+      "year": 2026,
+      "type": "Automotive",
+      "summary": "A custom launcher for a friend's 2016 Toyota Corolla Fielder, designed around the car and its screen.",
+      "stack": [
+        "Kotlin",
+        "Android"
+      ],
+      "built_with": [
+        "Kotlin",
+        "Android"
+      ],
+      "links": {
+        "code": "",
+        "code_note": "Private",
+        "demo": ""
+      },
+      "cursor_color": "#ff3b30",
+      "cursor_ink": "light",
+      "problem": "The screen in a friend's 2016 Toyota Corolla Fielder runs Android, but nothing on it was made for that car. I'm building it a home screen of its own, with music, radio and sound controls that suit a car.",
+      "role": "Solo project: design, Android app, and testing on a tablet and in the car. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
+      "decisions": [
+        "Made for one car. The home screen shows the Fielder itself, with day and night images, a sunset backdrop and two colour themes.",
+        "Native and small. The app has no web page inside and no added libraries, and comes to about 594 KB.",
+        "Sound you can see and shape: a live spectrum, meters styled after a DJ mixer, and an equaliser.",
+        "Tablet first, car second. I check each build on a tablet before it goes near the car, and only record what was seen or measured."
+      ],
+      "broke": [
+        "**The head unit wasn't what it claimed.** Its About screen said Android 12, but diagnosis showed Android 8.1, which can't run the equaliser I'd built. I added a second version that works with the few sound bands the unit has.",
+        "**The first version was too heavy.** It was a web page inside an app, so I rebuilt it as a native one. In an emulator, it starts in 1.1 seconds instead of 2.3 and uses about 55 MB on the home screen instead of 280 MB.",
+        "**The car found what the tablet didn't.** In the first car test of the native app, the D-pad did nothing, song names were missing and the equaliser made the music quieter. All three have fixes that work in the emulator, but they haven't been tried in the car yet."
+      ],
+      "next": [
+        "Take the latest build back to the car to check those fixes and try the built-in radio for the first time.",
+        "After that, the car this one grew out of: a launcher for a 2012 Nissan March used for driving lessons, with an intercom between the instructor's phone and the car's screen, and a record of each learner's progress. It runs on a tablet and hasn't been on the car's screen yet."
+      ]
+    },
+    {
+      "slug": "myt-box",
+      "title": "my.t Box",
+      "featured": true,
+      "status": "SHIPPED",
+      "year": 2026,
+      "type": "Android TV",
+      "summary": "A new home screen for the my.t Android TV box, and a phone remote to go with it.",
+      "stack": [
+        "Java",
+        "Android TV"
+      ],
+      "cursor_color": "#ff7a1a",
+      "cursor_ink": "light",
+      "image": "assets/img/work/myt-box.webp",
+      "image_alt": "A TV showing the my.t Box home screen: a photo of Le Morne behind the time and date, a Continue button, and a row of cards for my.t, YouTube, Netflix and Apple TV.",
+      "links": {
+        "code": "https://github.com/harshbachun/my.t-box",
+        "demo": ""
+      },
+      "problem": "The my.t TV box runs Android 8, an old version. I wanted its home screen to feel modern without replacing the box: my apps up front, big clear text, and nothing I don't use.",
+      "role": "Solo project: design, TV app, browser preview, phone remote, and testing on the box. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
+      "decisions": [
+        "Native and light. The dashboard is plain Java, with no web page inside and no added libraries. It doesn't ask for internet access.",
+        "Design in the browser first. An interactive preview is where I work out the look before it goes into the TV app.",
+        "Made for a sofa. Everything works from the remote, with a clear ring around the selected card and larger text for a 1080p TV.",
+        "The look follows the wallpaper. The settings pages take their colours from the picture behind the home screen.",
+        "A phone remote, as an app and a home-screen widget, presses the box's keys over the home network."
+      ],
+      "broke": [
+        "**The first version was too heavy for the box.** It was a web page inside an app and used about 113 MB of memory. I rebuilt it as a native app, and the first native version used about 70 MB on the same box.",
+        "**A fifth app wouldn't fit in the main row.** An app I'd uninstalled was still holding a hidden place, so four cards counted as five. A new app now takes that place."
+      ],
+      "next": [
+        "Make sure the phone remote can wake the box after a long standby.",
+        "Add a cursor and a keyboard to the phone remote.",
+        "More useful features on the box itself."
+      ]
+    },
+    {
       "slug": "mizu",
       "title": "Mizu",
       "featured": true,
@@ -25,6 +105,8 @@
         "code": "https://github.com/harshbachun/mizu",
         "demo": ""
       },
+      "image": "assets/img/work/mizu.webp",
+      "image_alt": "Mizu on two phones: a full cup of water while parked at night, and water splashing out of the cup at 60 km/h with 87% left.",
       "problem": "Smooth driving is hard to judge from the driver's seat. You only notice harsh braking or a fast corner when a passenger complains. Initial D's answer is a paper cup of water in the cup holder: if it spills, you drove badly. Mizu puts that cup on your phone.",
       "role": "Solo project: concept, water simulation, Android app, web version and release. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
       "decisions": [
@@ -70,6 +152,8 @@
       },
       "cursor_color": "#ffb020",
       "cursor_ink": "dark",
+      "image": "assets/img/work/deskmate.webp",
+      "image_alt": "Deskmate on a phone lying on its side: a live VALORANT match on Icebox, buttons for the mic, saving a clip and hold to talk, and graphics card stats.",
       "problem": "An old phone in a drawer still makes a good second screen. Most PC monitoring tools want a whole monitor, and the things I check while working or gaming are spread across apps: CPU temperature, how much Claude and Codex usage I have left, who's talking in Discord, my VALORANT party.",
       "role": "I forked PhoneBox, an open-source phone panel by Ersin Koç (MIT), and turned it into Deskmate. I cut it down to what one Windows PC and one phone need, and built new pages and a one-file installer for friends. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
       "decisions": [
@@ -89,9 +173,48 @@
       ]
     },
     {
+      "slug": "virtual-ddj-flx4",
+      "title": "Virtual DDJ-FLX4",
+      "featured": true,
+      "status": "PROTOTYPE",
+      "year": 2026,
+      "type": "Music",
+      "summary": "A touchscreen DJ controller for an Android tablet that plays tracks straight from a Rekordbox drive.",
+      "stack": [
+        "Kotlin",
+        "Android",
+        "TypeScript"
+      ],
+      "links": {
+        "code": "https://github.com/harshbachun/ddj-flx4",
+        "demo": ""
+      },
+      "cursor_color": "#0066ff",
+      "cursor_ink": "light",
+      "problem": "I wanted to practise mixing without setting up a controller and a laptop. The DDJ-FLX4 has a layout made for learning, so I rebuilt it on a tablet I already had.",
+      "role": "Solo project: idea, web prototype, Android app and testing on the tablet. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction and made the design calls, and the AI wrote much of the code.",
+      "decisions": [
+        "Prototype on the web, then go native. The browser version settled the layout and how each control moves. The Android app reuses the same map of control positions.",
+        "Every finger counts. Each touch holds one control until it lifts, so both jog wheels, a fader and the pads can move at once.",
+        "The light stays still. On a real controller the highlights don't turn with the knob, so only the pointer and rim texture move.",
+        "No computer needed. It reads a drive exported from Rekordbox, with its playlists, beats and cues, and never writes to it."
+      ],
+      "broke": [
+        "**The first press stuttered.** The tablet prepared each visual effect the first time it was used, which could freeze the screen for up to 118 ms. The app now prepares them at launch, and the worst case dropped to 31 ms.",
+        "**Rekordbox wouldn't let me in.** The tablet can act as a controller over USB, and messages take about 1.7 ms there and back. But on the free plan, Rekordbox's MIDI settings are locked, so I haven't been able to try it there yet."
+      ],
+      "next": [
+        "Judge it by ear and in a real session. So far, most testing has been with scripted touches.",
+        "Try it as a controller in Rekordbox, or in Mixxx, which is free.",
+        "Custom layouts and vibration feedback."
+      ],
+      "image": "assets/img/work/virtual-ddj-flx4.webp",
+      "image_alt": "The app on a Galaxy Tab A9+: two synced tracks with their waveforms on top, and the full DJ controller with jog wheels, mixer and pads below."
+    },
+    {
       "slug": "codedeck",
       "title": "CodeDeck",
-      "featured": true,
+      "featured": false,
       "status": "PROTOTYPE",
       "year": 2026,
       "type": "Dev tool",
@@ -114,6 +237,8 @@
       },
       "cursor_color": "#2ecc71",
       "cursor_ink": "dark",
+      "image": "assets/img/work/codedeck.webp",
+      "image_alt": "CodeDeck on a Galaxy Tab A9+: Python code on the left, and a form on the right that builds a new function with a live preview.",
       "problem": "Learning Python on a laptop means a lot of typing the same structures (functions, ifs, loops) and switching windows to run things. I have a Galaxy Tab A9+ sitting next to the laptop that could hold the controls instead.",
       "role": "Solo project: idea, VS Code extension, Android app and pairing. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
       "decisions": [
@@ -132,45 +257,44 @@
       ]
     },
     {
-      "slug": "corolla-fielder",
-      "title": "Corolla Fielder",
-      "featured": true,
-      "status": "IN PROGRESS",
+      "slug": "color-page",
+      "title": "Color Page",
+      "featured": false,
+      "status": "PROTOTYPE",
       "year": 2026,
-      "type": "Automotive",
-      "summary": "A custom launcher for a friend's 2016 Toyota Corolla Fielder, designed around the car and its screen.",
+      "type": "Creative tool",
+      "summary": "Turns a Galaxy Tab A9+ into a touch surface for colour grading in DaVinci Resolve.",
       "stack": [
-        "Kotlin",
-        "Android"
+        "TypeScript",
+        "WebGL",
+        "Android",
+        "Python"
       ],
-      "built_with": [
-        "Kotlin",
-        "Android"
-      ],
+      "version": "v1.1.3",
+      "cursor_color": "#ff4fa3",
+      "cursor_ink": "light",
       "links": {
-        "code": "",
-        "code_note": "Private",
+        "code": "https://github.com/harshbachun/color-page",
         "demo": ""
       },
-      "cursor_color": "#ff3b30",
-      "cursor_ink": "light",
-      "problem": "The screen in a friend's 2016 Toyota Corolla Fielder runs Android, but nothing on it was made for that car. I'm building it a home screen of its own, with music, radio and sound controls that suit a car.",
-      "role": "Solo project: design, Android app, and testing on a tablet and in the car. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.",
+      "problem": "Colour grading with a mouse means dragging one small wheel at a time. I already had a tablet next to my PC, so I wanted to grade on it with my fingers and send the result back to Resolve.",
+      "role": "Solo project: idea, tablet app, PC companion and the link to Resolve. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction and made the design calls, and the AI wrote much of the code.",
       "decisions": [
-        "Made for one car. The home screen shows the Fielder itself, with day and night images, a sunset backdrop and two colour themes.",
-        "Native and small. The app has no web page inside and no added libraries, and comes to about 594 KB.",
-        "Sound you can see and shape: a live spectrum, meters styled after a DJ mixer, and an equaliser.",
-        "Tablet first, car second. I check each build on a tablet before it goes near the car, and only record what was seen or measured."
+        "Grade a real frame. Resolve sends the frame at full resolution, and the tablet grades it live, with scopes beside it.",
+        "Nothing changes in Resolve until I press Push. The grade then goes to the clip the frame came from, even if Resolve has moved on to another one.",
+        "Each clip keeps its own grade and undo history on the tablet.",
+        "Stay inside what Resolve allows. Its scripting can't reach contrast, curves or colour temperature, so the app leaves them out."
       ],
       "broke": [
-        "**The head unit wasn't what it claimed.** Its About screen said Android 12, but diagnosis showed Android 8.1, which can't run the equaliser I'd built. I added a second version that works with the few sound bands the unit has.",
-        "**The first version was too heavy.** It was a web page inside an app, so I rebuilt it as a native one. In an emulator, it starts in 1.1 seconds instead of 2.3 and uses about 55 MB on the home screen instead of 280 MB.",
-        "**The car found what the tablet didn't.** In the first car test of the native app, the D-pad did nothing, song names were missing and the equaliser made the music quieter. All three have fixes that work in the emulator, but they haven't been tried in the car yet."
+        "**Losing the connection lost the work.** Each time the connection dropped, the app reloaded and any grade I hadn't pushed was gone. Now the app stays on screen and keeps retrying, and unpushed grades are saved and come back.",
+        "**The frames weren't good enough.** Resolve's PNG and TIFF exports turned out to be 8-bit, which can show banding when a grade is pushed hard. I switched to its DPX export, which keeps 10 bits per channel."
       ],
       "next": [
-        "Take the latest build back to the car to check those fixes and try the built-in radio for the first time.",
-        "After that, the car this one grew out of: a launcher for a 2012 Nissan March used for driving lessons, with an intercom between the instructor's phone and the car's screen, and a record of each learner's progress. It runs on a tablet and hasn't been on the car's screen yet."
-      ]
+        "Install the latest version on the real tablet. So far it has only been tested on a virtual one.",
+        "Look into acting as a hardware control panel, which could bring back contrast and curves."
+      ],
+      "image": "assets/img/work/color-page.webp",
+      "image_alt": "Color Page on a Galaxy Tab A9+: a frame of a plane landing, two scopes below it, and Lift, Gamma, Gain and Offset colour wheels on the right."
     },
     {
       "slug": "auxlink",
@@ -189,7 +313,9 @@
         "demo": ""
       },
       "cursor_color": "#22c3ee",
-      "cursor_ink": "dark"
+      "cursor_ink": "dark",
+      "image": "assets/img/work/auxlink.webp",
+      "image_alt": "AuxLink's screen, styled like audio hardware: a level display, volume control, and round stop, pair and play buttons."
     },
     {
       "slug": "bpm-finder",
@@ -209,7 +335,9 @@
         "demo": "https://harshbachun.github.io/bpm-finder/"
       },
       "cursor_color": "#ff4fa3",
-      "cursor_ink": "light"
+      "cursor_ink": "light",
+      "image": "assets/img/work/bpm-finder.webp",
+      "image_alt": "BPM Finder showing 124 BPM after tapping, with matching genres such as Pop, Disco and House."
     }
   ]
 }

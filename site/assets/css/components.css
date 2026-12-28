@@ -525,6 +525,10 @@
     pointer-events: none;
   }
 
+  .lab__preview-visual[data-picture] .lab__preview-num {
+    visibility: hidden; /* real pictures don't carry the number */
+  }
+
   .lab__preview figcaption {
     padding: var(--s-3) var(--s-4);
     border-top: 1px solid var(--line);

@@ -20,10 +20,9 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 
 ## Where things stand (2026-12-28)
 - The prototype (milestones 1–5) is built with my real projects and placeholder pictures, and every decision so far is in the build source. A fresh `python tools/build_site.py` reproduces the approved preview. **It isn't launched:** there's no Pages workflow, Pages isn't enabled, and nothing has gone to `main`.
-- **The real projects are in** (2026-12-28). Work: 01 Mizu, 02 Deskmate, 03 CodeDeck, 04 Corolla Fielder (write-up only; its repo is private). Lab: AuxLink and BPM Finder, card lines only, with no pages of their own.
+- **The real projects are in** (2026-12-28), in the order I chose. Work: 01 Corolla Fielder (write-up only; its repo is private), 02 my.t Box, 03 Mizu, 04 Deskmate, 05 Virtual DDJ-FLX4. Lab: 06 CodeDeck, 07 Color Page, 08 AuxLink, 09 BPM Finder. AuxLink and BPM Finder have card lines only, with no pages of their own.
 - **Waiting on me:**
   - My friend's OK to show the Fielder's number plate and emblem.
-  - Which screenshots to use for each project (`planning/PROJECT-NOTES.md`).
   - Whether the per-project cursor colours are right.
 - There's no preview artifact to keep in sync. The local preview server is the reference.
 
@@ -51,7 +50,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 - Check at desktop and phone widths, with reduced motion, and with JS off. Also check the console for errors.
 
 ## Open items
-- Real screenshots replace the placeholder SVGs.
+- A real picture for Corolla Fielder, once my friend agrees. Virtual DDJ-FLX4 shows Pioneer DJ artwork (see `planning/PROJECT-NOTES.md`).
 - Write `PORTFOLIO.md` with these credits:
   - "Cursor: Windows 11 Cursors Concept by Jepri Creations"
   - PhoneBox by Ersin Koç (MIT)

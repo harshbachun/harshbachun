@@ -192,7 +192,8 @@ def build():
     demo_dir.mkdir(parents=True)
     for i, p in enumerate(projects, 1):
         p["num"] = f"{i:02d}"
-        if not p.get("image"):
+        p["has_picture"] = bool(p.get("image"))
+        if not p["has_picture"]:
             (demo_dir / f"{p['slug']}.svg").write_text(placeholder_svg(p["num"], p), encoding="utf-8")
             p["image"] = f"assets/img/demo/{p['slug']}.svg"
             p["image_alt"] = f"Placeholder image for {p['title']}"
@@ -238,9 +239,9 @@ def build():
             tag, href = "a", f' href="{esc(external)}" rel="noopener" target="_blank"'
         else:
             tag, href = "div", ""
-        arrow = ' <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>' if external else ""
+        arrow = '&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>' if external else ""
         lab_items.append(f"""              <li>
-                <{tag} class="lab__row"{href}{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-caption="{esc(p['summary'])}">
+                <{tag} class="lab__row"{href}{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-caption="{esc(p['summary'])}"{" data-preview-picture" if p["has_picture"] else ""}>
                   <span class="lab__num label">{p['num']}</span>
                   <span class="lab__title">{esc(p['title'])}{arrow}</span>
                   <span class="lab__meta"><span class="lab__type label">{esc(p['type'])}</span><span class="lab__year label">{p['year']}</span></span>
@@ -280,7 +281,7 @@ def build():
         "lab_items": "\n".join(lab_items),
         "lab_first_image": lab[0]["preview_image"] if lab else "",
         "lab_first_num": lab[0]["num"] if lab else "",
-        "lab_first_cursor": cursor_attrs(lab[0]) if lab else "",
+        "lab_first_cursor": (cursor_attrs(lab[0]) + (" data-picture" if lab[0]["has_picture"] else "")) if lab else "",
         "lab_first_summary": esc(lab[0]["summary"]) if lab else "",
         "about_paragraphs": about_paragraphs,
         "about_readout": about_readout,

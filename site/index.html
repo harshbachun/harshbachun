@@ -177,7 +177,7 @@
         <p class="hero__intro">Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps.</p>
         <dl class="telemetry label" aria-label="Live status">
           <div class="telemetry__item"><dt>MRU</dt><dd data-telemetry="time">UTC+4</dd></div>
-          <div class="telemetry__item"><dt>Last commit</dt><dd data-telemetry="commit" data-fallback="2026-12-17T00:29:05+04:00">17 DEC</dd></div>
+          <div class="telemetry__item"><dt>Last commit</dt><dd data-telemetry="commit" data-fallback="2026-12-28T13:28:32+04:00">28 DEC</dd></div>
           <div class="telemetry__item"><dt>Learning</dt><dd>SQL</dd></div>
           <div class="telemetry__item"><dt>Building</dt><dd><span class="telemetry__live" aria-hidden="true"></span>This portfolio</dd></div>
         </dl>
@@ -190,12 +190,36 @@
             <h2 class="section__title" id="work-title">Selected work</h2>
           </header>
           <div class="readouts">
-            <article class="readout" aria-labelledby="w-mizu">
-              <a class="readout__media" data-dev-cursor href="work/mizu/" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/demo/mizu.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+            <article class="readout" aria-labelledby="w-corolla-fielder">
+              <a class="readout__media" data-dev-cursor data-cursor-color="#ff3b30" data-cursor-ink="light" href="work/corolla-fielder/" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/demo/corolla-fielder.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
-                <p class="readout__meta label"><span>01</span><span class="status status--shipped">SHIPPED</span><span>Automotive</span><span>2026</span></p>
+                <p class="readout__meta label"><span>01</span><span class="status status--in-progress">IN PROGRESS</span><span>Automotive</span><span>2026</span></p>
+                <h3 class="readout__title" id="w-corolla-fielder">Corolla Fielder</h3>
+                <p class="readout__summary">A custom launcher for a friend&#x27;s 2016 Toyota Corolla Fielder, designed around the car and its screen.</p>
+                <ul class="readout__stack label" aria-label="Built with"><li>Kotlin</li><li>Android</li></ul>
+                <a class="readout__link label" href="work/corolla-fielder/">Open log →<span class="visually-hidden"> for Corolla Fielder</span></a>
+              </div>
+            </article>
+            <article class="readout" aria-labelledby="w-myt-box">
+              <a class="readout__media" data-dev-cursor data-cursor-color="#ff7a1a" data-cursor-ink="light" href="work/myt-box/" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/work/myt-box.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              </a>
+              <div class="readout__body">
+                <p class="readout__meta label"><span>02</span><span class="status status--shipped">SHIPPED</span><span>Android TV</span><span>2026</span></p>
+                <h3 class="readout__title" id="w-myt-box">my.t Box</h3>
+                <p class="readout__summary">A new home screen for the my.t Android TV box, and a phone remote to go with it.</p>
+                <ul class="readout__stack label" aria-label="Built with"><li>Java</li><li>Android TV</li></ul>
+                <a class="readout__link label" href="work/myt-box/">Open log →<span class="visually-hidden"> for my.t Box</span></a>
+              </div>
+            </article>
+            <article class="readout" aria-labelledby="w-mizu">
+              <a class="readout__media" data-dev-cursor href="work/mizu/" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/work/mizu.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              </a>
+              <div class="readout__body">
+                <p class="readout__meta label"><span>03</span><span class="status status--shipped">SHIPPED</span><span>Automotive</span><span>2026</span></p>
                 <h3 class="readout__title" id="w-mizu">Mizu</h3>
                 <p class="readout__summary">A driving-smoothness trainer: drive without spilling a virtual cup of water. Based on the water-cup trick from Initial D.</p>
                 <ul class="readout__stack label" aria-label="Built with"><li>Kotlin</li><li>Android</li><li>Web</li></ul>
@@ -204,38 +228,26 @@
             </article>
             <article class="readout" aria-labelledby="w-deskmate">
               <a class="readout__media" data-dev-cursor data-cursor-color="#ffb020" data-cursor-ink="dark" href="work/deskmate/" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/demo/deskmate.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="assets/img/work/deskmate.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
-                <p class="readout__meta label"><span>02</span><span class="status status--shipped">SHIPPED</span><span>Tool</span><span>2026</span></p>
+                <p class="readout__meta label"><span>04</span><span class="status status--shipped">SHIPPED</span><span>Tool</span><span>2026</span></p>
                 <h3 class="readout__title" id="w-deskmate">Deskmate</h3>
                 <p class="readout__summary">Turns an old Android phone into a desk panel for a Windows PC: live stats, AI usage limits, Discord, VALORANT and media controls.</p>
                 <ul class="readout__stack label" aria-label="Built with"><li>C#</li><li>.NET</li><li>Kotlin</li><li>Android</li></ul>
                 <a class="readout__link label" href="work/deskmate/">Open log →<span class="visually-hidden"> for Deskmate</span></a>
               </div>
             </article>
-            <article class="readout" aria-labelledby="w-codedeck">
-              <a class="readout__media" data-dev-cursor data-cursor-color="#2ecc71" data-cursor-ink="dark" href="work/codedeck/" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/demo/codedeck.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+            <article class="readout" aria-labelledby="w-virtual-ddj-flx4">
+              <a class="readout__media" data-dev-cursor data-cursor-color="#0066ff" data-cursor-ink="light" href="work/virtual-ddj-flx4/" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/work/virtual-ddj-flx4.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
-                <p class="readout__meta label"><span>03</span><span class="status status--prototype">PROTOTYPE</span><span>Dev tool</span><span>2026</span></p>
-                <h3 class="readout__title" id="w-codedeck">CodeDeck</h3>
-                <p class="readout__summary">A touch-first tablet companion for VS Code: see your code live, build Python structures from forms, and run programs from the tablet.</p>
-                <ul class="readout__stack label" aria-label="Built with"><li>TypeScript</li><li>VS Code</li><li>Android</li><li>Python</li></ul>
-                <a class="readout__link label" href="work/codedeck/">Open log →<span class="visually-hidden"> for CodeDeck</span></a>
-              </div>
-            </article>
-            <article class="readout" aria-labelledby="w-corolla-fielder">
-              <a class="readout__media" data-dev-cursor data-cursor-color="#ff3b30" data-cursor-ink="light" href="work/corolla-fielder/" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/demo/corolla-fielder.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
-              </a>
-              <div class="readout__body">
-                <p class="readout__meta label"><span>04</span><span class="status status--in-progress">IN PROGRESS</span><span>Automotive</span><span>2026</span></p>
-                <h3 class="readout__title" id="w-corolla-fielder">Corolla Fielder</h3>
-                <p class="readout__summary">A custom launcher for a friend&#x27;s 2016 Toyota Corolla Fielder, designed around the car and its screen.</p>
-                <ul class="readout__stack label" aria-label="Built with"><li>Kotlin</li><li>Android</li></ul>
-                <a class="readout__link label" href="work/corolla-fielder/">Open log →<span class="visually-hidden"> for Corolla Fielder</span></a>
+                <p class="readout__meta label"><span>05</span><span class="status status--prototype">PROTOTYPE</span><span>Music</span><span>2026</span></p>
+                <h3 class="readout__title" id="w-virtual-ddj-flx4">Virtual DDJ-FLX4</h3>
+                <p class="readout__summary">A touchscreen DJ controller for an Android tablet that plays tracks straight from a Rekordbox drive.</p>
+                <ul class="readout__stack label" aria-label="Built with"><li>Kotlin</li><li>Android</li><li>TypeScript</li></ul>
+                <a class="readout__link label" href="work/virtual-ddj-flx4/">Open log →<span class="visually-hidden"> for Virtual DDJ-FLX4</span></a>
               </div>
             </article>
           </div>
@@ -252,17 +264,33 @@
           <div class="lab">
             <ol class="lab__list" data-lab-list>
               <li>
-                <div class="lab__row" data-cursor-color="#22c3ee" data-cursor-ink="dark" data-preview-img="assets/img/demo/auxlink-preview.svg" data-preview-caption="Turns an Android phone into a Bluetooth audio receiver for AUX-equipped car stereos.">
-                  <span class="lab__num label">05</span>
+                <a class="lab__row" href="work/codedeck/" data-cursor-color="#2ecc71" data-cursor-ink="dark" data-preview-img="assets/img/work/codedeck.webp" data-preview-caption="A touch-first tablet companion for VS Code: see your code live, build Python structures from forms, and run programs from the tablet." data-preview-picture>
+                  <span class="lab__num label">06</span>
+                  <span class="lab__title">CodeDeck</span>
+                  <span class="lab__meta"><span class="lab__type label">Dev tool</span><span class="lab__year label">2026</span></span>
+                  <span class="lab__status"><span class="status status--prototype label">PROTOTYPE</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="lab__row" href="work/color-page/" data-cursor-color="#ff4fa3" data-cursor-ink="light" data-preview-img="assets/img/work/color-page.webp" data-preview-caption="Turns a Galaxy Tab A9+ into a touch surface for colour grading in DaVinci Resolve." data-preview-picture>
+                  <span class="lab__num label">07</span>
+                  <span class="lab__title">Color Page</span>
+                  <span class="lab__meta"><span class="lab__type label">Creative tool</span><span class="lab__year label">2026</span></span>
+                  <span class="lab__status"><span class="status status--prototype label">PROTOTYPE</span></span>
+                </a>
+              </li>
+              <li>
+                <div class="lab__row" data-cursor-color="#22c3ee" data-cursor-ink="dark" data-preview-img="assets/img/work/auxlink.webp" data-preview-caption="Turns an Android phone into a Bluetooth audio receiver for AUX-equipped car stereos." data-preview-picture>
+                  <span class="lab__num label">08</span>
                   <span class="lab__title">AuxLink</span>
                   <span class="lab__meta"><span class="lab__type label">Automotive</span><span class="lab__year label">2026</span></span>
                   <span class="lab__status"><span class="status status--experiment label">EXPERIMENT</span></span>
                 </div>
               </li>
               <li>
-                <a class="lab__row" href="https://harshbachun.github.io/bpm-finder/" rel="noopener" target="_blank" data-cursor-color="#ff4fa3" data-cursor-ink="light" data-preview-img="assets/img/demo/bpm-finder-preview.svg" data-preview-caption="Tap along to a track to find its BPM, with a built-in metronome. My first complete web app.">
-                  <span class="lab__num label">06</span>
-                  <span class="lab__title">BPM Finder <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+                <a class="lab__row" href="https://harshbachun.github.io/bpm-finder/" rel="noopener" target="_blank" data-cursor-color="#ff4fa3" data-cursor-ink="light" data-preview-img="assets/img/work/bpm-finder.webp" data-preview-caption="Tap along to a track to find its BPM, with a built-in metronome. My first complete web app." data-preview-picture>
+                  <span class="lab__num label">09</span>
+                  <span class="lab__title">BPM Finder&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
                   <span class="lab__meta"><span class="lab__type label">Web</span><span class="lab__year label">2026</span></span>
                   <span class="lab__status"><span class="status status--shipped label">SHIPPED</span></span>
                 </a>
@@ -270,11 +298,11 @@
             </ol>
             <aside class="lab__preview" aria-hidden="true">
               <figure>
-                <div class="lab__preview-visual" data-dev-cursor data-cursor-color="#22c3ee" data-cursor-ink="dark">
-                  <img data-lab-preview-img src="assets/img/demo/auxlink-preview.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
-                  <span class="lab__preview-num" data-lab-preview-num>05</span>
+                <div class="lab__preview-visual" data-dev-cursor data-cursor-color="#2ecc71" data-cursor-ink="dark" data-picture>
+                  <img data-lab-preview-img src="assets/img/work/codedeck.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                  <span class="lab__preview-num" data-lab-preview-num>06</span>
                 </div>
-                <figcaption data-lab-preview-caption>Turns an Android phone into a Bluetooth audio receiver for AUX-equipped car stereos.</figcaption>
+                <figcaption data-lab-preview-caption>A touch-first tablet companion for VS Code: see your code live, build Python structures from forms, and run programs from the tablet.</figcaption>
               </figure>
             </aside>
           </div>

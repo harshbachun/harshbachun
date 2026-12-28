@@ -30,8 +30,10 @@ if (labList) {
     caption.textContent = row.dataset.previewCaption;
     const num = row.querySelector(".lab__num")?.textContent.trim();
     if (setNum && num) setNum(num);
-    // The developer's cursor over the card takes the row's project colour.
     const visual = img.closest("[data-dev-cursor]");
+    // The big number only belongs on placeholders, not over a real picture.
+    visual?.toggleAttribute("data-picture", row.hasAttribute("data-preview-picture"));
+    // The developer's cursor over the card takes the row's project colour.
     if (visual && row.dataset.cursorColor) {
       visual.dataset.cursorColor = row.dataset.cursorColor;
       visual.dataset.cursorInk = row.dataset.cursorInk;

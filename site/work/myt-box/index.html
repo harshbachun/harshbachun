@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>my.t Box — Harsh B.</title>
+    <meta name="description" content="A new home screen for the my.t Android TV box, and a phone remote to go with it." />
+    <link rel="canonical" href="https://harshbachun.github.io/harshbachun/work/myt-box/" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="my.t Box — Harsh Bachun" />
+    <meta property="og:description" content="A new home screen for the my.t Android TV box, and a phone remote to go with it." />
+    <meta property="og:url" content="https://harshbachun.github.io/harshbachun/work/myt-box/" />
+    <meta name="twitter:card" content="summary" />
+    
+    <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
+    
+  </head>
+  <body data-page="project">
+    <a class="skip-link label" href="#main">Skip to content</a>
+
+    <header class="statusbar" data-docked="true" aria-label="Site status and navigation">
+      <div class="wrap statusbar__inner">
+        <a class="statusbar__mark" href="../../" aria-label="Harsh Bachun — home">HB</a>
+        <span class="statusbar__section label" data-statusbar-section>01 / Work / my.t Box</span>
+        <nav class="statusbar__nav label" aria-label="Sections">
+          <ol>
+            <li><a href="../../#work" data-nav="work" aria-current="true">Work</a></li>
+            <li><a href="../../#lab" data-nav="lab">Lab</a></li>
+            <li><a href="../../#about" data-nav="about">About</a></li>
+            <li><a href="../../#contact" data-nav="contact">Contact</a></li>
+          </ol>
+        </nav>
+        <span class="statusbar__time label" data-telemetry="time-short">MRU</span>
+        <button class="statusbar__menu label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Index</button>
+      </div>
+      <div class="statusbar__progress" aria-hidden="true"></div>
+    </header>
+
+    <dialog class="menu" id="menu" aria-label="Section index">
+      <div class="wrap menu__inner">
+        <button class="menu__close label" type="button" data-menu-close>Close</button>
+        <ol class="menu__list">
+          <li><a href="../../#work" data-menu-link><span class="label">01</span>Work</a></li>
+          <li><a href="../../#lab" data-menu-link><span class="label">02</span>Lab</a></li>
+          <li><a href="../../#about" data-menu-link><span class="label">03</span>About</a></li>
+          <li><a href="../../#contact" data-menu-link><span class="label">04</span>Contact</a></li>
+        </ol>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <article>
+        <header class="project-head wrap">
+          <a class="project-head__back label" href="../../#work">← All work</a>
+          <div class="readout__meta label">
+            <span>02</span>
+            <span class="status status--shipped">SHIPPED</span>
+            <span>Android TV</span>
+            <span>2026</span>
+          </div>
+          <h1 class="project-head__title">my.t Box</h1>
+          <p class="project-head__summary">A new home screen for the my.t Android TV box, and a phone remote to go with it.</p>
+        </header>
+
+        <div class="wrap">
+          <figure class="project-media">
+            <img src="../../assets/img/work/myt-box.webp" alt="A TV showing the my.t Box home screen: a photo of Le Morne behind the time and date, a Continue button, and a row of cards for my.t, YouTube, Netflix and Apple TV." width="1600" height="1000" decoding="async" />
+          </figure>
+
+          <div class="project-body">
+            <div class="log">
+              <section class="log__block" aria-labelledby="problem">
+                <h2 class="label" id="problem">Problem</h2>
+                <p>The my.t TV box runs Android 8, an old version. I wanted its home screen to feel modern without replacing the box: my apps up front, big clear text, and nothing I don&#x27;t use.</p>
+              </section>
+              <section class="log__block" aria-labelledby="role">
+                <h2 class="label" id="role">Role</h2>
+                <p>Solo project: design, TV app, browser preview, phone remote, and testing on the box. Built with AI coding tools, mainly Claude Code, as a pair: I set the direction, made the design calls and tested on real devices, and the AI wrote much of the code.</p>
+              </section>
+              <section class="log__block" aria-labelledby="decisions">
+                <h2 class="label" id="decisions">Key decisions</h2>
+                <ul><li>Native and light. The dashboard is plain Java, with no web page inside and no added libraries. It doesn&#x27;t ask for internet access.</li><li>Design in the browser first. An interactive preview is where I work out the look before it goes into the TV app.</li><li>Made for a sofa. Everything works from the remote, with a clear ring around the selected card and larger text for a 1080p TV.</li><li>The look follows the wallpaper. The settings pages take their colours from the picture behind the home screen.</li><li>A phone remote, as an app and a home-screen widget, presses the box&#x27;s keys over the home network.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="broke">
+                <h2 class="label" id="broke">What broke</h2>
+                <ul><li><strong>The first version was too heavy for the box.</strong> It was a web page inside an app and used about 113 MB of memory. I rebuilt it as a native app, and the first native version used about 70 MB on the same box.</li><li><strong>A fifth app wouldn&#x27;t fit in the main row.</strong> An app I&#x27;d uninstalled was still holding a hidden place, so four cards counted as five. A new app now takes that place.</li></ul>
+              </section>
+              <section class="log__block" aria-labelledby="next">
+                <h2 class="label" id="next">What's next</h2>
+                <ul><li>Make sure the phone remote can wake the box after a long standby.</li><li>Add a cursor and a keyboard to the phone remote.</li><li>More useful features on the box itself.</li></ul>
+              </section>
+            </div>
+
+            <dl class="spec" aria-label="Project specification">
+              <div class="spec__row"><dt class="label">Status</dt><dd>SHIPPED</dd></div>
+              <div class="spec__row"><dt class="label">Type</dt><dd>Android TV</dd></div>
+              <div class="spec__row"><dt class="label">Year</dt><dd>2026</dd></div>
+              <div class="spec__row"><dt class="label">Built with</dt><dd>Java · Android TV</dd></div>
+              <div class="spec__row"><dt class="label">Code</dt><dd><a href="https://github.com/harshbachun/my.t-box" rel="noopener" target="_blank">Repository ↗</a></dd></div>
+            </dl>
+          </div>
+
+          <a class="project-next" href="../../work/mizu/">
+            <span class="label">Next project →</span>
+            <span class="project-next__title">Mizu</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap label">
+        <span>© 2026 Harsh Bachun</span>
+        <span class="preview-note">Preview build</span>
+        <span>Hand-built: HTML, CSS, JavaScript. No frameworks.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../../assets/js/main.js"></script>
+  </body>
+</html>

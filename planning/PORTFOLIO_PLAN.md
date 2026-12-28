@@ -118,6 +118,10 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
   - Lab projects without a write-up get no page. BPM Finder's row opens the live app; AuxLink's row has no link until its repo has a README.
   - Cursor colours reuse the approved set, pending Harsh's OK: Mizu Digital Blue, Deskmate amber, CodeDeck green, Corolla Fielder red, AuxLink cyan, BPM Finder pink.
   - `PROJECTS-DRAFT.md` is replaced by `PROJECT-NOTES.md`.
+- **2026-12-28: Real pictures added** for every project except Corolla Fielder, which waits for the friend's OK. The Lab preview's big number now shows only over placeholders, so it doesn't cover a real picture. Sources are in `PROJECT-NOTES.md`.
+- **2026-12-28: Three projects added; the first six stay.** Work: 05 my.t Box, 06 Color Page. Lab: 09 Virtual DDJ-FLX4, a card line linking to its repo. AuxLink and BPM Finder are now 07 and 08. Cursor colours: my.t Box orange, Color Page pink, Virtual DDJ-FLX4 Digital Blue.
+- **2026-12-28: Harsh set the project order (replaces the order above).** Work: 01 Corolla Fielder, 02 my.t Box, 03 Mizu, 04 Deskmate, 05 Virtual DDJ-FLX4. Lab: 06 CodeDeck, 07 Color Page, 08 AuxLink, 09 BPM Finder. Virtual DDJ-FLX4 has a full write-up; its reason (practising without a controller and laptop) is confirmed by Harsh. CodeDeck and Color Page keep their full pages in the Lab.
+- **2026-12-28: Project pictures.** my.t Box sits in its preview's TV frame, and CodeDeck, Color Page and Virtual DDJ-FLX4 in tablet frames. All have transparent backgrounds, with no grey wall behind them. Only Corolla Fielder still has a placeholder.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.
