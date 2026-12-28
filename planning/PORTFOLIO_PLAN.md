@@ -124,6 +124,11 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Project pictures.** my.t Box sits in its preview's TV frame, and CodeDeck, Color Page and Virtual DDJ-FLX4 in tablet frames. All have transparent backgrounds, with no grey wall behind them. Only Corolla Fielder still has a placeholder.
 - **2026-12-28: Corolla Fielder has its picture.** Harsh's friend agreed to show the number plate and emblem. It's Harsh's photo of the console in the car, cut out on a transparent background. No project uses a placeholder now.
 - **2026-12-28: About section reworded** to match the hero intro and the projects: giving devices a second life, instead of AI agents. "Drawn to" is now old electronics, custom apps and car interfaces. The GitHub profile README is unchanged.
+- **2026-12-28: Final checks run; two findings left as they are (Harsh's choice).** Page errors, keyboard use, labels, 320px width, reduced motion and JavaScript off were checked with our own scripts, not axe or a real screen reader.
+  - Small grey labels (`--text-faint` `#6b6a66`) have 3.6:1 contrast; the guideline is 4.5:1. `#7c7b77` would give 4.6:1 on the page background.
+  - Without JavaScript, the phone "Index" button and the email "Copy" button do nothing. Hiding them would fix it.
+  - Still open: link preview (OG) image, and fonts at about 130 KB against the 120 KB target.
+- **2026-12-28: Real contact email added; working branch renamed to `Portfolio`** (it was `claude/intelligent-bell-vb7mtz`). The CV is still a placeholder.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

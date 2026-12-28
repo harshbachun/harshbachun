@@ -29,7 +29,7 @@ harshbachun/                  vault root = repo root
 - Pages URL: `https://harshbachun.github.io/harshbachun/`. All site paths are relative, so it also works from a custom domain later.
 
 ## Current state (2026-12-17)
-- The vault is a git checkout of `claude/intelligent-bell-vb7mtz`. Edit here, then commit and push to that branch. Never push to `main` (see `HANDOFF_PROMPT.md`).
+- The vault is a git checkout of `Portfolio`. Edit here, then commit and push to that branch. Never push to `main` (see `HANDOFF_PROMPT.md`).
 - `site/` is build output. Edit `site/content/*.json`, `site/templates/*.html` or `site/assets/`, then run `python tools/build_site.py`. Preview with `python tools/serve.py` on http://127.0.0.1:8781/, or start "portfolio" from `.claude/launch.json`.
 - Every decision up to 2026-12-15 is in `planning/PORTFOLIO_PLAN.md`, and its code is in the build. `DECISIONS-PENDING.md` has been folded in and deleted.
 - The real projects are in `site/content/projects.json` (2026-12-28), with placeholder pictures. Pictures still needed are listed in `planning/PROJECT-NOTES.md`.
