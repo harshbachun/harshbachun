@@ -127,6 +127,47 @@ def cursor_attrs(p):
     return f' data-cursor-color="{esc(p["cursor_color"])}" data-cursor-ink="{esc(p.get("cursor_ink", "light"))}"'
 
 
+def image_set(image, root=""):
+    """The picture's smaller copies (tools/make_image_sizes.py) as a srcset value, or "" if it has none."""
+    path = SITE / image
+    copies = [(w, path.with_name(f"{path.stem}-{w}{path.suffix}")) for w in (800, 1200)]
+    if path.suffix != ".webp" or not all(copy.exists() for _, copy in copies):
+        return ""
+    folder = root + image.rsplit("/", 1)[0]
+    return ", ".join([f"{folder}/{copy.name} {w}w" for w, copy in copies] + [f"{root}{image} 1600w"])
+
+
+def srcset(image, sizes, root=""):
+    """srcset and sizes attributes, so each screen loads the smallest picture that stays sharp."""
+    copies = image_set(image, root)
+    return f' srcset="{copies}" sizes="{sizes}"' if copies else ""
+
+
+# Displayed picture widths: the whole column, 7 of 12 columns, and the Lab card.
+SIZES_FULL = "(min-width: 80rem) 1184px, 92vw"
+SIZES_WORK = "(min-width: 80rem) 680px, (min-width: 64rem) 54vw, 92vw"
+SIZES_LAB = "(min-width: 80rem) 480px, 40vw"
+
+
+def styles(root):
+    """All the CSS, without comments, to sit inside the page so the first paint waits for no other file."""
+    css = "\n".join((SITE / "assets" / "css" / f"{name}.css").read_text(encoding="utf-8")
+                    for name in ("tokens", "base", "layout", "components"))
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s*\n\s*", "\n", css).strip()
+    return css.replace('url("../', f'url("{root}assets/')
+
+
+def portrait_size(name):
+    """The portrait's columns and rows, counted as portrait.js does, for the CSS that holds its space."""
+    lines = (SITE / "assets" / "art" / name).read_text(encoding="utf-8").splitlines()
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return f"--cols: {max(map(len, lines))}; --rows: {len(lines)}"
+
+
 def section_label(text, page_name=""):
     """Section label with its slashes wrapped, so CSS can fade them (statusbar.js does the same).
     A project page adds its name, which CSS hides where the bar is short of room."""
@@ -157,6 +198,7 @@ def page(base, profile, *, root, title, description, canonical, kind, main,
         "share_image_alt": esc(f'{profile["name"]}. {profile["intro"]}'),
         "robots": robots,
         "root": root,
+        "styles": styles(root),
         "head_extra": head_extra,
         "page_kind": kind,
         "bar_docked": bar_docked,
@@ -212,7 +254,7 @@ def build():
         stack = "".join(f"<li>{esc(s)}</li>" for s in p["stack"])
         work_items.append(f"""            <article class="readout" aria-labelledby="w-{p['slug']}">
               <a class="readout__media" data-dev-cursor{cursor_attrs(p)} href="work/{p['slug']}/" tabindex="-1" aria-hidden="true">
-                <img src="{p['image']}" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="{p['image']}"{srcset(p['image'], SIZES_WORK)} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               </a>
               <div class="readout__body">
                 <p class="readout__meta label"><span>{p['num']}</span><span class="status status--{slug_class(p['status'])}">{esc(p['status'])}</span><span>{esc(p['type'])}</span><span>{p['year']}</span></p>
@@ -236,7 +278,7 @@ def build():
             tag, href = "div", ""
         arrow = '&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>' if external else ""
         lab_items.append(f"""              <li>
-                <{tag} class="lab__row"{href}{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-caption="{esc(p['summary'])}"{" data-preview-picture" if p["has_picture"] else ""}>
+                <{tag} class="lab__row"{href}{cursor_attrs(p)} data-preview-img="{p['preview_image']}" data-preview-set="{image_set(p['preview_image'])}" data-preview-caption="{esc(p['summary'])}"{" data-preview-picture" if p["has_picture"] else ""}>
                   <span class="lab__num label">{p['num']}</span>
                   <span class="lab__title">{esc(p['title'])}{arrow}</span>
                   <span class="lab__meta"><span class="lab__type label">{esc(p['type'])}</span><span class="lab__year label">{p['year']}</span></span>
@@ -269,6 +311,8 @@ def build():
         "work_items": "\n".join(work_items),
         "lab_items": "\n".join(lab_items),
         "lab_first_image": lab[0]["preview_image"] if lab else "",
+        "lab_first_srcset": srcset(lab[0]["preview_image"], SIZES_LAB) if lab else "",
+        "portrait_size": portrait_size("portrait-desktop.txt"),
         "lab_first_num": lab[0]["num"] if lab else "",
         "lab_first_cursor": (cursor_attrs(lab[0]) + (" data-picture" if lab[0]["has_picture"] else "")) if lab else "",
         "lab_first_summary": esc(lab[0]["summary"]) if lab else "",
@@ -322,6 +366,7 @@ def build():
             "title": esc(p["title"]),
             "summary": esc(p["summary"]),
             "image": p["image"],
+            "image_srcset": srcset(p["image"], SIZES_FULL, root),
             "image_alt": esc(p.get("image_alt", "")),
             "problem": esc(p["problem"]),
             "role": esc(p["role"]),

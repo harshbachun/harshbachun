@@ -152,6 +152,13 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
 - **2026-12-28: Contact buttons (Harsh asked).** All four are the same width (7.5rem). The email's Copy button is now "Mail me" and opens a new email; the copy code is gone.
 - **2026-12-28: Contact heading is "Let's talk" (Harsh asked),** instead of "Open channel". The line under it now ends "Say hello."
 - **2026-12-28: Launched** at https://harshbachun.github.io/harshbachun/ (Harsh asked). `Portfolio` merged into `main` as `dcac100`; Pages publishes from GitHub Actions. Harsh's name in the profile intro now links to the site; nothing else in the intro changed. To update the live site: work on `Portfolio`, then merge into `main` locally, keeping `main`'s `README.md` and copying the portfolio's to `PORTFOLIO.md`.
+- **2026-12-28: Speed pass (Harsh asked), no change to the design.** On a simulated slow phone, first paint went from about 1.0s to 0.55s and layout shift from 0.18 to about 0.
+  - The portrait's space is held from the first paint (`.portrait__canvas` in components.css repeats portrait.js's sums; change both together).
+  - `build_site.py` puts the CSS inside each page, so rebuild after a CSS edit.
+  - Pictures have 800 and 1200px copies: run `tools/make_image_sizes.py` after changing one.
+  - Fonts keep only the weights and widths in use: Archivo 400-800 at 100-125%, JetBrains Mono 400-700. The full versions are in git history.
+  - Tried and dropped, because they delayed other files: preloading the scripts and JetBrains Mono.
+- **2026-12-28: "Looking for an internship" in the CV is confirmed (Harsh).**
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

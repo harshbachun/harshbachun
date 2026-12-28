@@ -106,8 +106,24 @@
   }
 }
 
+/* Hold the portrait's exact space until portrait.js sizes it, so nothing below
+   it jumps. Same sums as its layout(): a character is 0.6em wide and 1.1em tall. */
 .js .portrait__canvas {
+  --portrait-h: 60;
+  --portrait-fs: min(
+    (min(100vw, var(--wrap)) - 2 * var(--gutter)) / (var(--cols) * 0.6),
+    var(--portrait-h) * 1svh / (var(--rows) * 1.1),
+    12px
+  );
   display: block;
+  width: calc(var(--cols) * 0.6 * var(--portrait-fs));
+  height: calc(var(--rows) * 1.1 * var(--portrait-fs));
+}
+
+@media (max-width: 40rem) {
+  .js .portrait__canvas {
+    --portrait-h: 50;
+  }
 }
 
 .js .portrait__text {
