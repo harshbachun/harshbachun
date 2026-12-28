@@ -129,6 +129,7 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
   - Without JavaScript, the phone "Index" button and the email "Copy" button do nothing. Hiding them would fix it.
   - Still open: link preview (OG) image, and fonts at about 130 KB against the 120 KB target.
 - **2026-12-28: Real contact email added; working branch renamed to `Portfolio`** (it was `claude/intelligent-bell-vb7mtz`). The CV is still a placeholder.
+- **2026-12-28: Raised buttons (Harsh's reference, in the site's colours).** Copy, Open, Download, Index and Close are now keys: `.key` is the edge, `.key__top` the face. The face sits 4px up, lifts to 6px on hover and pushes flat when pressed (100ms). The edge is `--line-strong`, Digital Blue on hover and press, with rounded corners (a quarter of the button's height, as in the reference). Under reduced motion the face stays still. This is a small exception to D11 (only the hero animates).
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

@@ -1,5 +1,65 @@
 /* Components. Motion policy (D11): only the hero animates; everything else is still. */
 
+/* ── Buttons ──────────────────────────────────────────────────────────
+   A raised key: .key is the edge underneath, .key__top is the face that
+   lifts on hover and pushes down when pressed. */
+
+.key {
+  --key-edge: var(--line-strong);
+  --key-height: 2.75rem;
+  --key-pad: var(--s-4);
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--key-height) / 4);
+  background: var(--key-edge);
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:focus-visible {
+  outline-offset: 7px; /* clears the lifted face */
+}
+
+.key__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--key-height);
+  padding-inline: var(--key-pad);
+  border: 1px solid var(--key-edge);
+  border-radius: inherit;
+  background: var(--surface);
+  transform: translateY(-4px);
+  transition: transform 100ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .key:hover { --key-edge: var(--signal); }
+  .key:hover .key__top { transform: translateY(-6px); }
+}
+
+.key:active { --key-edge: var(--signal); }
+.key:active .key__top { transform: translateY(0); }
+
+.key[data-state="done"] {
+  --key-edge: var(--signal);
+  color: var(--signal-soft);
+}
+
+/* Reduced motion: the face stays put; the colour still responds. */
+@media (prefers-reduced-motion: reduce) {
+  .key .key__top,
+  .key:hover .key__top,
+  .key:active .key__top {
+    transform: translateY(-4px);
+    transition: none;
+  }
+}
+
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 
 .hero {
@@ -207,13 +267,17 @@
 }
 
 .statusbar__menu {
+  --key-height: 2.125rem; /* leaves room for the lift inside the bar */
+  --key-pad: var(--s-3);
+  position: relative;
   margin-left: auto;
-  min-height: 2.75rem;
-  padding-inline: var(--s-3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: none;
-  cursor: pointer;
+}
+
+/* Keeps the touch target the full height of the bar. */
+.statusbar__menu::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
 }
 
 .statusbar__progress {
@@ -266,13 +330,8 @@
 }
 
 .menu__close {
+  --key-pad: var(--s-3);
   align-self: flex-end;
-  min-height: 2.75rem;
-  padding-inline: var(--s-3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: none;
-  cursor: pointer;
 }
 
 .menu__list {
@@ -672,28 +731,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   a.channel__value:hover { color: var(--signal-soft); }
-}
-
-.channel__action {
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  padding-inline: var(--s-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: none;
-  color: var(--text);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .channel__action:hover { border-color: var(--signal); }
-}
-
-.channel__action[data-state="done"] {
-  border-color: var(--signal);
-  color: var(--signal-soft);
 }
 
 @media (min-width: 48rem) {

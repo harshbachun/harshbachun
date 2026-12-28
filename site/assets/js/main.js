@@ -46,14 +46,15 @@ if (labList) {
 // Contact: copy email to clipboard, falling back to the mail link.
 const status = document.querySelector("[data-copy-status]");
 document.querySelectorAll("[data-copy]").forEach((button) => {
+  const label = button.querySelector(".key__top") || button;
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
-      button.textContent = "Copied";
+      label.textContent = "Copied";
       button.dataset.state = "done";
       if (status) status.textContent = "Email address copied to clipboard.";
       setTimeout(() => {
-        button.textContent = "Copy";
+        label.textContent = "Copy";
         delete button.dataset.state;
         if (status) status.textContent = "";
       }, 2000);
