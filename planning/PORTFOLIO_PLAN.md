@@ -164,7 +164,7 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
   - The build now stops with a list of mistakes (missing pictures or CV, repeated slugs, bad links, empty fields, dead links in the finished pages), so the live site stays as it was. The placeholder CV is gone.
   - Each script starts on its own from `main.js`. If one fails, the rest run; if the portrait's fails, the plain-text portrait shows. The Index menu is a link to `#menu` that works without JavaScript.
   - The top bar, Lab rows, fact lists and contact rows use container queries, so they adapt to enlarged text as well as small screens. The hero name wraps if a visitor spaces letters out, and loses its outline in high-contrast mode.
-  - Still open: Enforce HTTPS (Harsh approved it, but GitHub answers "The certificate does not exist yet"; `bpm-finder` has it on); faint label contrast; printing; Safari, Firefox and real phones untested.
+  - HTTPS is now enforced: GitHub refused the switch ("The certificate does not exist yet") until the repository's Pages setup was deleted and recreated (Harsh approved). Still open: faint label contrast; printing; Safari, Firefox and real phones untested.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.
