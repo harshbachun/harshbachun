@@ -1447,9 +1447,23 @@ opacity: var(--scroll-fade-top, 0);
 top: var(--bar-h);
 }
 .scroll-fade--bottom {
-bottom: 0;
+bottom: -1px;
 background: linear-gradient(to top, var(--bg), transparent);
 opacity: var(--scroll-fade-bottom, 0);
+}
+.scroll-fade.scroll-fade--blur {
+height: calc(var(--scroll-fade-size, 48px) * 1.5);
+background: none;
+-webkit-backdrop-filter: blur(var(--scroll-fade-blur, 4px));
+backdrop-filter: blur(var(--scroll-fade-blur, 4px));
+}
+.scroll-fade--blur.scroll-fade--top {
+-webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.scroll-fade--blur.scroll-fade--bottom {
+-webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+mask-image: linear-gradient(to top, #000 40%, transparent);
 }
 .scroll-fade-easing .scroll-fade {
 transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -1857,6 +1871,6 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
       </div>
     </footer>
 
-    <script type="module" src="assets/js/main.js?v=b5df35d5"></script>
+    <script type="module" src="assets/js/main.js?v=e372afa6"></script>
   </body>
 </html>
