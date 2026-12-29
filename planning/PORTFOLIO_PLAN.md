@@ -159,6 +159,7 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
   - Fonts keep only the weights and widths in use: Archivo 400-800 at 100-125%, JetBrains Mono 400-700. The full versions are in git history.
   - Tried and dropped, because they delayed other files: preloading the scripts and JetBrains Mono.
 - **2026-12-28: "Looking for an internship" in the CV is confirmed (Harsh).**
+- **2026-12-29: CV is now Harsh's LinkedIn PDF, restyled only (Harsh asked; replaces the CV above).** One page. Same wording and dates, except Imperial College Mauritius moved from Experience to Education (Harsh asked). Name and headline sit in a black band in the site's background colour. It has no projects, portfolio link, GitHub link or internship line, because the LinkedIn PDF has none. Previous version kept in `private/cv/cv-with-projects.html`. Harsh then asked for the name and headline side by side in a black band, and for Imperial College to move from Experience to Education as the National Certificate of Education (Harsh confirmed), and for a city and country on the entries. The band has a faint contour map, drawn by `private/cv/topo.py`. Published the same day.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.
