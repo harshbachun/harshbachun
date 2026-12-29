@@ -19,6 +19,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.6;
+  overflow-wrap: break-word; /* a word too long for its column breaks, never widens the page */
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

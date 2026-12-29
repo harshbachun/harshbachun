@@ -20,7 +20,7 @@
     <link rel="preload" href="{{root}}assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>{{styles}}</style>
     <link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml" />
-    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
+    <script>/* Hide reveal targets and the plain portrait from first paint; if their scripts haven't taken over in 3s, show both. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("reveal-ready"))c.remove("reveal-pending");if(!c.contains("portrait-ready"))c.add("portrait-failed")},3000);</script>
     {{head_extra}}
   </head>
   <body data-page="{{page_kind}}">
@@ -36,14 +36,14 @@
           </ol>
         </nav>
         <span class="statusbar__time label" data-telemetry="time-short">{{tz_label}}</span>
-        <button class="statusbar__menu key label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="key__top">Index</span></button>
+        <a class="statusbar__menu key label" href="#menu" data-menu-open><span class="key__top">Index</span></a>
       </div>
       <div class="statusbar__progress" aria-hidden="true"></div>
     </header>
 
     <dialog class="menu" id="menu" aria-label="Section index">
       <div class="wrap menu__inner">
-        <button class="menu__close key label" type="button" data-menu-close><span class="key__top">Close</span></button>
+        <a class="menu__close key label" href="#" data-menu-close><span class="key__top">Close</span></a>
         <ol class="menu__list">
           {{menu_items}}
         </ol>

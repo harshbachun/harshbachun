@@ -108,26 +108,38 @@
 
 /* Hold the portrait's exact space until portrait.js sizes it, so nothing below
    it jumps. Same sums as its layout(): a character is 0.6em wide and 1.1em tall. */
-.js .portrait__canvas {
+.js .portrait {
   --portrait-h: 60;
   --portrait-fs: min(
     (min(100vw, var(--wrap)) - 2 * var(--gutter)) / (var(--cols) * 0.6),
     var(--portrait-h) * 1svh / (var(--rows) * 1.1),
     12px
   );
+}
+.js .portrait__canvas {
   display: block;
   width: calc(var(--cols) * 0.6 * var(--portrait-fs));
   height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
 
 @media (max-width: 40rem) {
-  .js .portrait__canvas {
+  .js .portrait {
     --portrait-h: 50;
   }
 }
 
 .js .portrait__text {
   display: none !important;
+}
+
+/* portrait.js didn't load or broke: show the plain text at the canvas's size. */
+.js.portrait-failed .portrait__canvas {
+  display: none;
+}
+.js.portrait-failed .portrait__text {
+  display: block !important;
+  font-size: var(--portrait-fs);
+  line-height: 1.1;
 }
 
 .hero__name {
@@ -138,17 +150,26 @@
      100vw alone overflowed it on wide screens. 8.5 leaves a little slack. */
   font-size: min(var(--fs-display), calc((min(100vw, var(--wrap)) - 2 * var(--gutter)) / 8.5));
   /* Shrink to the text and centre it as a flex item, so if it ever is wider
-     than the column it overflows evenly on both sides, never just the right. */
+     than the column it stays centred. It can wrap, so visitors who space their
+     letters out get two lines instead of a cut-off name. */
   align-self: center;
   font-weight: 800;
   font-stretch: var(--wide);
   line-height: 0.82;
   letter-spacing: -0.035em;
-  white-space: nowrap;
   text-align: center;
   /* Knock the portrait's characters out around the letters so the name stays clean. */
   -webkit-text-stroke: 0.09em var(--bg);
   paint-order: stroke fill;
+}
+
+/* High-contrast themes recolour the outline to match the letters, which fills
+   them in: drop it, and sit the name clear of the portrait instead. */
+@media (forced-colors: active) {
+  .hero__name {
+    -webkit-text-stroke: 0;
+    margin-top: 0.15em;
+  }
 }
 
 .hero__intro {
@@ -189,7 +210,10 @@
 
 /* ── Status bar (docked telemetry) ───────────────────────────────────── */
 
+/* The bar's layout steps are container queries, so they follow the visitor's
+   text size as well as the screen: big text gets the phone layout. */
 .statusbar {
+  container-type: inline-size;
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
@@ -225,7 +249,7 @@
 
 /* Room for the full name: phones show the section without the project's name,
    and the narrowest ones show the name alone. */
-@media (max-width: 39.99rem) {
+@container (max-width: 39.99rem) {
   .statusbar__inner {
     gap: var(--s-4);
   }
@@ -233,7 +257,7 @@
     display: none;
   }
 }
-@media (max-width: 24.3rem) {
+@container (max-width: 24.3rem) {
   .statusbar__inner {
     gap: var(--s-3);
   }
@@ -241,12 +265,27 @@
     font-size: 0.8125rem;
   }
 }
-@media (max-width: 22.49rem) {
+@container (max-width: 22.49rem) {
   .statusbar .statusbar__section {
     display: none;
   }
 }
-@media (min-width: 56rem) and (max-width: 63.99rem) {
+/* Only reached with enlarged text: the name gives way so the menu key fits. */
+@container (max-width: 16rem) {
+  .statusbar .statusbar__mark {
+    font-size: 5cqi;
+  }
+}
+@container (max-width: 11rem) {
+  .statusbar .statusbar__inner {
+    gap: var(--s-2);
+    padding-inline: var(--s-3);
+  }
+  .statusbar .statusbar__menu {
+    --key-pad: var(--s-2);
+  }
+}
+@container (min-width: 56rem) and (max-width: 63.99rem) {
   .statusbar__page {
     display: none;
   }
@@ -313,7 +352,7 @@
   background: var(--signal);
 }
 
-@media (min-width: 56rem) {
+@container (min-width: 56rem) {
   .statusbar__nav {
     display: block;
   }
@@ -327,7 +366,15 @@
   }
 }
 
-/* Mobile section index */
+/* Mobile section index. statusbar.js opens it as a modal; without that, the
+   Index link opens it here through its #menu address. */
+
+html:not(.menu-ready) .menu:target {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
 
 .menu {
   width: 100%;
@@ -368,7 +415,7 @@
   gap: var(--s-4);
   padding-block: var(--s-4);
   border-top: 1px solid var(--line);
-  font-size: clamp(2rem, 10vw, 3rem);
+  font-size: min(clamp(2rem, 10vw, 3rem), 13vw);
   font-weight: 750;
   font-stretch: var(--wide);
   line-height: 1;
@@ -407,11 +454,13 @@
 
 .readouts {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-9);
 }
 
 .readout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
 }
 
@@ -492,10 +541,12 @@
 
 .lab {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-6);
 }
 
 .lab__list {
+  container-type: inline-size;
   border-bottom: 1px solid var(--line);
 }
 
@@ -546,6 +597,20 @@
   justify-self: end;
 }
 
+/* Enlarged text on a phone: the row becomes one column. */
+@container (max-width: 14rem) {
+  .lab__row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "num" "title" "meta" "status";
+  }
+  .lab__meta {
+    flex-wrap: wrap;
+  }
+  .lab__status {
+    justify-self: start;
+  }
+}
+
 .lab__preview {
   display: none;
 }
@@ -561,13 +626,15 @@
     align-self: start; /* a short list keeps its bottom line under the last row */
   }
 
-  .lab__row {
-    grid-template-columns: 3rem 1fr 9rem 4rem 8.5rem;
-    grid-template-areas: "num title meta meta status";
-  }
+  @container (min-width: 30rem) {
+    .lab__row {
+      grid-template-columns: 3rem 1fr 9rem 4rem 8.5rem;
+      grid-template-areas: "num title meta meta status";
+    }
 
-  .lab__meta {
-    display: contents;
+    .lab__meta {
+      display: contents;
+    }
   }
 
   .lab__preview {
@@ -628,6 +695,7 @@
 
 .about {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-8);
 }
 
@@ -643,6 +711,7 @@
 }
 
 .spec {
+  container-type: inline-size;
   border-top: 1px solid var(--line);
 }
 
@@ -661,6 +730,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* "Based in" row: the place on the left, its flag pushed to the row's end. */
@@ -694,9 +764,11 @@
 .flag-lines i:nth-child(4) { background: #00a551; }
 
 @media (min-width: 40rem) {
-  .spec__row {
-    grid-template-columns: 8.5rem 1fr;
-    gap: var(--s-4);
+  @container (min-width: 17rem) {
+    .spec__row {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: var(--s-4);
+    }
   }
 }
 
@@ -725,13 +797,14 @@
 }
 
 .channel__list {
+  container-type: inline-size;
   margin-top: var(--s-7);
   border-top: 1px solid var(--line);
 }
 
 .channel__row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-1) var(--s-4);
   padding-block: var(--s-4);
@@ -765,9 +838,20 @@
   a.channel__value:hover { color: var(--signal-soft); }
 }
 
+/* Enlarged text on a phone: the button moves under the address. */
+@container (max-width: 14rem) {
+  .channel__row {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .channel__action {
+    max-width: 100%;
+  }
+}
+
 @media (min-width: 48rem) {
   .channel__row {
-    grid-template-columns: 9rem 1fr auto;
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
   }
 
   .channel__row dt {
@@ -794,7 +878,7 @@
 
 .project-head__title {
   margin-top: var(--s-4);
-  font-size: var(--fs-display);
+  font-size: min(var(--fs-display), 14vw);
   font-weight: 800;
   font-stretch: var(--wide);
   line-height: 0.88;
@@ -824,6 +908,7 @@
 
 .project-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-8);
   padding-block: var(--s-8) var(--s-10);
 }
@@ -867,7 +952,7 @@
 .project-next__title {
   display: block;
   margin-top: var(--s-3);
-  font-size: var(--fs-h2);
+  font-size: min(var(--fs-h2), 13.5vw);
   font-weight: 750;
   font-stretch: var(--wide);
   line-height: 0.95;

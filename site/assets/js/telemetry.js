@@ -1,12 +1,14 @@
 // Telemetry readout: Mauritius local time, in the hero and the status bar.
 
-import { createSwapText } from "./swap-text.js";
-
 function meta(name) {
   return document.querySelector(`meta[name="${name}"]`)?.content;
 }
 
-export function initTelemetry() {
+export async function initTelemetry() {
+  // Without the swap animation the clock still runs; its text just changes.
+  const { createSwapText } = await import("./swap-text.js").catch(() => ({
+    createSwapText: (el) => (text) => { el.textContent = text; },
+  }));
   const timeZone = meta("hb:timezone") || "Indian/Mauritius";
   const format = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false });
   const timeEls = document.querySelectorAll('[data-telemetry="time"]');
