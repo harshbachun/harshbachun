@@ -4,7 +4,9 @@
 // overshoot (Animate UI Scroll Progress: stiffness 250, damping 40), so it
 // doesn't jump on wheel steps; under reduced motion it tracks the scroll exactly.
 
-import { createSwapText } from "./swap-text.js";
+// The swap animation is optional: until it loads, or if it can't, labels just change.
+let createSwapText = null;
+import("./swap-text.js").then((m) => { createSwapText = m.createSwapText; }, () => {});
 
 // "01 /// Work" with its slashes in their own span, so CSS can fade them
 // (tools/build_site.py writes the same markup).
@@ -36,7 +38,7 @@ export function initStatusbar() {
   const showSection = (text, instant) => {
     if (text === shown) return;
     shown = text;
-    if (instant) return setLabel(label, text);
+    if (instant || !createSwapText) return setLabel(label, text);
     if (!swap) {
       swap = createSwapText(label);
       label.setAttribute("role", "img"); // lets the span carry a spoken label
@@ -136,14 +138,24 @@ export function initStatusbar() {
   window.addEventListener("resize", schedule);
   update();
 
-  // Mobile section index
+  // Mobile section index. In the HTML it's a plain link to #menu, which CSS
+  // opens on its own; here it becomes a proper button for a modal dialog.
   const menu = document.getElementById("menu");
   const open = bar.querySelector("[data-menu-open]");
   if (menu && open && typeof menu.showModal === "function") {
-    open.addEventListener("click", () => menu.showModal());
-    menu.querySelector("[data-menu-close]")?.addEventListener("click", () => menu.close());
+    const asButton = (link, act) => {
+      link.setAttribute("role", "button");
+      link.addEventListener("click", (e) => { e.preventDefault(); act(); });
+      link.addEventListener("keydown", (e) => {
+        if (e.key === " ") { e.preventDefault(); act(); }
+      });
+    };
+    const close = menu.querySelector("[data-menu-close]");
+    asButton(open, () => { if (!menu.open) menu.showModal(); });
+    open.setAttribute("aria-haspopup", "dialog");
+    open.setAttribute("aria-controls", "menu");
+    if (close) asButton(close, () => menu.close());
+    root.classList.add("menu-ready"); // turns the CSS-only version off
     menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => menu.close()));
-  } else if (open) {
-    open.hidden = true;
   }
 }

@@ -92,6 +92,7 @@ color: var(--text);
 font-family: var(--font-sans);
 font-size: var(--fs-body);
 line-height: 1.6;
+overflow-wrap: break-word;
 font-kerning: normal;
 -webkit-font-smoothing: antialiased;
 -moz-osx-font-smoothing: grayscale;
@@ -201,6 +202,7 @@ scroll-margin-top: calc(-1 * var(--s-5));
 }
 .section__head {
 display: grid;
+grid-template-columns: minmax(0, 1fr);
 gap: var(--s-3);
 margin-bottom: var(--s-8);
 }
@@ -211,7 +213,7 @@ color: var(--signal-text);
 opacity: 0.4;
 }
 .section__title {
-font-size: var(--fs-h2);
+font-size: min(var(--fs-h2), 13.5vw);
 font-weight: 750;
 font-stretch: var(--wide);
 line-height: 0.95;
@@ -323,24 +325,34 @@ overflow: hidden;
 font-size: 1vw;
 }
 }
-.js .portrait__canvas {
+.js .portrait {
 --portrait-h: 60;
 --portrait-fs: min(
 (min(100vw, var(--wrap)) - 2 * var(--gutter)) / (var(--cols) * 0.6),
 var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 12px
 );
+}
+.js .portrait__canvas {
 display: block;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
 @media (max-width: 40rem) {
-.js .portrait__canvas {
+.js .portrait {
 --portrait-h: 50;
 }
 }
 .js .portrait__text {
 display: none !important;
+}
+.js.portrait-failed .portrait__canvas {
+display: none;
+}
+.js.portrait-failed .portrait__text {
+display: block !important;
+font-size: var(--portrait-fs);
+line-height: 1.1;
 }
 .hero__name {
 position: relative;
@@ -351,10 +363,15 @@ font-weight: 800;
 font-stretch: var(--wide);
 line-height: 0.82;
 letter-spacing: -0.035em;
-white-space: nowrap;
 text-align: center;
 -webkit-text-stroke: 0.09em var(--bg);
 paint-order: stroke fill;
+}
+@media (forced-colors: active) {
+.hero__name {
+-webkit-text-stroke: 0;
+margin-top: 0.15em;
+}
 }
 .hero__intro {
 max-width: 42rem;
@@ -386,6 +403,7 @@ color: var(--text-faint);
 color: var(--text);
 }
 .statusbar {
+container-type: inline-size;
 position: fixed;
 inset: 0 0 auto;
 z-index: 50;
@@ -414,7 +432,7 @@ white-space: nowrap;
 color: var(--signal-text);
 white-space: nowrap;
 }
-@media (max-width: 39.99rem) {
+@container (max-width: 39.99rem) {
 .statusbar__inner {
 gap: var(--s-4);
 }
@@ -422,7 +440,7 @@ gap: var(--s-4);
 display: none;
 }
 }
-@media (max-width: 24.3rem) {
+@container (max-width: 24.3rem) {
 .statusbar__inner {
 gap: var(--s-3);
 }
@@ -430,12 +448,26 @@ gap: var(--s-3);
 font-size: 0.8125rem;
 }
 }
-@media (max-width: 22.49rem) {
+@container (max-width: 22.49rem) {
 .statusbar .statusbar__section {
 display: none;
 }
 }
-@media (min-width: 56rem) and (max-width: 63.99rem) {
+@container (max-width: 16rem) {
+.statusbar .statusbar__mark {
+font-size: 5cqi;
+}
+}
+@container (max-width: 11rem) {
+.statusbar .statusbar__inner {
+gap: var(--s-2);
+padding-inline: var(--s-3);
+}
+.statusbar .statusbar__menu {
+--key-pad: var(--s-2);
+}
+}
+@container (min-width: 56rem) and (max-width: 63.99rem) {
 .statusbar__page {
 display: none;
 }
@@ -491,7 +523,7 @@ height: 2px;
 border-radius: 999px;
 background: var(--signal);
 }
-@media (min-width: 56rem) {
+@container (min-width: 56rem) {
 .statusbar__nav {
 display: block;
 }
@@ -501,6 +533,12 @@ display: block;
 .statusbar__menu {
 display: none;
 }
+}
+html:not(.menu-ready) .menu:target {
+display: block;
+position: fixed;
+inset: 0;
+z-index: 60;
 }
 .menu {
 width: 100%;
@@ -536,7 +574,7 @@ align-items: baseline;
 gap: var(--s-4);
 padding-block: var(--s-4);
 border-top: 1px solid var(--line);
-font-size: clamp(2rem, 10vw, 3rem);
+font-size: min(clamp(2rem, 10vw, 3rem), 13vw);
 font-weight: 750;
 font-stretch: var(--wide);
 line-height: 1;
@@ -565,10 +603,12 @@ border-style: dashed;
 }
 .readouts {
 display: grid;
+grid-template-columns: minmax(0, 1fr);
 gap: var(--s-9);
 }
 .readout {
 display: grid;
+grid-template-columns: minmax(0, 1fr);
 gap: var(--s-5);
 }
 .readout__media {
@@ -635,9 +675,11 @@ padding-bottom: var(--s-2);
 }
 .lab {
 display: grid;
+grid-template-columns: minmax(0, 1fr);
 gap: var(--s-6);
 }
 .lab__list {
+container-type: inline-size;
 border-bottom: 1px solid var(--line);
 }
 .lab__row {
@@ -680,6 +722,18 @@ gap: var(--s-4);
 grid-area: status;
 justify-self: end;
 }
+@container (max-width: 14rem) {
+.lab__row {
+grid-template-columns: minmax(0, 1fr);
+grid-template-areas: "num" "title" "meta" "status";
+}
+.lab__meta {
+flex-wrap: wrap;
+}
+.lab__status {
+justify-self: start;
+}
+}
 .lab__preview {
 display: none;
 }
@@ -692,12 +746,14 @@ gap: var(--s-6);
 grid-column: 1 / span 8;
 align-self: start;
 }
+@container (min-width: 30rem) {
 .lab__row {
 grid-template-columns: 3rem 1fr 9rem 4rem 8.5rem;
 grid-template-areas: "num title meta meta status";
 }
 .lab__meta {
 display: contents;
+}
 }
 .lab__preview {
 display: block;
@@ -745,6 +801,7 @@ line-height: 1.5;
 }
 .about {
 display: grid;
+grid-template-columns: minmax(0, 1fr);
 gap: var(--s-8);
 }
 .about__story p {
@@ -757,6 +814,7 @@ margin-top: var(--s-5);
 color: var(--text-dim);
 }
 .spec {
+container-type: inline-size;
 border-top: 1px solid var(--line);
 }
 .spec__row {
@@ -772,6 +830,7 @@ color: var(--text-faint);
 font-family: var(--font-mono);
 font-size: var(--fs-small);
 line-height: 1.5;
+overflow-wrap: anywhere;
 }
 .spec__place {
 display: flex;
@@ -797,9 +856,11 @@ border-radius: var(--bar);
 .flag-lines i:nth-child(3) { background: #ffd500; }
 .flag-lines i:nth-child(4) { background: #00a551; }
 @media (min-width: 40rem) {
+@container (min-width: 17rem) {
 .spec__row {
-grid-template-columns: 8.5rem 1fr;
+grid-template-columns: 8.5rem minmax(0, 1fr);
 gap: var(--s-4);
+}
 }
 }
 @media (min-width: 64rem) {
@@ -821,12 +882,13 @@ font-size: var(--fs-lead);
 line-height: 1.4;
 }
 .channel__list {
+container-type: inline-size;
 margin-top: var(--s-7);
 border-top: 1px solid var(--line);
 }
 .channel__row {
 display: grid;
-grid-template-columns: 1fr auto;
+grid-template-columns: minmax(0, 1fr) auto;
 align-items: center;
 gap: var(--s-1) var(--s-4);
 padding-block: var(--s-4);
@@ -853,9 +915,18 @@ overflow-wrap: anywhere;
 @media (hover: hover) and (pointer: fine) {
 a.channel__value:hover { color: var(--signal-soft); }
 }
+@container (max-width: 14rem) {
+.channel__row {
+grid-template-columns: minmax(0, 1fr);
+justify-items: start;
+}
+.channel__action {
+max-width: 100%;
+}
+}
 @media (min-width: 48rem) {
 .channel__row {
-grid-template-columns: 9rem 1fr auto;
+grid-template-columns: 9rem minmax(0, 1fr) auto;
 }
 .channel__row dt {
 grid-column: auto;
@@ -875,7 +946,7 @@ padding-block: var(--s-2);
 }
 .project-head__title {
 margin-top: var(--s-4);
-font-size: var(--fs-display);
+font-size: min(var(--fs-display), 14vw);
 font-weight: 800;
 font-stretch: var(--wide);
 line-height: 0.88;
@@ -901,6 +972,7 @@ object-fit: cover;
 }
 .project-body {
 display: grid;
+grid-template-columns: minmax(0, 1fr);
 gap: var(--s-8);
 padding-block: var(--s-8) var(--s-10);
 }
@@ -936,7 +1008,7 @@ padding-block: var(--s-7);
 .project-next__title {
 display: block;
 margin-top: var(--s-3);
-font-size: var(--fs-h2);
+font-size: min(var(--fs-h2), 13.5vw);
 font-weight: 750;
 font-stretch: var(--wide);
 line-height: 0.95;
@@ -1083,7 +1155,7 @@ opacity: var(--scroll-fade-bottom, 0);
 transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }</style>
     <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
-    <script>/* Hide reveal targets from first paint; if reveal.js hasn't taken over in 3s, show everything. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("reveal-ready"))d.classList.remove("reveal-pending")},3000);</script>
+    <script>/* Hide reveal targets and the plain portrait from first paint; if their scripts haven't taken over in 3s, show both. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("reveal-ready"))c.remove("reveal-pending");if(!c.contains("portrait-ready"))c.add("portrait-failed")},3000);</script>
     
   </head>
   <body data-page="project">
@@ -1102,14 +1174,14 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
           </ol>
         </nav>
         <span class="statusbar__time label" data-telemetry="time-short">MRU</span>
-        <button class="statusbar__menu key label" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="key__top">Index</span></button>
+        <a class="statusbar__menu key label" href="#menu" data-menu-open><span class="key__top">Index</span></a>
       </div>
       <div class="statusbar__progress" aria-hidden="true"></div>
     </header>
 
     <dialog class="menu" id="menu" aria-label="Section index">
       <div class="wrap menu__inner">
-        <button class="menu__close key label" type="button" data-menu-close><span class="key__top">Close</span></button>
+        <a class="menu__close key label" href="#" data-menu-close><span class="key__top">Close</span></a>
         <ol class="menu__list">
           <li><a href="../../#about" data-menu-link><span class="label">00</span>About</a></li>
           <li><a href="../../#work" data-menu-link><span class="label">01</span>Work</a></li>

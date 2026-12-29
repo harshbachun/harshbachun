@@ -333,6 +333,9 @@ export async function initPortrait(figure) {
   });
 
   layout();
+  // From here the canvas is in charge; until now CSS could show the plain text.
+  document.documentElement.classList.remove("portrait-failed");
+  document.documentElement.classList.add("portrait-ready");
   if (reducedMotion.matches) {
     booted = true;
     drawStill();

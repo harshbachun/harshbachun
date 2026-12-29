@@ -160,6 +160,11 @@ Made against the preview copy in the Obsidian vault, folded in from `DECISIONS-P
   - Tried and dropped, because they delayed other files: preloading the scripts and JetBrains Mono.
 - **2026-12-28: "Looking for an internship" in the CV is confirmed (Harsh).**
 - **2026-12-29: CV is now Harsh's LinkedIn PDF, restyled only (Harsh asked; replaces the CV above).** One page. Same wording and dates, except Imperial College Mauritius moved from Experience to Education (Harsh asked). Name and headline sit in a black band in the site's background colour. It has no projects, portfolio link, GitHub link or internship line, because the LinkedIn PDF has none. Previous version kept in `private/cv/cv-with-projects.html`. Harsh then asked for the name and headline side by side in a black band, and for Imperial College to move from Experience to Education as the National Certificate of Education (Harsh confirmed), and for a city and country on the entries. The band has a faint contour map, drawn by `private/cv/topo.py`. Published the same day.
+- **2026-12-29: Break-test fixes (Harsh asked), no change to the normal look. Published the same day.**
+  - The build now stops with a list of mistakes (missing pictures or CV, repeated slugs, bad links, empty fields, dead links in the finished pages), so the live site stays as it was. The placeholder CV is gone.
+  - Each script starts on its own from `main.js`. If one fails, the rest run; if the portrait's fails, the plain-text portrait shows. The Index menu is a link to `#menu` that works without JavaScript.
+  - The top bar, Lab rows, fact lists and contact rows use container queries, so they adapt to enlarged text as well as small screens. The hero name wraps if a visitor spaces letters out, and loses its outline in high-contrast mode.
+  - Enforce HTTPS switched on in the repository's Pages settings (Harsh approved). Still open: faint label contrast; printing; Safari, Firefox and real phones untested.
 
 ## Open questions
 - Q14 Prototype review feedback — asked 2026-12-10.

@@ -6,6 +6,9 @@ and    site/templates/*.html
 Writes site/index.html, site/404.html, site/work/<slug>/index.html,
        site/sitemap.xml and demo placeholder images in site/assets/img/demo/.
 
+Stops with a list of what to fix if a picture, the CV, a link or a project's
+details are missing or wrong, so a broken site is never published.
+
 Standard library only. Run from anywhere:
     python3 tools/build_site.py
 """
@@ -15,6 +18,8 @@ import html
 import json
 import re
 import shutil
+import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -97,27 +102,111 @@ def favicon_svg():
 """
 
 
-def placeholder_pdf(text):
-    """Minimal one-page PDF, used as the CV placeholder."""
-    stream = f"BT /F1 20 Tf 72 720 Td ({text}) Tj ET".encode("latin-1")
-    objects = [
-        b"<< /Type /Catalog /Pages 2 0 R >>",
-        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
-        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    ]
-    out = bytearray(b"%PDF-1.4\n")
-    offsets = []
-    for i, body in enumerate(objects, 1):
-        offsets.append(len(out))
-        out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
-    xref = len(out)
-    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
-    for off in offsets:
-        out += f"{off:010d} 00000 n \n".encode()
-    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
-    return bytes(out)
+class BuildError(Exception):
+    """Something in the content is wrong; nothing should be published."""
+
+
+# What every project needs, and what it also needs once it has its own page.
+FIELDS = ("slug", "title", "type", "year", "status", "summary", "stack")
+PAGE_FIELDS = ("problem", "role", "decisions", "broke", "next")
+
+
+def check_content(profile, projects):
+    """Find mistakes before anything is written, and report them all at once."""
+    errors = []
+
+    def need_file(path, what, kinds):
+        """The file must exist (with the same capitals, as GitHub's server cares) and really be that kind of file."""
+        target = SITE / path
+        if not target.is_file() or target.name not in {f.name for f in target.parent.iterdir()}:
+            errors.append(f"{what}: site/{path} is missing")
+        elif not any(sign in target.read_bytes()[:16] for sign in kinds):
+            errors.append(f"{what}: site/{path} is empty or not the right kind of file")
+
+    def need_url(url, what):
+        parts = urlparse(url)
+        if parts.scheme != "https" or "." not in parts.netloc or " " in url:
+            errors.append(f"{what}: {url!r} is not a full https:// address")
+
+    need_file(profile["contact"]["cv"], "CV", (b"%PDF",))
+    need_file("assets/img/link-preview.png", "Link preview picture", (b"PNG",))
+    for key in ("linkedin", "github"):
+        need_url(profile["contact"][key], f"Contact {key}")
+    need_url(profile["site_url"], "Site address")
+
+    seen = set()
+    for i, p in enumerate(projects, 1):
+        name = p.get("slug") or p.get("title") or f"project {i}"
+        for key in FIELDS + (PAGE_FIELDS if has_page(p) else ()):
+            if not p.get(key):
+                errors.append(f"{name}: '{key}' is missing or empty")
+        slug = p.get("slug", "")
+        if slug and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+            errors.append(f"{name}: slug can only use a-z, 0-9 and single hyphens")
+        if slug in seen:
+            errors.append(f"{name}: two projects use this slug, so one page would replace the other")
+        seen.add(slug)
+        if p.get("status") and p["status"] not in STATUSES:
+            errors.append(f"{name}: unknown status {p['status']!r}")
+        for key in ("image", "preview_image"):
+            if p.get(key):
+                need_file(p[key], f"{name} {key}", (b"WEBP", b"PNG", b"\xff\xd8", b"<svg"))
+        if p.get("image") and not p.get("image_alt"):
+            errors.append(f"{name}: the picture needs an 'image_alt' description")
+        for key in ("code", "demo"):
+            if p.get("links", {}).get(key):
+                need_url(p["links"][key], f"{name} {key} link")
+
+    if errors:
+        raise BuildError("\n".join(errors))
+
+
+class Links(HTMLParser):
+    """Collects a page's ids and every address it points to."""
+
+    def __init__(self):
+        super().__init__()
+        self.ids, self.targets = set(), set()
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if not value:
+                continue
+            if key == "id":
+                self.ids.add(value)
+            elif key in ("href", "src", "data-preview-img"):
+                self.targets.add(value)
+            elif key in ("srcset", "data-preview-set"):
+                self.targets.update(part.split()[0] for part in value.split(","))
+
+
+def check_pages(site_path):
+    """Check that everything the finished pages link to on this site exists."""
+    pages = {}
+    for path in [SITE / "index.html", SITE / "404.html", *(SITE / "work").glob("*/index.html")]:
+        pages[path.resolve()] = parser = Links()
+        parser.feed(read(path))
+    errors = []
+    for path, parser in pages.items():
+        for target in sorted(parser.targets):
+            parts = urlparse(target)
+            if parts.scheme or parts.netloc:
+                if not target.startswith(("https://", "mailto:")):
+                    errors.append(f"{path.relative_to(SITE.resolve())}: odd link {target!r}")
+                continue
+            if parts.path.startswith(site_path):
+                file = SITE / parts.path[len(site_path):]
+            else:
+                file = path.parent / parts.path if parts.path else path
+            file = file.resolve()
+            if file.is_dir():
+                file = file / "index.html"
+            if not file.is_file():
+                errors.append(f"{path.relative_to(SITE.resolve())}: {target!r} doesn't exist")
+            elif parts.fragment and file in pages and parts.fragment not in pages[file].ids:
+                errors.append(f"{path.relative_to(SITE.resolve())}: no section for {target!r}")
+    if errors:
+        raise BuildError("\n".join(errors))
 
 
 def cursor_attrs(p):
@@ -218,9 +307,7 @@ def build():
     site_url = profile["site_url"].rstrip("/") + "/"
     site_path = urlparse(site_url).path or "/"
 
-    for p in projects:
-        if p["status"] not in STATUSES:
-            raise ValueError(f"{p['slug']}: unknown status {p['status']!r}")
+    check_content(profile, projects)
 
     # Assets that the build owns
     demo_dir = SITE / "assets" / "img" / "demo"
@@ -240,10 +327,6 @@ def build():
                 p["preview_image"] = f"assets/img/demo/{p['slug']}-preview.svg"
         p.setdefault("preview_image", p["image"])
     (SITE / "assets" / "img" / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
-    cv_path = SITE / profile["contact"]["cv"]
-    if not cv_path.exists():
-        cv_path.parent.mkdir(parents=True, exist_ok=True)
-        cv_path.write_bytes(placeholder_pdf("Harsh Bachun - CV placeholder"))
 
     featured = [p for p in projects if p.get("featured")]
     lab = [p for p in projects if not p.get("featured")]
@@ -405,8 +488,13 @@ def build():
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n", encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
+    check_pages(site_path)
     print(f"Built {1 + len(with_pages)} pages + 404 ({len(featured)} featured, {len(lab)} lab).")
 
 
 if __name__ == "__main__":
-    build()
+    try:
+        build()
+    except BuildError as error:
+        # A failed build stops the publish workflow, so the live site stays as it was.
+        sys.exit(f"Build stopped. Fix these first:\n{error}")

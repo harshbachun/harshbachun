@@ -31,6 +31,7 @@
 
 .section__head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
   margin-bottom: var(--s-8);
 }
@@ -45,7 +46,7 @@
 }
 
 .section__title {
-  font-size: var(--fs-h2);
+  font-size: min(var(--fs-h2), 13.5vw); /* the cap only bites with enlarged text */
   font-weight: 750;
   font-stretch: var(--wide);
   line-height: 0.95;
