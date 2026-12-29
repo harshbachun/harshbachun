@@ -14,6 +14,7 @@ Standard library only. Run from anywhere:
 """
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -29,7 +30,8 @@ TEMPLATES = SITE / "templates"
 CONTENT = SITE / "content"
 
 STATUSES = {"SHIPPED", "PROTOTYPE", "IN PROGRESS", "EXPERIMENT", "ARCHIVED"}
-SECTIONS = [("00", "About", "about"), ("01", "Work", "work"), ("02", "Lab", "lab"), ("03", "Contact", "contact")]
+SECTIONS = [("00", "About", "about"), ("01", "Experience", "experience"), ("02", "Work", "work"),
+            ("03", "Lab", "lab"), ("04", "Contact", "contact")]
 
 
 def esc(value):
@@ -133,6 +135,12 @@ def check_content(profile, projects):
     for key in ("linkedin", "github"):
         need_url(profile["contact"][key], f"Contact {key}")
     need_url(profile["site_url"], "Site address")
+
+    for group in ("roles", "education"):
+        for i, entry in enumerate(profile["experience"][group], 1):
+            for key in ("when", "title", "where"):
+                if not entry.get(key):
+                    errors.append(f"Experience {group} {i}: '{key}' is missing or empty")
 
     seen = set()
     for i, p in enumerate(projects, 1):
@@ -275,10 +283,36 @@ def nav_markup(root, current=None):
     return "\n            ".join(nav), "\n          ".join(menu)
 
 
+def version(files):
+    """A short code for the files' contents, the same on Windows and on GitHub's servers."""
+    digest = hashlib.sha256()
+    for file in files:
+        data = file.read_bytes()
+        digest.update(data if b"\0" in data else data.replace(b"\r\n", b"\n"))
+    return digest.hexdigest()[:8]
+
+
+def add_versions(markup):
+    """Put ?v=<code> on every file a page uses. A changed file gets a new address, so
+    browsers that saved the old copy fetch the new one. Scripts share one code,
+    which main.js passes on to the rest."""
+    codes = {}
+
+    def sub(match):
+        path = match.group(0)
+        file = SITE / path
+        if path not in codes:
+            scripts = file.parent.glob("*.js") if file.suffix == ".js" else [file]
+            codes[path] = version(sorted(scripts)) if file.is_file() else ""
+        return f"{path}?v={codes[path]}" if codes[path] else path
+
+    return re.sub(r"assets/[\w./-]+\.(?:js|woff2|webp|png|jpg|svg|pdf)\b", sub, markup)
+
+
 def page(base, profile, *, root, title, description, canonical, kind, main,
          bar_docked, bar_section, bar_page="", current=None, robots="", head_extra="", tab_title=None):
     nav_items, menu_items = nav_markup(root, current)
-    return fill(base, {
+    return add_versions(fill(base, {
         "page_title": esc(title),
         "tab_title": esc(tab_title or title),
         "page_description": esc(description),
@@ -296,8 +330,8 @@ def page(base, profile, *, root, title, description, canonical, kind, main,
         "menu_items": menu_items,
         "tz_label": esc(profile["telemetry"]["tz_label"]),
         "main": main,
-        "year": dt.date.today().year,
-    })
+        "year": max(2027, dt.date.today().year),  # 2027: this version is released after New Year
+    }))
 
 
 def build():
@@ -379,6 +413,47 @@ def build():
         return f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
     about_readout = "\n".join(readout_row(r) for r in about["readout"])
 
+    def org_groups(entries, logos):
+        """Roles grouped by organisation: a menu, and one block of content each."""
+        groups = {}
+        for e in entries:
+            groups.setdefault(e["where"], []).append(e)
+        tabs, panels = [], []
+        for i, (org, roles) in enumerate(groups.items(), 1):
+            first = i == 1
+            tabs.append(f"""              <button class="org__tab" type="button" role="tab" id="org-tab-{i}" aria-controls="org-{i}" aria-selected="{'true' if first else 'false'}" tabindex="{0 if first else -1}">{esc(org)}</button>""")
+            items = "\n".join(f"""                  <li class="org__role">
+                    <p class="record__when label">{esc(e["when"])}</p>
+                    <h4 class="org__title">{esc(e["title"])}</h4>""" + (f"""
+                    <p class="record__note">{esc(e["note"])}</p>""" if e.get("note") else "") + (f"""
+                    <p class="record__result"><span class="status status--shipped label">{esc(e["result"])}</span></p>""" if e.get("result") else "") + """
+                  </li>""" for e in roles)
+            logo = f'\n                <div class="org__logo"><img src="{esc(logos[org])}" alt="" width="128" height="128" loading="lazy" decoding="async" /></div>' if org in logos else ""
+            panels.append(f"""              <div class="org__panel{' is-active' if first else ''}" role="tabpanel" id="org-{i}" aria-labelledby="org-tab-{i}" tabindex="0">
+                <h3 class="org__name">{esc(org)}</h3>{logo}
+                <ol class="org__roles">
+{items}
+                </ol>
+              </div>""")
+        return "\n".join(['          <div class="org" data-orgs>',
+            '            <div class="org__split">',
+            '            <div class="org__menu" role="tablist" aria-orientation="vertical" aria-label="Organisations">',
+            '              <span class="org__highlight" aria-hidden="true"></span>', *tabs, "            </div>",
+            '            <div class="org__panels">', *panels, "            </div>", "            </div>", "          </div>"])
+
+    def record_rows(entries):
+        rows = []
+        for e in entries:
+            note = f'<p class="record__note">{esc(e["note"])}</p>' if e.get("note") else ""
+            result = f'<p class="record__result"><span class="status status--shipped label">{esc(e["result"])}</span></p>' if e.get("result") else ""
+            details = f'\n              <div class="record__details">{note}{result}</div>' if note or result else ""
+            rows.append(f"""            <li class="record__row">
+              <span class="record__when label">{esc(e["when"])}</span>
+              <h4 class="record__title">{esc(e["title"])}</h4>
+              <span class="record__where">{esc(e["where"])}</span>{details}
+            </li>""")
+        return "\n".join(rows)
+
     contact = profile["contact"]
     tel = profile["telemetry"]
 
@@ -395,6 +470,8 @@ def build():
         "lab_items": "\n".join(lab_items),
         "lab_first_image": lab[0]["preview_image"] if lab else "",
         "lab_first_srcset": srcset(lab[0]["preview_image"], SIZES_LAB) if lab else "",
+        "experience_orgs": org_groups(profile["experience"]["roles"], profile["experience"].get("logos", {})),
+        "experience_education": record_rows(profile["experience"]["education"]),
         "portrait_size": portrait_size("portrait-desktop.txt"),
         "lab_first_num": lab[0]["num"] if lab else "",
         "lab_first_cursor": (cursor_attrs(lab[0]) + (" data-picture" if lab[0]["has_picture"] else "")) if lab else "",
@@ -414,7 +491,7 @@ def build():
         f'<meta name="hb:timezone" content="{esc(tel["timezone"])}" />'
     )
     index_html = page(
-        base, profile, root="", title=profile["title"], tab_title=profile["short_name"], description=profile["description"],
+        base, profile, root="", title=profile["title"], description=profile["description"],
         canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 /// About",
         head_extra=telemetry_meta,
     )
@@ -464,7 +541,7 @@ def build():
         })
         out = work_dir / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        section = "01 /// Work" if p.get("featured") else "02 /// Lab"
+        section = "02 /// Work" if p.get("featured") else "03 /// Lab"
         out.write_text(page(
             base, profile, root=root, title=f"{p['title']} - Harsh Bachun", tab_title=f"{p['title']} - {profile['short_name']}", description=p["summary"],
             canonical=f"{site_url}work/{p['slug']}/", kind="project", main=main, bar_docked="true",
@@ -485,7 +562,7 @@ def build():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
         + "</urlset>\n", encoding="utf-8")
-    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n", encoding="utf-8")
+    # No robots.txt: crawlers only read it at the domain's root, which this site doesn't own.
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
     check_pages(site_path)

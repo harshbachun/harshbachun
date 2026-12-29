@@ -24,6 +24,29 @@
       ["Off-screen", "DJing · motorsport · gaming"]
     ]
   },
+  "experience": {
+    "logos": {
+      "University of Mauritius": "assets/img/orgs/university-of-mauritius.svg",
+      "Sookdeo Bissoondoyal State College": "assets/img/orgs/sookdeo-bissoondoyal-state-college.svg",
+      "JA Mascareignes": "assets/img/orgs/ja-mascareignes.svg"
+    },
+    "roles": [
+      {"when": "2026", "title": "DJ, \"Welcome to the Jungle\"", "where": "University of Mauritius",
+       "note": "Played the student DJ showcase for new students."},
+      {"when": "2025", "title": "Media Crew Director", "where": "Sookdeo Bissoondoyal State College",
+       "note": "Led a team of 21 student photographers, videographers and editors."},
+      {"when": "2024", "title": "Company of the Year, Team AquaGlow", "where": "JA Mascareignes",
+       "note": "Co-developed a solar-powered water purification bottle.",
+       "result": "2nd place, African regional finals"},
+      {"when": "2024 - 2025", "title": "Prefect", "where": "Sookdeo Bissoondoyal State College",
+       "note": "Managed student coordination during major school events."}
+    ],
+    "education": [
+      {"when": "2026 - now", "title": "BSc (Hons) Software Engineering", "where": "University of Mauritius"},
+      {"when": "2024 - 2025", "title": "Cambridge A Level (HSC)", "where": "Sookdeo Bissoondoyal State College"},
+      {"when": "2021 - 2023", "title": "Cambridge O Level (SC)", "where": "Sookdeo Bissoondoyal State College"}
+    ]
+  },
   "contact": {
     "invite": "Building something, hiring for an internship, or just curious? Say hello.",
     "email": "harshbachun@gmail.com",

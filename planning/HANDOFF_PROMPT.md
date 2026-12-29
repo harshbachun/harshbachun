@@ -29,7 +29,7 @@ You're continuing work on my personal developer portfolio as my Senior Product D
 - `site/content/profile.json` and `site/content/projects.json` are the **only** content sources. `featured: true` puts a project in Work, otherwise Lab. The statuses are SHIPPED, PROTOTYPE, IN PROGRESS, EXPERIMENT and ARCHIVED. Optional per-project fields are `cursor_color` and `cursor_ink` (light or dark), plus `image` and `image_alt`.
   - The profile has `short_name` ("Harsh B."), used for tab titles. `og:title` keeps the full name.
   - In the About readout, a third item `"flag-mu"` on a row adds the Mauritius flag.
-- `site/templates/{base,home,project,404}.html` are filled in by `tools/build_site.py` (stdlib Python). The build generates the HTML pages, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, the favicon and the placeholder visuals: `<slug>.svg`, plus `<slug>-preview.svg` for Lab rows. It stops with a list of mistakes instead of building a broken site. **Never hand-edit the generated HTML.**
+- `site/templates/{base,home,project,404}.html` are filled in by `tools/build_site.py` (stdlib Python). The build generates the HTML pages, `404.html`, `sitemap.xml`, `.nojekyll`, the favicon and the placeholder visuals: `<slug>.svg`, plus `<slug>-preview.svg` for Lab rows. It stops with a list of mistakes instead of building a broken site. **Never hand-edit the generated HTML.**
 - CSS: `site/assets/css/{tokens,base,layout,components}.css`.
 - JS (ES modules, no dependencies, all loaded from `main.js`):
   - `portrait.js`: particle-gather load, plus the particle repel using Bencho's physics.

@@ -6,7 +6,7 @@
 
 // The swap animation is optional: until it loads, or if it can't, labels just change.
 let createSwapText = null;
-import("./swap-text.js").then((m) => { createSwapText = m.createSwapText; }, () => {});
+import("./swap-text.js" + new URL(import.meta.url).search).then((m) => { createSwapText = m.createSwapText; }, () => {});
 
 // "01 /// Work" with its slashes in their own span, so CSS can fade them
 // (tools/build_site.py writes the same markup).

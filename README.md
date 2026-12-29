@@ -30,7 +30,7 @@ The other HTML files in `site/` are generated, so edit the templates instead.
 | [PhoneBox](https://github.com/ersinkoc/phonebox), which Deskmate is based on | Ersin Koç | [MIT](https://github.com/ersinkoc/phonebox/blob/main/LICENSE) |
 | Raised button style of the badges in my profile README | [Voxybuns on Uiverse](https://uiverse.io/Voxybuns/lucky-fireant-71) | Shared on Uiverse |
 
-Product names, logos and app screens shown in the project pictures belong to their owners.
+Product names, logos and app screens shown in the project pictures belong to their owners. The logos of the University of Mauritius, Sookdeo Bissoondoyal State College and JA Mascareignes belong to those organisations; they only show where I studied and took part.
 
 ## Licensing
 

@@ -20,7 +20,8 @@
     <link rel="preload" href="{{root}}assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>{{styles}}</style>
     <link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml" />
-    <script>/* Hide reveal targets and the plain portrait from first paint; if their scripts haven't taken over in 3s, show both. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("reveal-ready"))c.remove("reveal-pending");if(!c.contains("portrait-ready"))c.add("portrait-failed")},3000);</script>
+    <link rel="apple-touch-icon" href="{{root}}assets/img/apple-touch-icon.png" />
+    <script>/* Hide reveal targets, the plain portrait and all but one organisation from first paint; if their scripts haven't taken over in 3s, show them. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("reveal-ready"))c.remove("reveal-pending");if(!c.contains("portrait-ready"))c.add("portrait-failed");if(!c.contains("orgs-ready"))c.add("orgs-failed")},3000);</script>
     {{head_extra}}
   </head>
   <body data-page="{{page_kind}}">
