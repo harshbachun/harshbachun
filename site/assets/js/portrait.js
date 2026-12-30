@@ -113,19 +113,30 @@ export async function initPortrait(figure) {
   const atlas = document.createElement("canvas");
   let glyphW = 0;
   let glyphH = 0;
+  // Characters at rest are painted once onto this layer and copied to the
+  // screen together. Only the awake ones are moved and drawn every frame.
+  const layer = document.createElement("canvas");
+  const layerPen = layer.getContext("2d");
+  let awake = [];
 
-  const mouse = { x: -1e4, y: -1e4, active: false };
+  let laidOut = "";
+  const mouse = { x: -1e4, y: -1e4, active: false, moved: 0 };
   let running = false;
   let booted = false;
-  let shaken = false; // a press during the opening
 
+  // Returns false when nothing changed (phones fire resize as the address bar
+  // slides away), so the portrait isn't rebuilt in the middle of a scroll.
   function layout() {
     const display = figure.parentElement;
     const maxW = display.clientWidth;
     const maxH = window.innerHeight * (narrow.matches ? 0.5 : 0.6);
     ctx.font = '10px "JetBrains Mono", monospace';
     const advPer10 = ctx.measureText("M").width / 10;
-    fs = Math.min(maxW / (art.cols * advPer10), maxH / (art.rows * LINE_HEIGHT), 12);
+    const size = Math.min(maxW / (art.cols * advPer10), maxH / (art.rows * LINE_HEIGHT), 12);
+    const key = `${size} ${maxW} ${window.devicePixelRatio}`;
+    if (key === laidOut) return false;
+    laidOut = key;
+    fs = size;
     adv = advPer10 * fs;
     lh = fs * LINE_HEIGHT;
     width = Math.ceil(art.cols * adv);
@@ -133,6 +144,10 @@ export async function initPortrait(figure) {
     dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
+    layer.width = canvas.width;
+    layer.height = canvas.height;
+    layerPen.setTransform(dpr, 0, 0, dpr, 0, 0);
+    awake = [];
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -159,7 +174,7 @@ export async function initPortrait(figure) {
     particles = art.cells.map((c) => {
       const hx = c.col * adv + adv / 2;
       const hy = c.row * lh + lh / 2;
-      return { hx, hy, x: hx, y: hy, vx: 0, vy: 0, row: c.row, col: c.col, level: c.level };
+      return { hx, hy, x: hx, y: hy, vx: 0, vy: 0, resting: false, row: c.row, col: c.col, level: c.level };
     });
 
     // Optical centring. The art's bounding box is centred, but its weight
@@ -192,6 +207,7 @@ export async function initPortrait(figure) {
     const room = Math.max(0, (maxW - width) / 2);
     const shift = mass ? Math.max(-room, Math.min(room, width / 2 - sum / mass)) : 0;
     canvas.style.translate = `${shift.toFixed(1)}px 0`;
+    return true;
   }
 
   function drawGlyph(glyph, x, y, alpha, tone = 0, pen = ctx) {
@@ -201,60 +217,115 @@ export async function initPortrait(figure) {
     pen.drawImage(atlas, glyph * glyphW, tone * glyphH, glyphW, glyphH, x - w / 2, y - h / 2, w, h);
   }
 
-  function clear() {
-    ctx.save();
+  // Put a character to sleep on the layer, or lift it off again. Lifting can
+  // nick a neighbour's edge by a fraction of a pixel, so the layer is painted
+  // afresh once the last awake character is home.
+  let nicked = false;
+  function rest(p) {
+    p.x = p.hx;
+    p.y = p.hy;
+    p.vx = p.vy = 0;
+    p.resting = true;
+    drawGlyph(p.level, p.hx, p.hy, 1, 0, layerPen);
+  }
+  function wake(p) {
+    p.resting = false;
+    nicked = true;
+    layerPen.clearRect(p.hx - adv / 2, p.hy - lh / 2, adv, lh);
+    awake.push(p);
+  }
+
+  // Start a frame: everything at rest, in one copy.
+  function drawLayer() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.restore();
+    ctx.globalAlpha = 1;
+    ctx.drawImage(layer, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function drawStill() {
-    clear();
-    for (const p of particles) {
-      p.x = p.hx;
-      p.y = p.hy;
-      p.vx = p.vy = 0;
-      drawGlyph(p.level, p.hx, p.hy, 1);
-    }
-    ctx.globalAlpha = 1;
+    layerPen.clearRect(0, 0, width, height);
+    awake = [];
+    for (const p of particles) rest(p);
+    drawLayer();
   }
 
-  // The pointer's push on one character.
+  // The pointer's push on one character: adds to its speed.
   function push(p, dt) {
-    if (!mouse.active) return;
     const R = Math.max(56, fs * PHYSICS.reach);
     const dx = p.x - mouse.x;
     const dy = p.y - mouse.y;
-    const dd = Math.hypot(dx, dy);
-    if (dd >= R || dd <= 0.01) return;
-    const f = Math.pow(1 - dd / R, 2) * (PHYSICS.force / 100) * 11;
-    p.vx += (dx / dd) * f * dt;
-    p.vy += (dy / dd) * f * dt;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= R * R || d2 <= 1e-4) return;
+    const dd = Math.sqrt(d2);
+    const k = ((1 - dd / R) ** 2 * (PHYSICS.force / 100) * 11 * dt) / dd;
+    p.vx += dx * k;
+    p.vy += dy * k;
   }
 
-  // ── Particle repel: one frame. Re-queues itself until everything settles.
+  // Wake the characters the pointer moves, then move and draw the awake ones.
+  // Returns true while anything is still moving.
+  function moveAwake(dt, damp) {
+    if (mouse.active) {
+      for (const p of particles) {
+        if (!p.resting) continue;
+        push(p, dt);
+        if (!p.vx && !p.vy) continue;
+        // Too weak to leave home (see the snap below): let it sleep.
+        const moves = Math.abs(p.vx) * damp >= 0.02 || Math.abs(p.vy) * damp >= 0.02;
+        p.vx = p.vy = 0;
+        if (moves) wake(p);
+      }
+    }
+    // Under a pointer that has been still for a second, a character or two can
+    // creep on for a long time, too slowly to see: that counts as calm, and
+    // after two seconds everything does. Without a pointer, only home is calm.
+    const still = mouse.active ? performance.now() - mouse.moved : 0;
+    const creep = still > 2000 ? Infinity : still > 1000 ? 0.1 : 0.02;
+    let moving = false;
+    let kept = 0;
+    for (const p of awake) {
+      if (mouse.active) push(p, dt);
+      p.vx = (p.vx + (p.hx - p.x) * PHYSICS.pull * dt) * damp;
+      p.vy = (p.vy + (p.hy - p.y) * PHYSICS.pull * dt) * damp;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      const slow = Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02;
+      if (slow && Math.abs(p.hx - p.x) < 0.05 && Math.abs(p.hy - p.y) < 0.05) {
+        rest(p);
+        continue;
+      }
+      if (!mouse.active || Math.abs(p.vx) >= creep || Math.abs(p.vy) >= creep) moving = true;
+      awake[kept++] = p;
+    }
+    awake.length = kept;
+    if (!kept && nicked) {
+      nicked = false;
+      layerPen.clearRect(0, 0, width, height);
+      for (const p of particles) if (p.resting) drawGlyph(p.level, p.hx, p.hy, 1, 0, layerPen);
+    }
+    return moving;
+  }
+
+  function drawAwake() {
+    for (const p of awake) drawGlyph(p.level, p.x, p.y, 1);
+  }
+
+  // ── Particle repel: one frame. Re-queues itself until everything is calm,
+  // also under a pointer that stays put; the next pointer event restarts it.
   let prevT = 0;
+  let calm = 0;
   function frame(now) {
     // dt in sixtieths of a second, clamped so a stalled tab doesn't fling
     // everything on its first frame back.
     const dt = prevT ? Math.min(2.5, Math.max(0, (now - prevT) / 16.67)) : 1;
     prevT = now;
-    const damp = Math.pow(PHYSICS.damp, dt);
-    let busy = mouse.active;
-    clear();
-    for (const p of particles) {
-      push(p, dt);
-      p.vx = (p.vx + (p.hx - p.x) * PHYSICS.pull * dt) * damp;
-      p.vy = (p.vy + (p.hy - p.y) * PHYSICS.pull * dt) * damp;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      if (Math.abs(p.hx - p.x) < 0.05 && Math.abs(p.hy - p.y) < 0.05 && Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02) {
-        p.x = p.hx; p.y = p.hy; p.vx = 0; p.vy = 0;
-      } else busy = true;
-      drawGlyph(p.level, p.x, p.y, 1);
-    }
-    ctx.globalAlpha = 1;
-    if (busy) requestAnimationFrame(frame);
+    calm = moveAwake(dt, Math.pow(PHYSICS.damp, dt)) ? 0 : calm + 1;
+    drawLayer();
+    drawAwake();
+    // A few calm frames in a row, so one slow turning point doesn't stop it.
+    if (calm < 6) requestAnimationFrame(frame);
     else running = false;
   }
 
@@ -265,6 +336,7 @@ export async function initPortrait(figure) {
       const dy = p.y - y;
       const dd = Math.hypot(dx, dy);
       if (dd > PHYSICS.waveR || dd < 0.01) continue;
+      if (p.resting) wake(p);
       const f = (1 - dd / PHYSICS.waveR) * PHYSICS.waveForce * S;
       p.vx += (dx / dd) * f;
       p.vy += (dy / dd) * f;
@@ -308,14 +380,7 @@ export async function initPortrait(figure) {
         place++;
       }
     }
-    // Settled characters are drawn once onto this layer, then copied together.
-    // While the pointer is over the portrait they all move freely instead.
-    const layer = document.createElement("canvas");
-    layer.width = canvas.width;
-    layer.height = canvas.height;
-    const layerPen = layer.getContext("2d");
-    layerPen.setTransform(dpr, 0, 0, dpr, 0, 0);
-    let moving = particles;
+    const falling = [...particles].sort((a, b) => a.release - b.release);
     let elapsed = 0;
     let prev = 0;
     const step = (now) => {
@@ -327,55 +392,48 @@ export async function initPortrait(figure) {
       elapsed += seconds;
       prev = now;
       const time = OPENING(elapsed / OPENING_SECONDS) * end;
-      if ((mouse.active || shaken) && moving.length < particles.length) {
-        moving = particles;
-        layerPen.clearRect(0, 0, width, height);
-      }
-      shaken = false;
-      const still = [];
-      clear();
-      ctx.globalAlpha = 1;
-      ctx.drawImage(layer, 0, 0, layer.width / dpr, layer.height / dpr);
-      for (const p of moving) {
-        if (time < p.release) continue;
-        const left = 1 - FALL((time - p.release) / (p.lands - p.release));
-        const y = p.hy - left * (p.hy + lh);
+      moveAwake(dt, damp);
+      let kept = 0;
+      let i = 0;
+      for (; i < falling.length; i++) {
+        const p = falling[i];
+        if (time < p.release) break; // sorted: the rest come later
+        p.pathY = p.hy - (1 - FALL((time - p.release) / (p.lands - p.release))) * (p.hy + lh);
         p.x = p.hx + p.ox;
-        p.y = y + p.oy;
-        push(p, dt);
+        p.y = p.pathY + p.oy;
+        if (mouse.active) push(p, dt);
         if (p.vx || p.vy || p.ox || p.oy) {
           p.vx = (p.vx - p.ox * PHYSICS.pull * dt) * damp;
           p.vy = (p.vy - p.oy * PHYSICS.pull * dt) * damp;
           p.ox += p.vx * dt;
           p.oy += p.vy * dt;
-          if (Math.abs(p.ox) < 0.05 && Math.abs(p.oy) < 0.05 && Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02) {
-            p.ox = p.oy = p.vx = p.vy = 0;
-          }
           p.x = p.hx + p.ox;
-          p.y = y + p.oy;
+          p.y = p.pathY + p.oy;
         }
+        if (time < p.lands + SETTLE_SECONDS) falling[kept++] = p;
+        else if (Math.abs(p.ox) < 0.05 && Math.abs(p.oy) < 0.05 && Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02) rest(p);
+        else awake.push(p); // landed but still pushed aside: the repel loop's now
+      }
+      const inAir = kept;
+      if (kept < i) {
+        falling.copyWithin(kept, i);
+        falling.length -= i - kept;
+      }
+      drawLayer();
+      drawAwake();
+      for (let n = 0; n < inAir; n++) {
+        const p = falling[n];
         if (time < p.lands) {
           drawGlyph(p.level, p.x, p.y, p.glow, p.tone);
           continue;
         }
-        const settled = Math.min(1, (time - p.lands) / SETTLE_SECONDS);
+        const settled = (time - p.lands) / SETTLE_SECONDS;
         drawGlyph(p.level, p.x, p.y, settled);
-        if (settled < 1) drawGlyph(p.level, p.x, p.y, (1 - settled) * p.glow, p.tone);
-        else if (!mouse.active && !p.ox && !p.oy && !p.vx && !p.vy) still.push(p);
+        drawGlyph(p.level, p.x, p.y, (1 - settled) * p.glow, p.tone);
       }
-      if (still.length) {
-        for (const p of still) drawGlyph(p.level, p.hx, p.hy, 1, 0, layerPen);
-        const done = new Set(still);
-        moving = moving.filter((p) => !done.has(p));
-      }
-      ctx.globalAlpha = 1;
       if (elapsed < OPENING_SECONDS) {
         requestAnimationFrame(step);
       } else {
-        for (const p of particles) {
-          p.x = p.hx + p.ox;
-          p.y = p.hy + p.oy;
-        }
         booted = true;
         start();
       }
@@ -384,6 +442,7 @@ export async function initPortrait(figure) {
   }
 
   function start() {
+    calm = 0;
     if (running || !booted) return;
     running = true;
     prevT = 0;
@@ -400,8 +459,10 @@ export async function initPortrait(figure) {
     return x >= 0 && y >= 0 && x <= r.width && y <= r.height ? { x, y } : null;
   };
   const release = () => {
+    if (!mouse.active) return;
     mouse.active = false;
     mouse.x = mouse.y = -1e4;
+    start(); // it may be asleep: send everything home
   };
 
   // Press: the shockwave. Mouse and pen only, never under reduced motion,
@@ -412,7 +473,6 @@ export async function initPortrait(figure) {
     const p = local(e);
     if (!p) return;
     shockwave(p.x, p.y);
-    shaken = true;
     start();
   });
 
@@ -429,6 +489,7 @@ export async function initPortrait(figure) {
     mouse.x = p.x;
     mouse.y = p.y;
     mouse.active = true;
+    mouse.moved = performance.now();
     start();
   }, { passive: true });
 
@@ -438,7 +499,7 @@ export async function initPortrait(figure) {
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      layout();
+      if (!layout()) return;
       booted = true; // resizing mid-load skips to the finished portrait
       drawStill();
     }, 150);
