@@ -418,6 +418,12 @@ def build():
         return f'              <div class="spec__row"><dt class="label">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
     about_readout = "\n".join(readout_row(r) for r in about["readout"])
 
+    def points(note):
+        """A role's description: one paragraph, or a list of points."""
+        if isinstance(note, str):
+            return f'<p class="record__note">{esc(note)}</p>'
+        return '<ul class="record__note org__points">' + "".join(f"<li>{esc(t)}</li>" for t in note) + "</ul>"
+
     def org_groups(entries, logos):
         """Roles grouped by organisation: a menu, and one block of content each."""
         groups = {}
@@ -430,7 +436,7 @@ def build():
             items = "\n".join(f"""                  <li class="org__role">
                     <p class="record__when label">{esc(e["when"])}</p>
                     <h4 class="org__title">{esc(e["title"])}</h4>""" + (f"""
-                    <p class="record__note">{esc(e["note"])}</p>""" if e.get("note") else "") + (f"""
+                    {points(e["note"])}""" if e.get("note") else "") + (f"""
                     <p class="record__result"><span class="status status--shipped label">{esc(e["result"])}</span></p>""" if e.get("result") else "") + """
                   </li>""" for e in roles)
             logo = f'\n                <div class="org__logo"><img src="{esc(logos[org])}" alt="" width="128" height="128" loading="lazy" decoding="async" /></div>' if org in logos else ""

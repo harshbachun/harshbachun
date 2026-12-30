@@ -922,6 +922,21 @@ height: 100%;
 object-fit: contain;
 }
 .org__role + .org__role { margin-top: var(--s-6); }
+.org__points li {
+position: relative;
+padding-left: 1.15em;
+}
+.org__points li + li { margin-top: var(--s-2); }
+.org__points li::before {
+content: "";
+position: absolute;
+left: 0;
+top: calc(0.5lh - 0.2em);
+width: 0.4em;
+height: 0.4em;
+border: 1.5px solid var(--signal-text);
+border-radius: 50%;
+}
 .org__title {
 margin-block: var(--s-1) var(--s-2);
 font-size: var(--fs-h3);
@@ -1645,7 +1660,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                   <li class="org__role">
                     <p class="record__when label">2026</p>
                     <h4 class="org__title">DJ, &quot;Welcome to the Jungle&quot;</h4>
-                    <p class="record__note">Played the student DJ showcase for new students.</p>
+                    <ul class="record__note org__points"><li>Performed at the &quot;Welcome to the Jungle&quot; student DJ showcase at the University of Mauritius.</li><li>Collaborated with a lineup of talented DJs to create an engaging atmosphere for new students.</li><li>Developed skills in live performance, audience engagement and music selection.</li></ul>
                   </li>
                 </ol>
               </div>
@@ -1656,12 +1671,12 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                   <li class="org__role">
                     <p class="record__when label">2025</p>
                     <h4 class="org__title">Media Crew Director</h4>
-                    <p class="record__note">Led a team of 21 student photographers, videographers and editors.</p>
+                    <ul class="record__note org__points"><li>Coordinated official media coverage of school events with a team of 21 student photographers, videographers and editors.</li><li>Guided the creative process and ensured timely delivery of high-quality media content.</li><li>Managed event shoots and contributed to a vibrant and modern school identity.</li></ul>
                   </li>
                   <li class="org__role">
                     <p class="record__when label">2024 - 2025</p>
                     <h4 class="org__title">Prefect</h4>
-                    <p class="record__note">Managed student coordination during major school events.</p>
+                    <ul class="record__note org__points"><li>Led by example in conduct, academic commitment and professionalism.</li><li>Managed student coordination during major school events and official functions.</li><li>Strengthened communication between the administration and the student body.</li></ul>
                   </li>
                 </ol>
               </div>
@@ -1671,8 +1686,8 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <ol class="org__roles">
                   <li class="org__role">
                     <p class="record__when label">2024</p>
-                    <h4 class="org__title">Company of the Year, Team AquaGlow</h4>
-                    <p class="record__note">Co-developed a solar-powered water purification bottle.</p>
+                    <h4 class="org__title">Co-founder, Team AquaGlow</h4>
+                    <ul class="record__note org__points"><li>Co-developed a solar-powered water purification bottle for the Company of the Year (COY) 2024 programme, integrating UV technology and carbon filtration.</li><li>Contributed to product design, branding and marketing strategies, including presentations and a commercial video.</li><li>Represented Mauritius at the African regional finals, achieving 2nd place among highly competitive teams.</li><li>Helped manage team dynamics, fostering collaboration and keeping the team aligned with project goals under tight deadlines.</li></ul>
                     <p class="record__result"><span class="status status--shipped label">2nd place, African regional finals</span></p>
                   </li>
                 </ol>

@@ -33,14 +33,31 @@
     },
     "roles": [
       {"when": "2026", "title": "DJ, \"Welcome to the Jungle\"", "where": "University of Mauritius",
-       "note": "Played the student DJ showcase for new students."},
+       "note": [
+          "Performed at the \"Welcome to the Jungle\" student DJ showcase at the University of Mauritius.",
+          "Collaborated with a lineup of talented DJs to create an engaging atmosphere for new students.",
+          "Developed skills in live performance, audience engagement and music selection."
+        ]},
       {"when": "2025", "title": "Media Crew Director", "where": "Sookdeo Bissoondoyal State College",
-       "note": "Led a team of 21 student photographers, videographers and editors."},
-      {"when": "2024", "title": "Company of the Year, Team AquaGlow", "where": "JA Mascareignes",
-       "note": "Co-developed a solar-powered water purification bottle.",
+       "note": [
+          "Coordinated official media coverage of school events with a team of 21 student photographers, videographers and editors.",
+          "Guided the creative process and ensured timely delivery of high-quality media content.",
+          "Managed event shoots and contributed to a vibrant and modern school identity."
+        ]},
+      {"when": "2024", "title": "Co-founder, Team AquaGlow", "where": "JA Mascareignes",
+       "note": [
+          "Co-developed a solar-powered water purification bottle for the Company of the Year (COY) 2024 programme, integrating UV technology and carbon filtration.",
+          "Contributed to product design, branding and marketing strategies, including presentations and a commercial video.",
+          "Represented Mauritius at the African regional finals, achieving 2nd place among highly competitive teams.",
+          "Helped manage team dynamics, fostering collaboration and keeping the team aligned with project goals under tight deadlines."
+        ],
        "result": "2nd place, African regional finals"},
       {"when": "2024 - 2025", "title": "Prefect", "where": "Sookdeo Bissoondoyal State College",
-       "note": "Managed student coordination during major school events."}
+       "note": [
+          "Led by example in conduct, academic commitment and professionalism.",
+          "Managed student coordination during major school events and official functions.",
+          "Strengthened communication between the administration and the student body."
+        ]}
     ],
     "education": [
       {"when": "2026 - now", "title": "BSc (Hons) Software Engineering", "where": "University of Mauritius"},

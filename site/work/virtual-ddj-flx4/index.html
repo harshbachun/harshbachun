@@ -922,6 +922,21 @@ height: 100%;
 object-fit: contain;
 }
 .org__role + .org__role { margin-top: var(--s-6); }
+.org__points li {
+position: relative;
+padding-left: 1.15em;
+}
+.org__points li + li { margin-top: var(--s-2); }
+.org__points li::before {
+content: "";
+position: absolute;
+left: 0;
+top: calc(0.5lh - 0.2em);
+width: 0.4em;
+height: 0.4em;
+border: 1.5px solid var(--signal-text);
+border-radius: 50%;
+}
 .org__title {
 margin-block: var(--s-1) var(--s-2);
 font-size: var(--fs-h3);
