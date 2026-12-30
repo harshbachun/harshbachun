@@ -95,7 +95,7 @@
   font-family: var(--font-mono);
   font-size: clamp(2.5px, 0.44vw, 6.5px);
   line-height: 1.1;
-  color: var(--text-dim);
+  color: #7196b2;
   white-space: pre;
   overflow: hidden;
 }
