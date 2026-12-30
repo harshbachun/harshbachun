@@ -404,7 +404,12 @@ def build():
               </li>""")
 
     about = profile["about"]
-    about_paragraphs = "\n".join(f"              <p>{esc(t)}</p>" for t in about["paragraphs"])
+    # In the About text, **words** become bold and ***words*** bold and blue.
+    def emphasis(text):
+        text = re.sub(r"\*{3}(.+?)\*{3}", r'<strong class="about__accent">\1</strong>', esc(text))
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+
+    about_paragraphs = "\n".join(f"              <p>{emphasis(t)}</p>" for t in about["paragraphs"])
     def readout_row(row):
         k, v, *extra = row
         if extra and extra[0] == "flag-mu":

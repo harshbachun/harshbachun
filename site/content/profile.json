@@ -3,8 +3,8 @@
   "site_url": "https://harshbachun.github.io/harshbachun/",
   "short_name": "Harsh B.",
   "title": "Harsh Bachun - Software engineering student",
-  "description": "Harsh Bachun is a software engineering student at the University of Mauritius who repurposes old electronics and builds custom software and apps.",
-  "intro": "Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps.",
+  "description": "Harsh Bachun is a software engineering student at the University of Mauritius building custom software and learning Python, HTML, CSS and SQL.",
+  "intro": "Software engineering student in Mauritius. I spend too many late nights designing custom software, usually leaving some poor device doing a job it never applied for.",
   "portrait_label": "ASCII-art self-portrait of Harsh at his DJ decks, drawn in text characters.",
   "telemetry": {
     "timezone": "Indian/Mauritius",
@@ -13,15 +13,16 @@
   },
   "about": {
     "paragraphs": [
-      "I'm a software engineering student who likes giving devices a second life. A TV box, an Android tablet and the screen in a friend's car have all become something they weren't sold as.",
-      "Most of my projects start with something I want to use myself, and I learn the fundamentals as I build. Away from the screen I DJ, follow motorsport and play more games than I should."
+      "I'm studying **Software Engineering** at the ***University of Mauritius***, mostly because I like building things and solving real-life problems instead of waiting for someone else to do it.",
+      "Most of my projects start because I want something that doesn't quite exist, or because I'm too stubborn to use the normal version. I'm still learning, so things break, I fix them, and I pretend that was the plan.",
+      "Away from assignments, I'm DJing, watching motorsport or playing more games than I should."
     ],
     "readout": [
       ["Based in", "Mauritius", "flag-mu"],
       ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
       ["Learning", "Python · HTML · CSS · SQL"],
-      ["Drawn to", "Old electronics · custom apps · car interfaces"],
-      ["Off-screen", "DJing · motorsport · gaming"]
+      ["Weak spot", "Old gadgets · car screens · one more feature"],
+      ["Also found", "DJing · watching motorsport · gaming"]
     ]
   },
   "experience": {

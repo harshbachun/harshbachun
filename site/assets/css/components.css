@@ -929,6 +929,10 @@ html:not(.menu-ready) .menu:target {
   color: var(--text-dim);
 }
 
+.about__accent {
+  color: var(--signal-text);
+}
+
 .spec {
   container-type: inline-size;
   border-top: 1px solid var(--line);
