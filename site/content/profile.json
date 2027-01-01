@@ -20,7 +20,6 @@
       ["Based in", "Mauritius", "flag-mu"],
       ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
       ["Learning", "Python · HTML · CSS · SQL"],
-      ["Weak spot", "Old gadgets · car screens · one more feature"],
       ["Also found", "DJing · watching motorsport · gaming"]
     ]
   },
@@ -33,29 +32,32 @@
     "roles": [
       {"when": "Aug 2026", "title": "DJ, \"Welcome to the Jungle\"", "where": "University of Mauritius",
        "note": [
-          "Performed live at the University of Mauritius student DJ showcase for new students.",
-          "Worked with the other DJs on the lineup to create an engaging atmosphere for the audience.",
-          "Strengthened my live performance, music selection and audience engagement skills."
+          "Chosen to perform live at the University of Mauritius student DJ showcase, welcoming new students to a full Paul Octave Wiehe Auditorium.",
+          "Planned and prepared my own set, from the music selection to the live performance.",
+          "Worked with the other DJs on the lineup to create an engaging atmosphere for the audience."
         ]},
-      {"when": "Mar - Oct 2025", "title": "Media Crew Director", "where": "Sookdeo Bissoondoyal State College",
+      {"when": "Mar - Oct 2025", "title": "Founder and Media Crew Director", "where": "Sookdeo Bissoondoyal State College",
        "note": [
-          "Directed a team of 21 student photographers, videographers and editors covering the college's official events.",
-          "Managed event shoots and guided the creative process behind the team's work.",
-          "Delivered high-quality media on schedule, contributing to a vibrant and modern school identity."
+          "Founded the college's media crew and directed a team of 21 student photographers, videographers and editors.",
+          "Planned the coverage of more than 10 college events, including sports events, ceremonies, cultural events, talks and competitions.",
+          "Trained members in camera work, event coverage, social media posting and teamwork.",
+          "Introduced an approval step, reviewing final versions before they were posted on the college's Instagram and Facebook pages.",
+          "Helped grow the college's social media following from around 800 to more than 1,300, with the crew's work recognised and praised by the rector and staff."
         ]},
-      {"when": "Mar - Dec 2024", "title": "Co-founder, Team AquaGlow", "where": "JA Mascareignes",
+      {"when": "Mar - Dec 2024", "title": "Co-founder and Product Manager, Team AquaGlow", "where": "JA Mascareignes",
        "note": [
-          "Co-founded Team AquaGlow for the Company of the Year (COY) 2024 programme, gaining experience in business planning, sales and marketing.",
-          "Co-developed a solar-powered water purification bottle that combines UV technology with carbon filtration.",
-          "Contributed to product design, branding and marketing, including presentations and a commercial video, while helping the team stay aligned under tight deadlines.",
-          "Represented Mauritius against highly competitive teams at the African regional finals."
+          "Co-founded Team AquaGlow for the Company of the Year (COY) 2024 programme and served as its product manager, leading product planning, testing and the build.",
+          "Designed a solar-powered water purification bottle that combines UV technology with carbon filtration, and built a working prototype with the team.",
+          "Contributed to the branding and the commercial video as the team took its first pre-orders.",
+          "Won the national finals, then represented Mauritius against more than 10 teams at the African regional finals, hosted in Mauritius for the first time."
         ],
        "result": "2nd place, African regional finals"},
       {"when": "2024 - 2025", "title": "Prefect", "where": "Sookdeo Bissoondoyal State College",
        "note": [
-          "Coordinated students during major school events and official functions.",
-          "Strengthened communication between the administration and the student body.",
-          "Set an example in conduct, academic commitment and professionalism."
+          "Elected by fellow students, setting an example in conduct, academic commitment and professionalism.",
+          "Represented students' concerns to the administration, strengthening communication between the two.",
+          "Supported and guided younger students.",
+          "Assisted students and guests during major school events and official functions."
         ]}
     ],
     "education": [
