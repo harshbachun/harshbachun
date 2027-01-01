@@ -224,11 +224,49 @@ max-width: 38rem;
 color: var(--text-dim);
 }
 .site-footer {
-padding-block: var(--s-6);
+padding-block: var(--s-8) var(--s-6);
+overflow: clip;
 color: var(--text-faint);
 }
-.site-footer .wrap {
-text-align: center;
+.site-footer__stage {
+display: grid;
+place-items: center;
+}
+.site-footer__stage > * {
+grid-area: 1 / 1;
+}
+.site-footer__year {
+color: rgb(181 204 238 / 0.25);
+font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+font-weight: 800;
+font-stretch: var(--wide);
+font-variant-numeric: tabular-nums;
+letter-spacing: -0.04em;
+line-height: 1;
+user-select: none;
+}
+.js .site-footer__year {
+opacity: 0;
+animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+animation-delay: 0s;
+}
+@keyframes footer-year {
+to { opacity: 1; }
+}
+.site-footer__name {
+position: relative;
+color: var(--text);
+font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+@media print, (forced-colors: active) {
+.site-footer__year {
+display: none;
+}
+.site-footer__name::after {
+content: " " attr(data-year);
+}
 }
 @media (min-width: 64rem) {
 .section__head {
@@ -335,6 +373,8 @@ var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 }
 .js .portrait__canvas {
 display: block;
+-webkit-user-select: none;
+user-select: none;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
@@ -1611,7 +1651,6 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
         <p class="hero__intro">Software engineering student in Mauritius. I spend too many late nights designing custom software, usually leaving some poor device doing a job it never applied for.</p>
         <dl class="telemetry label" aria-label="Live status">
           <div class="telemetry__item"><dt>MRU</dt><dd data-telemetry="time">UTC+4</dd></div>
-          <div class="telemetry__item"><dt>Learning</dt><dd>SQL</dd></div>
         </dl>
       </section>
 
@@ -1658,9 +1697,9 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <div class="org__logo"><img src="assets/img/orgs/university-of-mauritius.svg?v=edffb2ff" alt="" width="128" height="128" loading="lazy" decoding="async" /></div>
                 <ol class="org__roles">
                   <li class="org__role">
-                    <p class="record__when label">2026</p>
+                    <p class="record__when label">Aug 2026</p>
                     <h4 class="org__title">DJ, &quot;Welcome to the Jungle&quot;</h4>
-                    <ul class="record__note org__points"><li>Performed at the &quot;Welcome to the Jungle&quot; student DJ showcase at the University of Mauritius.</li><li>Collaborated with a lineup of talented DJs to create an engaging atmosphere for new students.</li><li>Developed skills in live performance, audience engagement and music selection.</li></ul>
+                    <ul class="record__note org__points"><li>Performed live at the University of Mauritius student DJ showcase for new students.</li><li>Worked with the other DJs on the lineup to create an engaging atmosphere for the audience.</li><li>Strengthened my live performance, music selection and audience engagement skills.</li></ul>
                   </li>
                 </ol>
               </div>
@@ -1669,14 +1708,14 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <div class="org__logo"><img src="assets/img/orgs/sookdeo-bissoondoyal-state-college.svg?v=35d73086" alt="" width="128" height="128" loading="lazy" decoding="async" /></div>
                 <ol class="org__roles">
                   <li class="org__role">
-                    <p class="record__when label">2025</p>
+                    <p class="record__when label">Mar - Oct 2025</p>
                     <h4 class="org__title">Media Crew Director</h4>
-                    <ul class="record__note org__points"><li>Coordinated official media coverage of school events with a team of 21 student photographers, videographers and editors.</li><li>Guided the creative process and ensured timely delivery of high-quality media content.</li><li>Managed event shoots and contributed to a vibrant and modern school identity.</li></ul>
+                    <ul class="record__note org__points"><li>Directed a team of 21 student photographers, videographers and editors covering the college&#x27;s official events.</li><li>Managed event shoots and guided the creative process behind the team&#x27;s work.</li><li>Delivered high-quality media on schedule, contributing to a vibrant and modern school identity.</li></ul>
                   </li>
                   <li class="org__role">
                     <p class="record__when label">2024 - 2025</p>
                     <h4 class="org__title">Prefect</h4>
-                    <ul class="record__note org__points"><li>Led by example in conduct, academic commitment and professionalism.</li><li>Managed student coordination during major school events and official functions.</li><li>Strengthened communication between the administration and the student body.</li></ul>
+                    <ul class="record__note org__points"><li>Coordinated students during major school events and official functions.</li><li>Strengthened communication between the administration and the student body.</li><li>Set an example in conduct, academic commitment and professionalism.</li></ul>
                   </li>
                 </ol>
               </div>
@@ -1685,9 +1724,9 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <div class="org__logo"><img src="assets/img/orgs/ja-mascareignes.svg?v=8d68fc05" alt="" width="128" height="128" loading="lazy" decoding="async" /></div>
                 <ol class="org__roles">
                   <li class="org__role">
-                    <p class="record__when label">2024</p>
+                    <p class="record__when label">Mar - Dec 2024</p>
                     <h4 class="org__title">Co-founder, Team AquaGlow</h4>
-                    <ul class="record__note org__points"><li>Co-developed a solar-powered water purification bottle for the Company of the Year (COY) 2024 programme, integrating UV technology and carbon filtration.</li><li>Contributed to product design, branding and marketing strategies, including presentations and a commercial video.</li><li>Represented Mauritius at the African regional finals, achieving 2nd place among highly competitive teams.</li><li>Helped manage team dynamics, fostering collaboration and keeping the team aligned with project goals under tight deadlines.</li></ul>
+                    <ul class="record__note org__points"><li>Co-founded Team AquaGlow for the Company of the Year (COY) 2024 programme, gaining experience in business planning, sales and marketing.</li><li>Co-developed a solar-powered water purification bottle that combines UV technology with carbon filtration.</li><li>Contributed to product design, branding and marketing, including presentations and a commercial video, while helping the team stay aligned under tight deadlines.</li><li>Represented Mauritius against highly competitive teams at the African regional finals.</li></ul>
                     <p class="record__result"><span class="status status--shipped label">2nd place, African regional finals</span></p>
                   </li>
                 </ol>
@@ -1792,7 +1831,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
           <header class="section__head">
             <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> Lab</p>
             <h2 class="section__title" id="lab-title">Lab</h2>
-            <p class="section__lede">Experiments, study projects and smaller builds. Finished or not, they're all part of the record.</p>
+            <p class="section__lede">Experiments, study projects and smaller builds. Finished or not, they&#x27;re all part of the record.</p>
           </header>
           <div class="lab">
             <ol class="lab__list" data-lab-list>
@@ -1846,7 +1885,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
         <div class="wrap">
           <header class="section__head">
             <p class="section__index label">04 <span class="slashes" aria-hidden="true">///</span> Contact</p>
-            <h2 class="section__title" id="contact-title">Let's talk</h2>
+            <h2 class="section__title" id="contact-title">Let&#x27;s talk</h2>
           </header>
           <p class="channel__invite">Building something, hiring for an internship, or just curious? Say hello.</p>
           <dl class="channel__list">
@@ -1885,11 +1924,13 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© 2027 Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© 2027 Harsh Bachun</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="2026">2027</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="2027">© Harsh Bachun</span>
       </div>
     </footer>
 
-    <script type="module" src="assets/js/main.js?v=75623a90"></script>
+    <script type="module" src="assets/js/main.js?v=95a08984"></script>
   </body>
 </html>

@@ -15,6 +15,9 @@ start("./telemetry.js", (m) => m.initTelemetry());
 start("./reveal.js", (m) => m.initReveal(), () => root.classList.remove("reveal-pending", "reveal-ready"));
 start("./dev-cursor.js", (m) => m.initDevCursor("Harsh B"));
 
+const footerYear = document.querySelector("[data-year-from]");
+if (footerYear) start("./footer-year.js", (m) => m.initFooterYear(footerYear), () => footerYear.classList.add("is-ready"));
+
 const orgs = document.querySelector("[data-orgs]");
 if (orgs) start("./orgs.js", (m) => m.initOrgs(orgs), () => root.classList.add("orgs-failed"));
 

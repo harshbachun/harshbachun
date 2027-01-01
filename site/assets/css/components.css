@@ -118,6 +118,8 @@
 }
 .js .portrait__canvas {
   display: block;
+  -webkit-user-select: none; /* holding a finger on it shouldn't select text */
+  user-select: none;
   width: calc(var(--cols) * 0.6 * var(--portrait-fs));
   height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }

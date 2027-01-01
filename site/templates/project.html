@@ -1,6 +1,6 @@
       <article>
         <header class="project-head wrap">
-          <a class="project-head__back label" href="{{root}}#work">← All work</a>
+          <a class="project-head__back label" href="{{root}}#work">{{t_all_work}}</a>
           <div class="readout__meta label">
             <span>{{num}}</span>
             <span class="status status--{{status_class}}">{{status}}</span>
@@ -19,23 +19,23 @@
           <div class="project-body">
             <div class="log">
               <section class="log__block" aria-labelledby="problem">
-                <h2 class="label" id="problem">Problem</h2>
+                <h2 class="label" id="problem">{{t_problem}}</h2>
                 <p>{{problem}}</p>
               </section>
               <section class="log__block" aria-labelledby="role">
-                <h2 class="label" id="role">Role</h2>
+                <h2 class="label" id="role">{{t_role}}</h2>
                 <p>{{role}}</p>
               </section>
               <section class="log__block" aria-labelledby="decisions">
-                <h2 class="label" id="decisions">Key decisions</h2>
+                <h2 class="label" id="decisions">{{t_decisions}}</h2>
                 <ul>{{decisions}}</ul>
               </section>
               <section class="log__block" aria-labelledby="broke">
-                <h2 class="label" id="broke">What broke</h2>
+                <h2 class="label" id="broke">{{t_broke}}</h2>
                 <ul>{{broke}}</ul>
               </section>
               <section class="log__block" aria-labelledby="next">
-                <h2 class="label" id="next">What's next</h2>
+                <h2 class="label" id="next">{{t_next}}</h2>
                 <ul>{{next}}</ul>
               </section>
             </div>
@@ -46,7 +46,7 @@
           </div>
 
           <a class="project-next" href="{{root}}work/{{next_slug}}/">
-            <span class="label">Next project →</span>
+            <span class="label">{{t_next_project}}</span>
             <span class="project-next__title">{{next_title}}</span>
           </a>
         </div>

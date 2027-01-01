@@ -224,11 +224,49 @@ max-width: 38rem;
 color: var(--text-dim);
 }
 .site-footer {
-padding-block: var(--s-6);
+padding-block: var(--s-8) var(--s-6);
+overflow: clip;
 color: var(--text-faint);
 }
-.site-footer .wrap {
-text-align: center;
+.site-footer__stage {
+display: grid;
+place-items: center;
+}
+.site-footer__stage > * {
+grid-area: 1 / 1;
+}
+.site-footer__year {
+color: rgb(181 204 238 / 0.25);
+font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+font-weight: 800;
+font-stretch: var(--wide);
+font-variant-numeric: tabular-nums;
+letter-spacing: -0.04em;
+line-height: 1;
+user-select: none;
+}
+.js .site-footer__year {
+opacity: 0;
+animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+animation-delay: 0s;
+}
+@keyframes footer-year {
+to { opacity: 1; }
+}
+.site-footer__name {
+position: relative;
+color: var(--text);
+font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+@media print, (forced-colors: active) {
+.site-footer__year {
+display: none;
+}
+.site-footer__name::after {
+content: " " attr(data-year);
+}
 }
 @media (min-width: 64rem) {
 .section__head {
@@ -335,6 +373,8 @@ var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 }
 .js .portrait__canvas {
 display: block;
+-webkit-user-select: none;
+user-select: none;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
@@ -1564,7 +1604,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <ul><li><strong>The head unit wasn&#x27;t what it claimed.</strong> Its About screen said Android 12, but diagnosis showed Android 8.1, which can&#x27;t run the equaliser I&#x27;d built. I added a second version that works with the few sound bands the unit has.</li><li><strong>The first version was too heavy.</strong> It was a web page inside an app, so I rebuilt it as a native one. In an emulator, it starts in 1.1 seconds instead of 2.3 and uses about 55 MB on the home screen instead of 280 MB.</li><li><strong>The car found what the tablet didn&#x27;t.</strong> In the first car test of the native app, the D-pad did nothing, song names were missing and the equaliser made the music quieter. All three have fixes that work in the emulator, but they haven&#x27;t been tried in the car yet.</li></ul>
               </section>
               <section class="log__block" aria-labelledby="next">
-                <h2 class="label" id="next">What's next</h2>
+                <h2 class="label" id="next">What&#x27;s next</h2>
                 <ul><li>Take the latest build back to the car to check those fixes and try the built-in radio for the first time.</li><li>After that, the car this one grew out of: a launcher for a 2012 Nissan March used for driving lessons, with an intercom between the instructor&#x27;s phone and the car&#x27;s screen, and a record of each learner&#x27;s progress. It runs on a tablet and hasn&#x27;t been on the car&#x27;s screen yet.</li></ul>
               </section>
             </div>
@@ -1588,11 +1628,13 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© 2027 Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© 2027 Harsh Bachun</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="2026">2027</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="2027">© Harsh Bachun</span>
       </div>
     </footer>
 
-    <script type="module" src="../../assets/js/main.js?v=75623a90"></script>
+    <script type="module" src="../../assets/js/main.js?v=95a08984"></script>
   </body>
 </html>

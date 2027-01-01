@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Site texts</title>
+<link rel="icon" href="/assets/img/favicon.svg" />
+<link rel="stylesheet" href="/assets/css/tokens.css" />
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(20rem, 26rem) minmax(0, 1fr);
+  background: var(--bg); color: var(--text); font: 0.9375rem/1.5 var(--font-sans); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 1px; }
+.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 1rem; font-weight: 700; }
+.state { flex: 1; min-width: 8rem; padding-left: 0.5rem; color: var(--text-dim); font-size: 0.8125rem; }
+.btn { min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--surface); cursor: pointer; white-space: nowrap; }
+.btn:hover:not(:disabled) { border-color: var(--text-faint); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn--main { background: var(--signal); border-color: var(--signal); color: #fff; font-weight: 600; }
+.btn--main:hover:not(:disabled) { background: #1f78ff; border-color: #1f78ff; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 0.5rem; overflow: hidden; }
+.seg button { min-height: 2.125rem; padding: 0 0.75rem; border: 0; background: none; color: var(--text-dim); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--line); color: var(--text); }
+.seg button:focus-visible { outline-offset: -2px; }
+.edit { min-height: 0; overflow-y: auto; border-right: 1px solid var(--line); padding: 0.75rem 1rem 4rem; scrollbar-color: var(--line-strong) transparent; }
+.find { width: 100%; margin-bottom: 0.5rem; }
+input, textarea, select { width: 100%; padding: 0.5rem 0.625rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--surface); }
+textarea { field-sizing: content; min-height: 2.5rem; resize: none; display: block; }
+::placeholder { color: var(--text-faint); }
+.error { margin: 0 0 0.75rem; padding: 0.625rem 0.75rem; border: 1px solid #ff6b5e; border-radius: 0.5rem; white-space: pre-line; }
+details { border-bottom: 1px solid var(--line); }
+summary { padding: 0.75rem 0; cursor: pointer; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 0.4rem; height: 0.4rem; margin: 0 0.25rem; border: solid var(--text-faint); border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+details[open] > summary::before { rotate: 45deg; }
+.body { padding: 0 0 1rem; display: grid; gap: 0.875rem; }
+.body details { border: 1px solid var(--line); border-radius: 0.5rem; padding: 0 0.75rem; }
+.body summary { padding: 0.5rem 0; }
+.has-change > summary::after, .is-changed > .name::after { content: ""; display: inline-block; width: 0.4rem; height: 0.4rem; margin-left: 0.4rem; border-radius: 50%; background: var(--signal-text); vertical-align: middle; }
+.field { display: grid; gap: 0.25rem; }
+.name { color: var(--text-dim); font-size: 0.8125rem; }
+.hint, .empty { margin: 0; color: var(--text-faint); font-size: 0.8125rem; }
+.list { display: grid; gap: 0.5rem; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem; }
+.item .pair { display: grid; gap: 0.25rem; }
+.tools { display: flex; flex-direction: column; }
+.tools button { width: 1.75rem; height: 1.5rem; padding: 0; border: 0; border-radius: 0.25rem; background: none; color: var(--text-faint); cursor: pointer; line-height: 1; }
+.tools button:hover:not(:disabled) { color: var(--text); background: var(--line); }
+.tools button:disabled { opacity: 0.3; cursor: default; }
+.add { justify-self: start; min-height: 2rem; font-size: 0.8125rem; }
+.view { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #050506; }
+.view iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--bg); }
+.pane { display: none; }
+@media (max-width: 52rem) {
+  body { grid-template-columns: minmax(0, 1fr); }
+  .edit { border-right: 0; }
+  .pane { display: inline-flex; }
+  body[data-pane="edit"] .view, body[data-pane="view"] .edit { visibility: hidden; position: absolute; width: 100%; pointer-events: none; }
+  body[data-pane="view"] .view { grid-row: 2; }
+}
+</style>
+</head>
+<body data-pane="edit">
+<header class="top">
+  <h1>Site texts</h1>
+  <p class="state" id="state" role="status" style="margin:0">Loading</p>
+  <div class="seg pane" id="pane"><button type="button" data-v="edit" aria-pressed="true">Edit</button><button type="button" data-v="view" aria-pressed="false">Preview</button></div>
+  <div class="seg" id="size"><button type="button" data-v="1280" aria-pressed="true">Computer</button><button type="button" data-v="390" aria-pressed="false">Phone</button></div>
+  <button class="btn" type="button" id="undo" disabled>Undo last save</button>
+  <button class="btn btn--main" type="button" id="apply" disabled>Apply changes</button>
+</header>
+<main class="edit">
+  <p class="error" id="error" role="alert" hidden></p>
+  <input class="find" id="find" type="search" placeholder="Find any words on the site" aria-label="Find any words on the site" />
+  <div id="groups"></div>
+  <p class="empty" id="empty" hidden>No text matches that.</p>
+</main>
+<section class="view" id="view"><iframe id="site" title="Site preview" src="/"></iframe></section>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const frame = $("site");
+const DRAFT = "site-texts-draft";
+const STATUSES = ["SHIPPED", "PROTOTYPE", "IN PROGRESS", "EXPERIMENT", "ARCHIVED"];
+const copy = (v) => JSON.parse(JSON.stringify(v));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+let version, doc, saved, fields = [], busy = false;
+
+// ── The content, and back. Organisations are edited once and renamed
+// everywhere, so entries point at a list of names while the panel is open.
+function open(content) {
+  const d = copy(content);
+  const x = d.profile.experience;
+  const entries = [...x.roles, ...x.education];
+  d.orgs = [...new Set([...Object.keys(x.logos), ...entries.map((e) => e.where)])];
+  entries.forEach((e) => { e.where = d.orgs.indexOf(e.where); });
+  x.logos = Object.values(x.logos); // in the order of the first names in orgs
+  return d;
+}
+function close(d) {
+  const { orgs, ...c } = copy(d);
+  const x = c.profile.experience;
+  x.logos = Object.fromEntries(x.logos.map((logo, i) => [orgs[i].trim(), logo]));
+  [...x.roles, ...x.education].forEach((e) => { e.where = orgs[e.where]; });
+  for (const e of [...x.roles, ...x.education]) {
+    if (Array.isArray(e.note)) e.note = filled(e.note);
+    for (const k of ["note", "result"]) if (!e[k]?.length) delete e[k];
+  }
+  c.profile.about.paragraphs = filled(c.profile.about.paragraphs);
+  c.profile.about.readout = c.profile.about.readout.filter((r) => r[0].trim() || r[1].trim());
+  for (const p of c.projects.projects) {
+    for (const k of ["decisions", "broke", "next", "stack", "built_with"]) if (p[k]) p[k] = filled(p[k]);
+    if (!p.version) delete p.version;
+  }
+  return c;
+}
+const filled = (list) => list.filter((t) => t.trim());
+
+// ── What can be edited, grouped the way the site is.
+const L = (key, name) => ({ at: ["labels", key], name });
+const P = (path, name, more) => ({ at: ["profile", ...path.split(".")], name, ...more });
+const BOLD = "**words** makes them bold.";
+
+function groups() {
+  const x = doc.profile.experience;
+  const entry = (group, i) => (path, name, more) => P(`experience.${group}.${i}.${path}`, name, more);
+  const role = (e, i) => {
+    const f = entry("roles", i);
+    return { name: e.title, role: i, fields: [f("title", "Title"), f("when", "Dates"), f("where", "Organisation", { kind: "org" }),
+      f("note", "Points", { kind: "list" }), f("result", "Blue tag (optional)", { optional: true })] };
+  };
+  const study = (e, i) => {
+    const f = entry("education", i);
+    return { name: e.title, fields: [f("title", "Title"), f("when", "Dates"), f("where", "Organisation", { kind: "org" })] };
+  };
+  const project = (p, i) => {
+    const f = (path, name, more) => ({ at: ["projects", "projects", i, ...path.split(".")], name, ...more });
+    const page = p.featured || p.problem;
+    return { name: p.title, to: page ? `/work/${p.slug}/` : "/#lab", fields: [
+      f("title", "Name"), f("summary", "Summary", { kind: "area" }), f("status", "Status", { kind: "status" }), f("type", "Type"),
+      f("year", "Year", { kind: "number" }), f("version", "Version (optional)", { optional: true }),
+      f("stack", p.featured ? "Technologies, on the home page" : "Technologies", { kind: "commas" }),
+      ...(p.built_with ? [f("built_with", "Built with, on the project page", { kind: "commas" })] : []),
+      ...(page ? [f("problem", "Problem", { kind: "area" }), f("role", "Role", { kind: "area" }),
+        f("decisions", "Key decisions", { kind: "list", hint: BOLD }), f("broke", "What broke", { kind: "list", hint: BOLD }), f("next", "What's next", { kind: "list", hint: BOLD })] : []),
+      f("links.code", "Code link (optional)", { optional: true }), f("links.code_note", "Shown when there's no code link (optional)", { optional: true }),
+      f("links.demo", "Demo link (optional)", { optional: true }),
+      f("image_alt", "Picture description, for screen readers", { kind: "area" }),
+    ] };
+  };
+  const projects = (featured) => doc.projects.projects.map((p, i) => [p, i]).filter(([p]) => !!p.featured === featured).map(([p, i]) => project(p, i));
+  return [
+    { name: "Hero", to: "/#top", fields: [P("name", "Your name", { hint: "Also in the top bar, footer and page titles." }), P("intro", "Introduction", { kind: "area", hint: "The link preview picture also shows this text. It has to be redrawn separately." }),
+      P("telemetry.tz_label", "Clock label"), P("portrait_label", "Portrait description, for screen readers", { kind: "area" })] },
+    { name: "About", to: "/#about", fields: [L("title_about", "Heading"), P("about.paragraphs", "Paragraphs", { kind: "list", hint: "**words** makes them bold, ***words*** bold and blue." }),
+      P("about.readout", "Facts", { kind: "pairs" })] },
+    { name: "Experience", to: "/#experience", fields: [L("title_experience", "Heading"),
+      ...doc.orgs.map((o, i) => ({ at: ["orgs", i], name: `Organisation ${i + 1}`, org: true, hint: i ? "" : "Renaming one updates every role and school that uses it." }))],
+      subs: [...x.roles.map(role), { name: "Education", fields: [L("education", "Heading")] }, ...x.education.map(study)] },
+    { name: "Work", to: "/#work", fields: [L("title_work", "Heading"), L("open_log", "Project link")], subs: projects(true) },
+    { name: "Lab", to: "/#lab", fields: [L("title_lab", "Heading"), L("lab_lede", "Introduction")], subs: projects(false) },
+    { name: "Contact", to: "/#contact", fields: [L("title_contact", "Heading"), P("contact.invite", "Invitation", { kind: "area" }),
+      L("email", "Email label"), P("contact.email", "Email address"), L("mail_button", "Email button"),
+      L("linkedin", "LinkedIn label"), P("contact.linkedin", "LinkedIn link"), L("linkedin_button", "LinkedIn button"),
+      L("github", "GitHub label"), P("contact.github", "GitHub link"), L("github_button", "GitHub button"),
+      L("cv", "CV label"), L("cv_name", "CV file name shown"), L("cv_button", "CV button")] },
+    { name: "Top bar and menu", to: "/#top", fields: [L("nav_about", "Section 00"), L("nav_experience", "Section 01"), L("nav_work", "Section 02"), L("nav_lab", "Section 03"), L("nav_contact", "Section 04"),
+      L("menu_open", "Menu button, on phones"), L("menu_close", "Close button, on phones"), L("skip_link", "Skip link, for keyboard users")] },
+    { name: "Project page labels", to: `/work/${doc.projects.projects[0].slug}/`, fields: [L("all_work", "Back link"), L("problem", "Problem heading"), L("role", "Role heading"), L("decisions", "Decisions heading"),
+      L("broke", "What broke heading"), L("next", "What's next heading"), L("spec_status", "Status label"), L("spec_type", "Type label"), L("spec_year", "Year label"), L("spec_built_with", "Built with label"),
+      L("spec_code", "Code label"), L("code_link", "Code link"), L("spec_demo", "Demo label"), L("demo_link", "Demo link"), L("next_project", "Next project link")] },
+    { name: "Page not found", to: "/404.html", fields: [L("missing_index", "Small label"), L("missing_title", "Heading"), L("missing_text", "Message"), L("missing_link", "Link"), L("missing_nav", "Top bar and tab name")] },
+    { name: "Search results and browser tab", to: "/#top", fields: [P("title", "Home page title"), P("description", "Search description", { kind: "area" }), P("short_name", "Name after a project's title in the tab")] },
+  ];
+}
+
+// ── Drawing the form.
+const get = (d, at) => at.reduce((v, k) => v?.[k], d);
+function set(d, at, value) {
+  const last = at.at(-1);
+  const holder = at.slice(0, -1).reduce((v, k) => v[k], d);
+  holder[last] = value;
+}
+function el(tag, props = {}, ...children) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...children);
+  return n;
+}
+let ids = 0;
+
+function draw() {
+  const wasOpen = new Set([...document.querySelectorAll("details[open]")].map((d) => d.dataset.key));
+  fields = [];
+  const section = (g, key, to) => {
+    const body = el("div", { className: "body" }, ...g.fields.map(field), ...(g.subs || []).map((s, i) => section(s, `${key}/${i}`, s.to || to)));
+    const d = el("details", {}, el("summary", { textContent: g.name }), body);
+    d.dataset.key = key;
+    d.dataset.to = to;
+    if (g.role !== undefined) d.dataset.role = g.role;
+    d.open = wasOpen.has(key);
+    return d;
+  };
+  $("groups").replaceChildren(...groups().map((g, i) => section(g, String(i), g.to)));
+  search();
+  refresh();
+}
+
+function field(f) {
+  const id = `f${ids++}`;
+  const value = get(doc, f.at);
+  const change = (v) => { set(doc, f.at, v); fail(""); refresh(); };
+  const box = el("div", { className: "field" });
+  const multi = f.kind === "list" || f.kind === "pairs";
+  box.append(el(multi ? "span" : "label", { className: "name", id: `${id}n`, textContent: f.name, ...(multi ? {} : { htmlFor: id }) }));
+  if (f.kind === "list" || f.kind === "pairs") {
+    box.append(list(f, value || [], change));
+  } else if (f.kind === "org" || f.kind === "status") {
+    const s = el("select", { id });
+    const options = f.kind === "org" ? doc.orgs.map((o, i) => [i, o]) : STATUSES.map((v) => [v, v]);
+    s.append(...options.map(([v, t]) => el("option", { value: v, textContent: t })));
+    s.value = value;
+    s.onchange = () => change(f.kind === "org" ? Number(s.value) : s.value);
+    box.append(s);
+  } else {
+    const long = f.kind === "area" || (typeof value === "string" && value.length > 44);
+    const input = el(long ? "textarea" : "input", { id, value: f.kind === "commas" ? value.join(", ") : value ?? "" });
+    if (long) input.rows = 1;
+    if (f.kind === "number") { input.type = "number"; input.min = 2000; input.max = 2100; }
+    input.oninput = () => {
+      // Texts are single lines: a pasted line break becomes a space.
+      const v = input.value.replace(/\s*\n\s*/g, " ");
+      change(f.kind === "commas" ? v.split(",").map((t) => t.trim()) : f.kind === "number" ? Number(v) || "" : v);
+    };
+    // The new name shows in every role's list once you leave the field.
+    if (f.org) input.onchange = () => document.querySelectorAll("#groups select").forEach((s) => {
+      if (s.options.length === doc.orgs.length && s.options[0].value === "0") doc.orgs.forEach((o, i) => { s.options[i].textContent = o; });
+    });
+    box.append(input);
+  }
+  if (f.hint) box.append(el("p", { className: "hint", textContent: f.hint }));
+  fields.push({ f, box });
+  return box;
+}
+
+function list(f, items, change) {
+  const pairs = f.kind === "pairs";
+  const holder = el("div", { className: "list" });
+  const redraw = (focus) => {
+    holder.replaceChildren(...items.map((item, i) => {
+      const area = (value, label, put) => {
+        const t = el("textarea", { value, rows: 1, ariaLabel: label });
+        t.oninput = () => { put(t.value.replace(/\s*\n\s*/g, " ")); change(items); };
+        return t;
+      };
+      const content = pairs
+        ? el("div", { className: "pair" }, area(item[0], `${f.name} ${i + 1}, label`, (v) => { item[0] = v; }), area(item[1], `${f.name} ${i + 1}, text`, (v) => { item[1] = v; }))
+        : area(item, `${f.name} ${i + 1}`, (v) => { items[i] = v; });
+      const tool = (text, label, off, act) => {
+        const b = el("button", { type: "button", textContent: text, title: label, ariaLabel: `${label}: ${f.name} ${i + 1}`, disabled: off });
+        b.onclick = () => { act(); change(items); redraw(); };
+        return b;
+      };
+      return el("div", { className: "item" }, content, el("div", { className: "tools" },
+        tool("↑", "Move up", i === 0, () => items.splice(i - 1, 0, items.splice(i, 1)[0])),
+        tool("↓", "Move down", i === items.length - 1, () => items.splice(i + 1, 0, items.splice(i, 1)[0])),
+        tool("×", "Remove", false, () => items.splice(i, 1))));
+    }), add);
+    if (focus) holder.querySelector(".item:nth-last-child(2) textarea")?.focus();
+  };
+  const add = el("button", { type: "button", className: "btn add", textContent: { Points: "Add a point", Paragraphs: "Add a paragraph", Facts: "Add a fact" }[f.name] || "Add an item" });
+  add.onclick = () => { items.push(pairs ? ["", ""] : ""); change(items); redraw(true); };
+  redraw();
+  return holder;
+}
+
+// ── Unsaved changes: a blue dot on each, a count, and a draft that survives a reload.
+let changes = 0;
+function refresh() {
+  changes = 0;
+  for (const { f, box } of fields) {
+    const changed = !same(get(doc, f.at) ?? "", get(saved, f.at) ?? "");
+    box.classList.toggle("is-changed", changed);
+    if (changed) changes++;
+  }
+  document.querySelectorAll("#groups details").forEach((d) => d.classList.toggle("has-change", !!d.querySelector(".is-changed")));
+  $("apply").disabled = busy || !changes;
+  $("undo").disabled = busy || !canUndo;
+  if (!busy) $("state").textContent = changes ? `${changes} unsaved ${changes === 1 ? "change" : "changes"}` : note || "Everything is saved";
+  if (changes) localStorage.setItem(DRAFT, JSON.stringify({ version, doc }));
+  else localStorage.removeItem(DRAFT);
+}
+
+let note = "", canUndo = false;
+function take(data, keepDraft) {
+  version = data.version;
+  canUndo = data.canUndo;
+  saved = open(data.content);
+  doc = copy(saved);
+  if (keepDraft) {
+    try {
+      const draft = JSON.parse(localStorage.getItem(DRAFT));
+      if (draft?.version === version) doc = draft.doc;
+    } catch { /* no usable draft */ }
+  }
+  draw();
+}
+function fail(text) {
+  $("error").textContent = text;
+  $("error").hidden = !text;
+  if (text) { showPane("edit"); $("error").scrollIntoView({ block: "nearest" }); }
+}
+async function send(path, body, done) {
+  if (busy) return;
+  busy = true;
+  fail("");
+  refresh();
+  $("state").textContent = "Updating the site";
+  try {
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-Text-Editor": "1" }, body: JSON.stringify(body) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    note = done;
+    busy = false;
+    take(data);
+    reload();
+    showPane("view");
+  } catch (e) {
+    busy = false;
+    refresh();
+    fail(e instanceof TypeError ? "Couldn't reach the local server, so nothing was saved. Start the preview again, then try once more." : e.message);
+  }
+}
+$("apply").onclick = () => {
+  const names = doc.orgs.map((o) => o.trim());
+  if (names.some((n) => !n) || new Set(names).size < names.length) return fail("Each organisation needs its own name.");
+  send("/edit/save", { version, content: close(doc) }, "Applied to your local site");
+};
+$("undo").onclick = () => {
+  if (changes && !confirm("This also drops your unsaved changes. Undo the last save?")) return;
+  send("/edit/undo", {}, "Last save undone");
+};
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); if (!$("apply").disabled) $("apply").click(); }
+});
+
+// ── Finding words.
+function search() {
+  const words = $("find").value.trim().toLowerCase();
+  for (const { box } of fields) {
+    const text = [box.querySelector(".name").textContent, ...[...box.querySelectorAll("input, textarea")].map((n) => n.value.replaceAll("*", ""))].join("\n").toLowerCase();
+    box.hidden = !!words && !text.includes(words);
+  }
+  let any = false;
+  document.querySelectorAll("#groups details").forEach((d) => {
+    const hit = !!d.querySelector(".field:not([hidden])");
+    d.hidden = !hit;
+    any ||= hit;
+    if (words) { d.dataset.was ??= d.open ? "1" : ""; d.open = hit; }
+    else if (d.dataset.was !== undefined) { d.open = d.dataset.was === "1"; delete d.dataset.was; }
+  });
+  $("empty").hidden = any;
+}
+$("find").oninput = search;
+
+// ── The preview: follows the section you're in, and keeps its place on a reload.
+let shown = "/#top";
+function goTo(to) {
+  if (!to || to === shown) return;
+  shown = to;
+  const [path, id] = to.split("#");
+  if (frame.contentWindow.location.pathname === path) frame.contentDocument.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  else frame.contentWindow.location.assign(to);
+}
+// Experience shows one organisation at a time: pick the one being edited.
+let role;
+function follow(d) {
+  goTo(d.dataset.to);
+  role = d.dataset.role;
+  showOrg();
+}
+function showOrg(tries = 20) {
+  if (role === undefined) return;
+  const name = saved.orgs[saved.profile.experience.roles[role].where];
+  const tab = [...frame.contentDocument.querySelectorAll(".org__tab")].find((t) => t.textContent === name);
+  if (tab?.getAttribute("aria-selected") !== "false") return;
+  tab.click();
+  // After a reload the menu's script may not be ready yet: try again.
+  if (tries) setTimeout(showOrg, 100, tries - 1);
+}
+$("groups").addEventListener("focusin", (e) => {
+  const d = e.target.closest("details");
+  if (d && (d.open || e.target.tagName !== "SUMMARY")) follow(d);
+});
+$("groups").addEventListener("toggle", (e) => {
+  if (e.target.open && !$("find").value && e.target.contains(document.activeElement)) follow(e.target);
+}, true);
+function reload() {
+  const y = frame.contentWindow.scrollY;
+  frame.addEventListener("load", () => { showOrg(); frame.contentWindow.scrollTo({ top: y, behavior: "instant" }); }, { once: true });
+  frame.contentWindow.location.reload();
+}
+
+let width = 1280;
+function fit() {
+  const { clientWidth: w, clientHeight: h } = $("view");
+  if (!w || !h) return;
+  const scale = Math.min(1, w / width);
+  const height = width === 390 ? Math.min(844, h / scale) : h / scale;
+  const wide = width === 390 ? 390 : Math.max(width, w);
+  Object.assign(frame.style, { width: `${wide}px`, height: `${height}px`, transform: `translate(${Math.max(0, (w - wide * scale) / 2)}px, ${Math.max(0, (h - height * scale) / 2)}px) scale(${scale})` });
+}
+const press = (seg, v) => seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+$("size").onclick = (e) => { const v = e.target.dataset.v; if (v) { width = Number(v); press($("size"), v); fit(); } };
+function showPane(v) { document.body.dataset.pane = v; press($("pane"), v); fit(); }
+$("pane").onclick = (e) => { if (e.target.dataset.v) showPane(e.target.dataset.v); };
+new ResizeObserver(fit).observe($("view"));
+
+fetch("/edit/content").then((r) => r.json()).then((data) => take(data, true)).catch(() => { $("state").textContent = ""; fail("Couldn't load the texts. Start the preview again, then reload this page."); });
+</script>
+</body>
+</html>

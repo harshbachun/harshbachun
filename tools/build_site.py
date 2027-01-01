@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the portfolio's HTML pages from its content files.
 
-Reads  site/content/profile.json and site/content/projects.json
+Reads  site/content/profile.json, projects.json and labels.json (headings,
+       buttons and other fixed words)
 and    site/templates/*.html
 Writes site/index.html, site/404.html, site/work/<slug>/index.html,
        site/sitemap.xml and demo placeholder images in site/assets/img/demo/.
@@ -30,8 +31,7 @@ TEMPLATES = SITE / "templates"
 CONTENT = SITE / "content"
 
 STATUSES = {"SHIPPED", "PROTOTYPE", "IN PROGRESS", "EXPERIMENT", "ARCHIVED"}
-SECTIONS = [("00", "About", "about"), ("01", "Experience", "experience"), ("02", "Work", "work"),
-            ("03", "Lab", "lab"), ("04", "Contact", "contact")]
+SECTIONS = [("00", "about"), ("01", "experience"), ("02", "work"), ("03", "lab"), ("04", "contact")]
 
 
 def esc(value):
@@ -113,7 +113,7 @@ FIELDS = ("slug", "title", "type", "year", "status", "summary", "stack")
 PAGE_FIELDS = ("problem", "role", "decisions", "broke", "next")
 
 
-def check_content(profile, projects):
+def check_content(profile, projects, labels):
     """Find mistakes before anything is written, and report them all at once."""
     errors = []
 
@@ -135,6 +135,13 @@ def check_content(profile, projects):
     for key in ("linkedin", "github"):
         need_url(profile["contact"][key], f"Contact {key}")
     need_url(profile["site_url"], "Site address")
+
+    for key in ("name", "short_name", "title", "description", "intro"):
+        if not profile.get(key):
+            errors.append(f"Profile: '{key}' is empty")
+    for key, text in labels.items():
+        if not text:
+            errors.append(f"Labels: '{key}' is empty")
 
     for group in ("roles", "education"):
         for i, entry in enumerate(profile["experience"][group], 1):
@@ -274,13 +281,19 @@ def section_label(text, page_name=""):
     return label
 
 
-def nav_markup(root, current=None):
+def nav_markup(root, labels, current=None):
     nav, menu = [], []
-    for num, name, anchor in SECTIONS:
+    for num, anchor in SECTIONS:
+        name = esc(labels[f"nav_{anchor}"])
         current_attr = ' aria-current="true"' if current == anchor else ""
         nav.append(f'<li><a href="{root}#{anchor}" data-nav="{anchor}"{current_attr}>{name}</a></li>')
         menu.append(f'<li><a href="{root}#{anchor}" data-menu-link><span class="label">{num}</span>{name}</a></li>')
     return "\n            ".join(nav), "\n          ".join(menu)
+
+
+def label_values(labels):
+    """The fixed words, as {{t_...}} placeholders."""
+    return {f"t_{key}": esc(text) for key, text in labels.items()}
 
 
 def version(files):
@@ -309,10 +322,13 @@ def add_versions(markup):
     return re.sub(r"assets/[\w./-]+\.(?:js|woff2|webp|png|jpg|svg|pdf)\b", sub, markup)
 
 
-def page(base, profile, *, root, title, description, canonical, kind, main,
+def page(base, profile, labels, *, root, title, description, canonical, kind, main,
          bar_docked, bar_section, bar_page="", current=None, robots="", head_extra="", tab_title=None):
-    nav_items, menu_items = nav_markup(root, current)
+    year = max(2027, dt.date.today().year)  # 2027: this version is released after New Year
+    nav_items, menu_items = nav_markup(root, labels, current)
     return add_versions(fill(base, {
+        **label_values(labels),
+        "name": esc(profile["name"]),
         "page_title": esc(title),
         "tab_title": esc(tab_title or title),
         "page_description": esc(description),
@@ -330,18 +346,24 @@ def page(base, profile, *, root, title, description, canonical, kind, main,
         "menu_items": menu_items,
         "tz_label": esc(profile["telemetry"]["tz_label"]),
         "main": main,
-        "year": max(2027, dt.date.today().year),  # 2027: this version is released after New Year
+        "year": year,
+        "last_year": year - 1,  # the footer swaps from this one
     }))
 
 
 def build():
     profile = json.loads(read(CONTENT / "profile.json"))
     projects = json.loads(read(CONTENT / "projects.json"))["projects"]
+    labels = json.loads(read(CONTENT / "labels.json"))
     base = read(TEMPLATES / "base.html")
     site_url = profile["site_url"].rstrip("/") + "/"
     site_path = urlparse(site_url).path or "/"
 
-    check_content(profile, projects)
+    check_content(profile, projects, labels)
+
+    def bar_label(anchor):
+        num = next(n for n, a in SECTIONS if a == anchor)
+        return f'{num} /// {labels["nav_" + anchor]}'
 
     # Assets that the build owns
     demo_dir = SITE / "assets" / "img" / "demo"
@@ -377,8 +399,8 @@ def build():
                 <p class="readout__meta label"><span>{p['num']}</span><span class="status status--{slug_class(p['status'])}">{esc(p['status'])}</span><span>{esc(p['type'])}</span><span>{p['year']}</span></p>
                 <h3 class="readout__title" id="w-{p['slug']}">{esc(p['title'])}</h3>
                 <p class="readout__summary">{esc(p['summary'])}</p>
-                <ul class="readout__stack label" aria-label="Built with">{stack}</ul>
-                <a class="readout__link label" href="work/{p['slug']}/">Open log →<span class="visually-hidden"> for {esc(p['title'])}</span></a>
+                <ul class="readout__stack label" aria-label="{esc(labels['spec_built_with'])}">{stack}</ul>
+                <a class="readout__link label" href="work/{p['slug']}/">{esc(labels['open_log'])}<span class="visually-hidden"> for {esc(p['title'])}</span></a>
               </div>
             </article>""")
 
@@ -472,11 +494,12 @@ def build():
         return esc(read(SITE / "assets" / "art" / name).rstrip("\n"))
 
     home_main = fill(read(TEMPLATES / "home.html"), {
+        **label_values(labels),
+        "name": esc(profile["name"]),
         "portrait_label": esc(profile["portrait_label"]),
         "portrait_desktop": art("portrait-desktop.txt"),
         "intro": esc(profile["intro"]),
         "tz_label": esc(tel["tz_label"]),
-        "learning": esc(tel["learning"]),
         "work_items": "\n".join(work_items),
         "lab_items": "\n".join(lab_items),
         "lab_first_image": lab[0]["preview_image"] if lab else "",
@@ -502,8 +525,8 @@ def build():
         f'<meta name="hb:timezone" content="{esc(tel["timezone"])}" />'
     )
     index_html = page(
-        base, profile, root="", title=profile["title"], description=profile["description"],
-        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section="00 /// About",
+        base, profile, labels, root="", title=profile["title"], description=profile["description"],
+        canonical=site_url, kind="home", main=home_main, bar_docked="true", bar_section=bar_label("about"),
         head_extra=telemetry_meta,
     )
     (SITE / "index.html").write_text(index_html, encoding="utf-8")
@@ -519,15 +542,16 @@ def build():
         root = "../../"
         links = p.get("links", {})
         status_text = esc(p["status"]) + (f' ({esc(p["version"])})' if p.get("version") else "")
-        spec = [("Status", status_text), ("Type", esc(p["type"])), ("Year", p["year"]),
-                ("Built with", " · ".join(esc(s) for s in p.get("built_with", p["stack"])))]
+        spec = [("spec_status", status_text), ("spec_type", esc(p["type"])), ("spec_year", p["year"]),
+                ("spec_built_with", " · ".join(esc(s) for s in p.get("built_with", p["stack"])))]
         if links.get("code"):
-            spec.append(("Code", f'<a href="{esc(links["code"])}" rel="noopener" target="_blank">Repository ↗</a>'))
+            spec.append(("spec_code", f'<a href="{esc(links["code"])}" rel="noopener" target="_blank">{esc(labels["code_link"])}</a>'))
         elif links.get("code_note"):
-            spec.append(("Code", esc(links["code_note"])))
+            spec.append(("spec_code", esc(links["code_note"])))
         if links.get("demo"):
-            spec.append(("Demo", f'<a href="{esc(links["demo"])}" rel="noopener" target="_blank">Live demo ↗</a>'))
+            spec.append(("spec_demo", f'<a href="{esc(links["demo"])}" rel="noopener" target="_blank">{esc(labels["demo_link"])}</a>'))
         main = fill(project_tpl, {
+            **label_values(labels),
             "root": root,
             "num": p["num"],
             "status": esc(p["status"]),
@@ -545,25 +569,25 @@ def build():
             "broke": "".join(f"<li>{rich(x)}</li>" for x in p["broke"]),
             "next": "".join(f"<li>{rich(x)}</li>" for x in p["next"]),
             "spec_rows": "\n".join(
-                f'              <div class="spec__row"><dt class="label">{k}</dt><dd>{v}</dd></div>' for k, v in spec
+                f'              <div class="spec__row"><dt class="label">{esc(labels[k])}</dt><dd>{v}</dd></div>' for k, v in spec
             ),
             "next_slug": nxt["slug"],
             "next_title": esc(nxt["title"]),
         })
         out = work_dir / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        section = "02 /// Work" if p.get("featured") else "03 /// Lab"
+        section = "work" if p.get("featured") else "lab"
         out.write_text(page(
-            base, profile, root=root, title=f"{p['title']} - Harsh Bachun", tab_title=f"{p['title']} - {profile['short_name']}", description=p["summary"],
+            base, profile, labels, root=root, title=f"{p['title']} - {profile['name']}", tab_title=f"{p['title']} - {profile['short_name']}", description=p["summary"],
             canonical=f"{site_url}work/{p['slug']}/", kind="project", main=main, bar_docked="true",
-            bar_section=section, bar_page=p["title"], current="work" if p.get("featured") else "lab",
+            bar_section=bar_label(section), bar_page=p["title"], current=section,
         ), encoding="utf-8")
 
     # 404 (served at any path, so links use the site's absolute path)
     (SITE / "404.html").write_text(page(
-        base, profile, root=site_path, title="No signal - Harsh Bachun", tab_title=f"No signal - {profile['short_name']}", description="Page not found.",
-        canonical=site_url, kind="404", main=fill(read(TEMPLATES / "404.html"), {"root": site_path}),
-        bar_docked="true", bar_section="-- /// No signal", robots='<meta name="robots" content="noindex" />',
+        base, profile, labels, root=site_path, title=f"{labels['missing_nav']} - {profile['name']}", tab_title=f"{labels['missing_nav']} - {profile['short_name']}", description="Page not found.",
+        canonical=site_url, kind="404", main=fill(read(TEMPLATES / "404.html"), {**label_values(labels), "root": site_path}),
+        bar_docked="true", bar_section=f"-- /// {labels['missing_nav']}", robots='<meta name="robots" content="noindex" />',
     ), encoding="utf-8")
 
     # Sitemap

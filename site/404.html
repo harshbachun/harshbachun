@@ -224,11 +224,49 @@ max-width: 38rem;
 color: var(--text-dim);
 }
 .site-footer {
-padding-block: var(--s-6);
+padding-block: var(--s-8) var(--s-6);
+overflow: clip;
 color: var(--text-faint);
 }
-.site-footer .wrap {
-text-align: center;
+.site-footer__stage {
+display: grid;
+place-items: center;
+}
+.site-footer__stage > * {
+grid-area: 1 / 1;
+}
+.site-footer__year {
+color: rgb(181 204 238 / 0.25);
+font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+font-weight: 800;
+font-stretch: var(--wide);
+font-variant-numeric: tabular-nums;
+letter-spacing: -0.04em;
+line-height: 1;
+user-select: none;
+}
+.js .site-footer__year {
+opacity: 0;
+animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+animation-delay: 0s;
+}
+@keyframes footer-year {
+to { opacity: 1; }
+}
+.site-footer__name {
+position: relative;
+color: var(--text);
+font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+@media print, (forced-colors: active) {
+.site-footer__year {
+display: none;
+}
+.site-footer__name::after {
+content: " " attr(data-year);
+}
 }
 @media (min-width: 64rem) {
 .section__head {
@@ -335,6 +373,8 @@ var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 }
 .js .portrait__canvas {
 display: block;
+-webkit-user-select: none;
+user-select: none;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
@@ -1530,17 +1570,19 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
       <section class="nosignal wrap" data-section="-- /// No signal">
         <p class="label section__index">Error 404</p>
         <h1 class="nosignal__title">No signal.</h1>
-        <p>This page doesn't exist, or it moved. <a href="/harshbachun/">Return to the start</a>.</p>
+        <p>This page doesn&#x27;t exist, or it moved. <a href="/harshbachun/">Return to the start</a>.</p>
       </section>
 
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© 2027 Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© 2027 Harsh Bachun</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="2026">2027</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="2027">© Harsh Bachun</span>
       </div>
     </footer>
 
-    <script type="module" src="/harshbachun/assets/js/main.js?v=75623a90"></script>
+    <script type="module" src="/harshbachun/assets/js/main.js?v=95a08984"></script>
   </body>
 </html>

@@ -25,11 +25,11 @@
     {{head_extra}}
   </head>
   <body data-page="{{page_kind}}">
-    <a class="skip-link label" href="#main">Skip to content</a>
+    <a class="skip-link label" href="#main">{{t_skip_link}}</a>
 
     <header class="statusbar" data-docked="{{bar_docked}}" aria-label="Site status and navigation">
       <div class="wrap statusbar__inner">
-        <a class="statusbar__mark" href="{{root}}" aria-label="Harsh Bachun - home">Harsh Bachun</a>
+        <a class="statusbar__mark" href="{{root}}" aria-label="{{name}} - home">{{name}}</a>
         <span class="statusbar__section label" data-statusbar-section>{{bar_section}}</span>
         <nav class="statusbar__nav label" aria-label="Sections">
           <ol>
@@ -37,14 +37,14 @@
           </ol>
         </nav>
         <span class="statusbar__time label" data-telemetry="time-short">{{tz_label}}</span>
-        <a class="statusbar__menu key label" href="#menu" data-menu-open><span class="key__top">Index</span></a>
+        <a class="statusbar__menu key label" href="#menu" data-menu-open><span class="key__top">{{t_menu_open}}</span></a>
       </div>
       <div class="statusbar__progress" aria-hidden="true"></div>
     </header>
 
     <dialog class="menu" id="menu" aria-label="Section index">
       <div class="wrap menu__inner">
-        <a class="menu__close key label" href="#" data-menu-close><span class="key__top">Close</span></a>
+        <a class="menu__close key label" href="#" data-menu-close><span class="key__top">{{t_menu_close}}</span></a>
         <ol class="menu__list">
           {{menu_items}}
         </ol>
@@ -56,8 +56,10 @@
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© {{year}} Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© {{year}} {{name}}</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="{{last_year}}">{{year}}</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="{{year}}">© {{name}}</span>
       </div>
     </footer>
 

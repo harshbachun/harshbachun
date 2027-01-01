@@ -224,11 +224,49 @@ max-width: 38rem;
 color: var(--text-dim);
 }
 .site-footer {
-padding-block: var(--s-6);
+padding-block: var(--s-8) var(--s-6);
+overflow: clip;
 color: var(--text-faint);
 }
-.site-footer .wrap {
-text-align: center;
+.site-footer__stage {
+display: grid;
+place-items: center;
+}
+.site-footer__stage > * {
+grid-area: 1 / 1;
+}
+.site-footer__year {
+color: rgb(181 204 238 / 0.25);
+font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+font-weight: 800;
+font-stretch: var(--wide);
+font-variant-numeric: tabular-nums;
+letter-spacing: -0.04em;
+line-height: 1;
+user-select: none;
+}
+.js .site-footer__year {
+opacity: 0;
+animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+animation-delay: 0s;
+}
+@keyframes footer-year {
+to { opacity: 1; }
+}
+.site-footer__name {
+position: relative;
+color: var(--text);
+font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+@media print, (forced-colors: active) {
+.site-footer__year {
+display: none;
+}
+.site-footer__name::after {
+content: " " attr(data-year);
+}
 }
 @media (min-width: 64rem) {
 .section__head {
@@ -335,6 +373,8 @@ var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 }
 .js .portrait__canvas {
 display: block;
+-webkit-user-select: none;
+user-select: none;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
@@ -1564,7 +1604,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <ul><li><strong>Losing the connection lost the work.</strong> Each time the connection dropped, the app reloaded and any grade I hadn&#x27;t pushed was gone. Now the app stays on screen and keeps retrying, and unpushed grades are saved and come back.</li><li><strong>The frames weren&#x27;t good enough.</strong> Resolve&#x27;s PNG and TIFF exports turned out to be 8-bit, which can show banding when a grade is pushed hard. I switched to its DPX export, which keeps 10 bits per channel.</li></ul>
               </section>
               <section class="log__block" aria-labelledby="next">
-                <h2 class="label" id="next">What's next</h2>
+                <h2 class="label" id="next">What&#x27;s next</h2>
                 <ul><li>Install the latest version on the real tablet. So far it has only been tested on a virtual one.</li><li>Look into acting as a hardware control panel, which could bring back contrast and curves.</li></ul>
               </section>
             </div>
@@ -1588,11 +1628,13 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© 2027 Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© 2027 Harsh Bachun</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="2026">2027</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="2027">© Harsh Bachun</span>
       </div>
     </footer>
 
-    <script type="module" src="../../assets/js/main.js?v=75623a90"></script>
+    <script type="module" src="../../assets/js/main.js?v=95a08984"></script>
   </body>
 </html>

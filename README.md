@@ -9,6 +9,7 @@ Plain HTML, CSS and JavaScript, with no frameworks. A small Python script puts m
 ```
 python tools/build_site.py    # rebuild the pages
 python tools/serve.py         # preview at http://127.0.0.1:8781/
+                              # edit the texts at http://127.0.0.1:8781/edit/
 ```
 
 - Text and project details: `site/content/`

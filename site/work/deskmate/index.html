@@ -224,11 +224,49 @@ max-width: 38rem;
 color: var(--text-dim);
 }
 .site-footer {
-padding-block: var(--s-6);
+padding-block: var(--s-8) var(--s-6);
+overflow: clip;
 color: var(--text-faint);
 }
-.site-footer .wrap {
-text-align: center;
+.site-footer__stage {
+display: grid;
+place-items: center;
+}
+.site-footer__stage > * {
+grid-area: 1 / 1;
+}
+.site-footer__year {
+color: rgb(181 204 238 / 0.25);
+font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+font-weight: 800;
+font-stretch: var(--wide);
+font-variant-numeric: tabular-nums;
+letter-spacing: -0.04em;
+line-height: 1;
+user-select: none;
+}
+.js .site-footer__year {
+opacity: 0;
+animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+animation-delay: 0s;
+}
+@keyframes footer-year {
+to { opacity: 1; }
+}
+.site-footer__name {
+position: relative;
+color: var(--text);
+font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+@media print, (forced-colors: active) {
+.site-footer__year {
+display: none;
+}
+.site-footer__name::after {
+content: " " attr(data-year);
+}
 }
 @media (min-width: 64rem) {
 .section__head {
@@ -335,6 +373,8 @@ var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 }
 .js .portrait__canvas {
 display: block;
+-webkit-user-select: none;
+user-select: none;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
@@ -1564,7 +1604,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
                 <ul><li>The phone&#x27;s ADB connection dropped now and then. The agent now restarts ADB on its own after two failed rounds.</li><li>The exe isn&#x27;t code-signed, so Windows SmartScreen warns on first run. The README explains how to get past it.</li></ul>
               </section>
               <section class="log__block" aria-labelledby="next">
-                <h2 class="label" id="next">What's next</h2>
+                <h2 class="label" id="next">What&#x27;s next</h2>
                 <ul><li><strong>AI Agent Activity:</strong> a live view of my AI sub-agents at work, each with its own avatar, name and status, so it feels like watching a team. Still an idea I&#x27;m looking into.</li><li><strong>Currently Playing:</strong> the game I&#x27;m playing, taken from my Discord status, with its artwork and details. Still an idea I&#x27;m looking into.</li></ul>
               </section>
             </div>
@@ -1588,11 +1628,13 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© 2027 Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© 2027 Harsh Bachun</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="2026">2027</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="2027">© Harsh Bachun</span>
       </div>
     </footer>
 
-    <script type="module" src="../../assets/js/main.js?v=75623a90"></script>
+    <script type="module" src="../../assets/js/main.js?v=95a08984"></script>
   </body>
 </html>

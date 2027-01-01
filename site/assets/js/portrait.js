@@ -5,8 +5,9 @@
 // Interaction: characters are pushed away from the pointer and spring home
 // behind it; a press throws a shockwave. Physics from Bencho's "Particles"
 // (MIT, Copyright (c) 2026 Lorenzo Cabra; full text in the Portfolio branch's README), chosen over the original prototype's repel after
-// a side-by-side comparison. Mouse and pen only, so touch scrolling on phones
-// is never captured; nothing moves under reduced motion. When everything has
+// a side-by-side comparison. A finger pushes them too, and a tap throws the
+// shockwave; the touch listeners are passive, so the page always scrolls as
+// usual. Nothing moves under reduced motion. When everything has
 // settled, the loop parks.
 
 const RAMP = " .:-=+*#%@";
@@ -46,6 +47,8 @@ const SETTLE_SECONDS = 0.12; // from the rain's colour to its own, once landed
 // waveForce: the shockwave's peak kick before strength scaling.
 // Values tuned live by Harsh on 2026-12-12 (the tuning panel is gone).
 export const PHYSICS = { force: 60, reach: 14, pull: 0.05, damp: 0.84, waveR: 200, waveForce: 20 };
+// A tap's shockwave is full size from this portrait width up (px).
+const TAP_WIDTH = 600;
 
 // A CSS-style cubic-bezier as a lookup table (it runs for thousands of
 // characters a frame).
@@ -329,15 +332,17 @@ export async function initPortrait(figure) {
     else running = false;
   }
 
-  function shockwave(x, y) {
-    const S = 0.4 + (PHYSICS.force / 100) * 1.2;
+  // size: 1 for a mouse; smaller for a tap, to suit the smaller portrait.
+  function shockwave(x, y, size = 1) {
+    const S = (0.4 + (PHYSICS.force / 100) * 1.2) * size;
+    const reach = PHYSICS.waveR * size;
     for (const p of particles) {
       const dx = p.x - x;
       const dy = p.y - y;
       const dd = Math.hypot(dx, dy);
-      if (dd > PHYSICS.waveR || dd < 0.01) continue;
+      if (dd > reach || dd < 0.01) continue;
       if (p.resting) wake(p);
-      const f = (1 - dd / PHYSICS.waveR) * PHYSICS.waveForce * S;
+      const f = (1 - dd / reach) * PHYSICS.waveForce * S;
       p.vx += (dx / dd) * f;
       p.vy += (dy / dd) * f;
     }
@@ -458,6 +463,14 @@ export async function initPortrait(figure) {
     const y = e.clientY - r.top;
     return x >= 0 && y >= 0 && x <= r.width && y <= r.height ? { x, y } : null;
   };
+  const follow = (p) => {
+    if (!p) return release();
+    mouse.x = p.x;
+    mouse.y = p.y;
+    mouse.active = true;
+    mouse.moved = performance.now();
+    start();
+  };
   const release = () => {
     if (!mouse.active) return;
     mouse.active = false;
@@ -465,7 +478,7 @@ export async function initPortrait(figure) {
     start(); // it may be asleep: send everything home
   };
 
-  // Press: the shockwave. Mouse and pen only, never under reduced motion,
+  // Press: the shockwave. Mouse and pen (touch is below), never under reduced motion,
   // and not when pressing a link or control that happens to sit above it.
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch" || reducedMotion.matches) return;
@@ -477,23 +490,51 @@ export async function initPortrait(figure) {
   });
 
   document.addEventListener("pointermove", (e) => {
-    // Touch never repels (phones must scroll), and neither does anything
-    // under reduced motion: the portrait stays still. Read live, so changing
-    // the OS setting applies without a reload.
+    // Touch has its own listeners below. Under reduced motion the portrait
+    // stays still. Read live, so changing the OS setting applies without a
+    // reload.
     if (e.pointerType === "touch" || reducedMotion.matches) return;
-    const p = local(e);
-    if (!p) {
-      if (mouse.active) release();
-      return;
-    }
-    mouse.x = p.x;
-    mouse.y = p.y;
-    mouse.active = true;
-    mouse.moved = performance.now();
-    start();
+    follow(local(e));
   }, { passive: true });
 
-  document.documentElement.addEventListener("pointerleave", release);
+  document.documentElement.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "touch") release();
+  });
+
+  // Touch. Pointer events stop as soon as the browser starts scrolling; touch
+  // events carry on, so the portrait keeps reacting while the page scrolls.
+  let tap = null; // where and when a finger went down, until it moves away
+  document.addEventListener("touchstart", (e) => {
+    tap = null;
+    if (reducedMotion.matches) return;
+    if (e.touches.length > 1) return release(); // pinch zoom
+    const t = e.touches[0];
+    const p = local(t);
+    if (!p) return;
+    if (!e.target.closest?.("a, button, input, select, textarea, label")) {
+      tap = { x: t.clientX, y: t.clientY, at: performance.now() };
+    }
+    follow(p);
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (e) => {
+    if (reducedMotion.matches || e.touches.length > 1) return release();
+    const t = e.touches[0];
+    if (tap && Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > 10) tap = null;
+    follow(local(t));
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    const p = tap && performance.now() - tap.at < 300 ? local(e.changedTouches[0]) : null;
+    tap = null;
+    if (p) shockwave(p.x, p.y, Math.min(1, width / TAP_WIDTH));
+    release();
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", () => {
+    tap = null;
+    release();
+  }, { passive: true });
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => {

@@ -28,7 +28,7 @@ const BLUR = 4; // px
 const REACH = SIZE * 1.75;
 
 // Never items: no box of their own to move, or left alone on purpose.
-const SKIP = "[data-portrait], script, template, dialog, br, wbr, .visually-hidden";
+const SKIP = "[data-portrait], [data-year-from], script, template, dialog, br, wbr, .visually-hidden";
 
 // Elements that are one item, never opened up.
 const LEAF = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "A", "BUTTON", "IMG", "SVG", "CANVAS", "PRE", "FIGCAPTION", "LABEL", "INPUT", "TEXTAREA", "SELECT", "BLOCKQUOTE", "VIDEO", "PICTURE"]);

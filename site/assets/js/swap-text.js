@@ -17,10 +17,11 @@
 const DURATION = 200;
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 const STAGGER = 40;
-const BLUR = "4px";
+const BLUR = 4; // px
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-export function createSwapText(root) {
+// A slow, large swap (the footer's year) passes its own duration and blur.
+export function createSwapText(root, { duration = DURATION, blur = BLUR } = {}) {
   let text = root.textContent;
   root.textContent = "";
   root.classList.add("swap");
@@ -59,18 +60,18 @@ export function createSwapText(root) {
     el.animate(
       [
         { transform: from.transform === "none" ? "translateY(0)" : from.transform, opacity: from.opacity, filter: from.filter === "none" ? "blur(0)" : from.filter },
-        { transform: "translateY(-50%)", opacity: 0, filter: `blur(${BLUR})` },
+        { transform: "translateY(-50%)", opacity: 0, filter: `blur(${blur}px)` },
       ],
-      { duration: DURATION, delay, easing: EASE, fill: "forwards" }
+      { duration, delay, easing: EASE, fill: "forwards" }
     ).finished.then(() => el.remove(), () => {});
   };
   const enter = (el, delay) => {
     el.animate(
       [
-        { transform: "translateY(50%)", opacity: 0, filter: `blur(${BLUR})` },
+        { transform: "translateY(50%)", opacity: 0, filter: `blur(${blur}px)` },
         { transform: "translateY(0)", opacity: 1, filter: "blur(0)" },
       ],
-      { duration: DURATION, delay, easing: EASE, fill: "backwards" }
+      { duration, delay, easing: EASE, fill: "backwards" }
     );
   };
 
@@ -118,7 +119,7 @@ export function createSwapText(root) {
       } else {
         s.el.getAnimations().forEach((a) => a.cancel());
         fading.add(s.slot);
-        s.slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DURATION, easing: EASE, fill: "forwards" })
+        s.slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: EASE, fill: "forwards" })
           .finished.then(() => { s.slot.remove(); fading.delete(s.slot); }, () => {});
       }
     }
