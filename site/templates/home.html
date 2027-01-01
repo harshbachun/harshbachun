@@ -1,23 +1,22 @@
-      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// About">
+      <section class="hero wrap" id="top" aria-labelledby="hero-name" data-section="00 /// {{t_nav_about}}">
         <div class="hero__display">
           <figure class="portrait" style="{{portrait_size}}" data-portrait>
             <canvas class="portrait__canvas" role="img" aria-label="{{portrait_label}}"></canvas>
             <pre class="portrait__text" aria-label="{{portrait_label}}">{{portrait_desktop}}</pre>
           </figure>
         </div>
-        <h1 class="hero__name" id="hero-name">Harsh Bachun</h1>
+        <h1 class="hero__name" id="hero-name">{{name}}</h1>
         <p class="hero__intro">{{intro}}</p>
         <dl class="telemetry label" aria-label="Live status">
           <div class="telemetry__item"><dt>{{tz_label}}</dt><dd data-telemetry="time">UTC+4</dd></div>
-          <div class="telemetry__item"><dt>Learning</dt><dd>{{learning}}</dd></div>
         </dl>
       </section>
 
-      <section class="section" id="about" aria-labelledby="about-title" data-section="00 /// About">
+      <section class="section" id="about" aria-labelledby="about-title" data-section="00 /// {{t_nav_about}}">
         <div class="wrap">
           <header class="section__head">
-            <p class="section__index label">00 <span class="slashes" aria-hidden="true">///</span> About</p>
-            <h2 class="section__title" id="about-title">About</h2>
+            <p class="section__index label">00 <span class="slashes" aria-hidden="true">///</span> {{t_nav_about}}</p>
+            <h2 class="section__title" id="about-title">{{t_title_about}}</h2>
           </header>
           <div class="about">
             <div class="about__story">
@@ -30,11 +29,25 @@
         </div>
       </section>
 
-      <section class="section" id="work" aria-labelledby="work-title" data-section="01 /// Work">
+      <section class="section" id="experience" aria-labelledby="experience-title" data-section="01 /// {{t_nav_experience}}">
         <div class="wrap">
           <header class="section__head">
-            <p class="section__index label">01 <span class="slashes" aria-hidden="true">///</span> Work</p>
-            <h2 class="section__title" id="work-title">Selected work</h2>
+            <p class="section__index label">01 <span class="slashes" aria-hidden="true">///</span> {{t_nav_experience}}</p>
+            <h2 class="section__title" id="experience-title">{{t_title_experience}}</h2>
+          </header>
+{{experience_orgs}}
+          <h3 class="record__heading label">{{t_education}}</h3>
+          <ol class="record">
+{{experience_education}}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title" data-section="02 /// {{t_nav_work}}">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="section__index label">02 <span class="slashes" aria-hidden="true">///</span> {{t_nav_work}}</p>
+            <h2 class="section__title" id="work-title">{{t_title_work}}</h2>
           </header>
           <div class="readouts">
 {{work_items}}
@@ -42,12 +55,12 @@
         </div>
       </section>
 
-      <section class="section" id="lab" aria-labelledby="lab-title" data-section="02 /// Lab">
+      <section class="section" id="lab" aria-labelledby="lab-title" data-section="03 /// {{t_nav_lab}}">
         <div class="wrap">
           <header class="section__head">
-            <p class="section__index label">02 <span class="slashes" aria-hidden="true">///</span> Lab</p>
-            <h2 class="section__title" id="lab-title">Lab</h2>
-            <p class="section__lede">Experiments, study projects and smaller builds. Finished or not, they're all part of the record.</p>
+            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> {{t_nav_lab}}</p>
+            <h2 class="section__title" id="lab-title">{{t_title_lab}}</h2>
+            <p class="section__lede">{{t_lab_lede}}</p>
           </header>
           <div class="lab">
             <ol class="lab__list" data-lab-list>
@@ -66,40 +79,40 @@
         </div>
       </section>
 
-      <section class="section" id="contact" aria-labelledby="contact-title" data-section="03 /// Contact">
+      <section class="section" id="contact" aria-labelledby="contact-title" data-section="04 /// {{t_nav_contact}}">
         <div class="wrap">
           <header class="section__head">
-            <p class="section__index label">03 <span class="slashes" aria-hidden="true">///</span> Contact</p>
-            <h2 class="section__title" id="contact-title">Let's talk</h2>
+            <p class="section__index label">04 <span class="slashes" aria-hidden="true">///</span> {{t_nav_contact}}</p>
+            <h2 class="section__title" id="contact-title">{{t_title_contact}}</h2>
           </header>
           <p class="channel__invite">{{contact_invite}}</p>
           <dl class="channel__list">
             <div class="channel__row">
-              <dt class="label">Email</dt>
+              <dt class="label">{{t_email}}</dt>
               <dd>
                 <a class="channel__value" href="mailto:{{email}}">{{email_label}}</a>
-                <a class="channel__action key label" href="mailto:{{email}}"><span class="key__top">Mail me</span></a>
+                <a class="channel__action key label" href="mailto:{{email}}"><span class="key__top">{{t_mail_button}}</span></a>
               </dd>
             </div>
             <div class="channel__row">
-              <dt class="label">LinkedIn</dt>
+              <dt class="label">{{t_linkedin}}</dt>
               <dd>
                 <a class="channel__value" href="{{linkedin}}" rel="me noopener" target="_blank">{{linkedin_label}}</a>
-                <a class="channel__action key label" href="{{linkedin}}" rel="me noopener" target="_blank"><span class="key__top">Open ↗</span></a>
+                <a class="channel__action key label" href="{{linkedin}}" rel="me noopener" target="_blank"><span class="key__top">{{t_linkedin_button}}</span></a>
               </dd>
             </div>
             <div class="channel__row">
-              <dt class="label">GitHub</dt>
+              <dt class="label">{{t_github}}</dt>
               <dd>
                 <a class="channel__value" href="{{github}}" rel="me noopener" target="_blank">{{github_label}}</a>
-                <a class="channel__action key label" href="{{github}}" rel="me noopener" target="_blank"><span class="key__top">Open ↗</span></a>
+                <a class="channel__action key label" href="{{github}}" rel="me noopener" target="_blank"><span class="key__top">{{t_github_button}}</span></a>
               </dd>
             </div>
             <div class="channel__row">
-              <dt class="label">CV</dt>
+              <dt class="label">{{t_cv}}</dt>
               <dd>
-                <a class="channel__value" href="{{cv}}" download>Harsh Bachun - CV (PDF)</a>
-                <a class="channel__action key label" href="{{cv}}" download><span class="key__top">Download ↓</span></a>
+                <a class="channel__value" href="{{cv}}" download>{{t_cv_name}}</a>
+                <a class="channel__action key label" href="{{cv}}" download><span class="key__top">{{t_cv_button}}</span></a>
               </dd>
             </div>
           </dl>

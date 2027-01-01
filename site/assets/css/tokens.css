@@ -27,7 +27,7 @@
   --line-strong: #3a3b40;
   --text: #edebe6;
   --text-dim: #9a9893;
-  --text-faint: #6b6a66;
+  --text-faint: #7e7d78;  /* small labels: at least 4.5:1 on --bg and --surface */
   --signal: #0066ff;       /* large text, fills, UI only (≈4:1 on --bg) */
   --signal-text: #3385ff;  /* links and small text (≈5.5:1) */
   --signal-soft: #99c2ff;  /* highlighted text */

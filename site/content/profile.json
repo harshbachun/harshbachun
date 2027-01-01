@@ -3,25 +3,67 @@
   "site_url": "https://harshbachun.github.io/harshbachun/",
   "short_name": "Harsh B.",
   "title": "Harsh Bachun - Software engineering student",
-  "description": "Harsh Bachun is a software engineering student at the University of Mauritius who repurposes old electronics and builds custom software and apps.",
-  "intro": "Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps.",
+  "description": "Harsh Bachun is a software engineering student at the University of Mauritius building custom software and learning Python, HTML, CSS and SQL.",
+  "intro": "Software engineering student in Mauritius. I spend too many late nights designing custom software, usually leaving some poor device doing a job it never applied for.",
   "portrait_label": "ASCII-art self-portrait of Harsh at his DJ decks, drawn in text characters.",
   "telemetry": {
     "timezone": "Indian/Mauritius",
-    "tz_label": "MRU",
-    "learning": "SQL"
+    "tz_label": "MRU"
   },
   "about": {
     "paragraphs": [
-      "I'm a software engineering student who likes giving devices a second life. A TV box, an Android tablet and the screen in a friend's car have all become something they weren't sold as.",
-      "Most of my projects start with something I want to use myself, and I learn the fundamentals as I build. Away from the screen I DJ, follow motorsport and play more games than I should."
+      "I'm studying **Software Engineering** at the ***University of Mauritius***, mostly because I like building things and solving real-life problems instead of waiting for someone else to do it.",
+      "Most of my projects start because I want something that doesn't quite exist, or because I'm too stubborn to use the normal version. I'm still learning, so things break, I fix them, and I pretend that was the plan.",
+      "Away from assignments, I'm DJing, watching motorsport or playing more games than I should."
     ],
     "readout": [
       ["Based in", "Mauritius", "flag-mu"],
       ["Studying", "BSc (Hons) Software Engineering, University of Mauritius"],
       ["Learning", "Python · HTML · CSS · SQL"],
-      ["Drawn to", "Old electronics · custom apps · car interfaces"],
-      ["Off-screen", "DJing · motorsport · gaming"]
+      ["Also found", "DJing · watching motorsport · gaming"]
+    ]
+  },
+  "experience": {
+    "logos": {
+      "University of Mauritius": "assets/img/orgs/university-of-mauritius.svg",
+      "Sookdeo Bissoondoyal State College": "assets/img/orgs/sookdeo-bissoondoyal-state-college.svg",
+      "JA Mascareignes": "assets/img/orgs/ja-mascareignes.svg"
+    },
+    "roles": [
+      {"when": "Aug 2026", "title": "DJ, \"Welcome to the Jungle\"", "where": "University of Mauritius",
+       "note": [
+          "Chosen to perform live at the University of Mauritius student DJ showcase, welcoming new students to a full Paul Octave Wiehe Auditorium.",
+          "Planned and prepared my own set, from the music selection to the live performance.",
+          "Worked with the other DJs on the lineup to create an engaging atmosphere for the audience."
+        ]},
+      {"when": "Mar - Oct 2025", "title": "Founder and Media Crew Director", "where": "Sookdeo Bissoondoyal State College",
+       "note": [
+          "Founded the college's media crew and directed a team of 21 student photographers, videographers and editors.",
+          "Planned the coverage of more than 10 college events, including sports events, ceremonies, cultural events, talks and competitions.",
+          "Trained members in camera work, event coverage, social media posting and teamwork.",
+          "Introduced an approval step, reviewing final versions before they were posted on the college's Instagram and Facebook pages.",
+          "Helped grow the college's social media following from around 800 to more than 1,300, with the crew's work recognised and praised by the rector and staff."
+        ]},
+      {"when": "Mar - Dec 2024", "title": "Co-founder and Product Manager, Team AquaGlow", "where": "JA Mascareignes",
+       "note": [
+          "Co-founded Team AquaGlow for the Company of the Year (COY) 2024 programme and served as its product manager, leading product planning, testing and the build.",
+          "Designed a solar-powered water purification bottle that combines UV technology with carbon filtration, and built a working prototype with the team.",
+          "Contributed to the branding and the commercial video as the team took its first pre-orders.",
+          "Won the national finals, then represented Mauritius against more than 10 teams at the African regional finals, hosted in Mauritius for the first time."
+        ],
+       "result": "2nd place, African regional finals"},
+      {"when": "2024 - 2025", "title": "Prefect", "where": "Sookdeo Bissoondoyal State College",
+       "note": [
+          "Elected by fellow students, setting an example in conduct, academic commitment and professionalism.",
+          "Represented students' concerns to the administration, strengthening communication between the two.",
+          "Supported and guided younger students.",
+          "Assisted students and guests during major school events and official functions."
+        ]}
+    ],
+    "education": [
+      {"when": "2026 - now", "title": "BSc (Hons) Software Engineering", "where": "University of Mauritius"},
+      {"when": "2024 - 2025", "title": "Cambridge A Level (HSC)", "where": "Sookdeo Bissoondoyal State College"},
+      {"when": "2021 - 2023", "title": "Cambridge O Level (SC)", "where": "Sookdeo Bissoondoyal State College"}
     ]
   },
   "contact": {

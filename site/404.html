@@ -11,16 +11,16 @@
     <meta property="og:title" content="No signal - Harsh Bachun" />
     <meta property="og:description" content="Page not found." />
     <meta property="og:url" content="https://harshbachun.github.io/harshbachun/" />
-    <meta property="og:image" content="https://harshbachun.github.io/harshbachun/assets/img/link-preview.png" />
+    <meta property="og:image" content="https://harshbachun.github.io/harshbachun/assets/img/link-preview.png?v=5064f2ec" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Harsh Bachun. Software engineering student at the University of Mauritius. Repurposing old electronics and building custom software and apps." />
+    <meta property="og:image:alt" content="Harsh Bachun. Software engineering student in Mauritius. I spend too many late nights designing custom software, usually leaving some poor device doing a job it never applied for." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <link rel="preload" href="/harshbachun/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/harshbachun/assets/fonts/archivo-latin-var.woff2?v=22248c51" as="font" type="font/woff2" crossorigin />
     <style>@font-face {
 font-family: "Archivo";
-src: url("/harshbachun/assets/fonts/archivo-latin-var.woff2") format("woff2");
+src: url("/harshbachun/assets/fonts/archivo-latin-var.woff2?v=22248c51") format("woff2");
 font-weight: 400 800;
 font-stretch: 100% 125%;
 font-style: normal;
@@ -28,7 +28,7 @@ font-display: swap;
 }
 @font-face {
 font-family: "JetBrains Mono";
-src: url("/harshbachun/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+src: url("/harshbachun/assets/fonts/jetbrains-mono-latin-var.woff2?v=fd662cfa") format("woff2");
 font-weight: 400 700;
 font-style: normal;
 font-display: swap;
@@ -41,7 +41,7 @@ color-scheme: dark;
 --line-strong: #3a3b40;
 --text: #edebe6;
 --text-dim: #9a9893;
---text-faint: #6b6a66;
+--text-faint: #7e7d78;
 --signal: #0066ff;
 --signal-text: #3385ff;
 --signal-soft: #99c2ff;
@@ -224,11 +224,49 @@ max-width: 38rem;
 color: var(--text-dim);
 }
 .site-footer {
-padding-block: var(--s-6);
+padding-block: var(--s-8) var(--s-6);
+overflow: clip;
 color: var(--text-faint);
 }
-.site-footer .wrap {
-text-align: center;
+.site-footer__stage {
+display: grid;
+place-items: center;
+}
+.site-footer__stage > * {
+grid-area: 1 / 1;
+}
+.site-footer__year {
+color: rgb(181 204 238 / 0.25);
+font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+font-weight: 800;
+font-stretch: var(--wide);
+font-variant-numeric: tabular-nums;
+letter-spacing: -0.04em;
+line-height: 1;
+user-select: none;
+}
+.js .site-footer__year {
+opacity: 0;
+animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+animation-delay: 0s;
+}
+@keyframes footer-year {
+to { opacity: 1; }
+}
+.site-footer__name {
+position: relative;
+color: var(--text);
+font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+@media print, (forced-colors: active) {
+.site-footer__year {
+display: none;
+}
+.site-footer__name::after {
+content: " " attr(data-year);
+}
 }
 @media (min-width: 64rem) {
 .section__head {
@@ -316,7 +354,7 @@ margin: 0;
 font-family: var(--font-mono);
 font-size: clamp(2.5px, 0.44vw, 6.5px);
 line-height: 1.1;
-color: var(--text-dim);
+color: #7196b2;
 white-space: pre;
 overflow: hidden;
 }
@@ -335,6 +373,8 @@ var(--portrait-h) * 1svh / (var(--rows) * 1.1),
 }
 .js .portrait__canvas {
 display: block;
+-webkit-user-select: none;
+user-select: none;
 width: calc(var(--cols) * 0.6 * var(--portrait-fs));
 height: calc(var(--rows) * 1.1 * var(--portrait-fs));
 }
@@ -440,12 +480,17 @@ gap: var(--s-4);
 display: none;
 }
 }
-@container (max-width: 24.3rem) {
+@container (max-width: 26rem) {
 .statusbar__inner {
 gap: var(--s-3);
 }
 .statusbar__mark {
 font-size: 0.8125rem;
+}
+}
+@container (max-width: 23.9rem) {
+.statusbar .slashes {
+display: none;
 }
 }
 @container (max-width: 22.49rem) {
@@ -722,7 +767,7 @@ gap: var(--s-4);
 grid-area: status;
 justify-self: end;
 }
-@container (max-width: 14rem) {
+@container (max-width: 15.5rem) {
 .lab__row {
 grid-template-columns: minmax(0, 1fr);
 grid-template-areas: "num" "title" "meta" "status";
@@ -799,6 +844,202 @@ font-size: var(--fs-small);
 line-height: 1.5;
 }
 }
+.record {
+container-type: inline-size;
+border-bottom: 1px solid var(--line);
+}
+.record__heading {
+margin-top: var(--s-8);
+margin-bottom: var(--s-4);
+color: var(--signal-text);
+}
+.record__row {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: var(--s-1) var(--s-6);
+padding-block: var(--s-4);
+border-top: 1px solid var(--line);
+}
+.record__when {
+color: var(--text-faint);
+}
+.record__title {
+margin: 0;
+font-size: 1.25rem;
+font-weight: 650;
+font-stretch: 112%;
+line-height: 1.35;
+}
+.record__note {
+max-width: 34rem;
+color: var(--text-dim);
+}
+.record__result {
+margin-top: var(--s-3);
+}
+.record__result .status {
+white-space: normal;
+}
+.record__where {
+color: var(--text-dim);
+font-size: var(--fs-small);
+}
+@container (min-width: 44rem) {
+.record__row {
+grid-template-columns: 10.75rem minmax(0, 1fr) 17rem;
+align-items: baseline;
+}
+.record__details {
+grid-column: 2;
+}
+}
+.org {
+container-type: inline-size;
+}
+.org__menu {
+display: none;
+position: relative;
+isolation: isolate;
+margin-inline: calc(var(--s-4) * -1);
+padding-block: var(--s-4);
+}
+.org__highlight {
+position: absolute;
+z-index: -1;
+inset: 0 0 auto;
+border-radius: 10px;
+background: rgb(237 235 230 / 0.08);
+opacity: 0;
+transition: opacity 200ms ease;
+}
+.org__highlight.is-on { opacity: 1; }
+.org__tab {
+display: flex;
+align-items: center;
+width: 100%;
+min-height: 2.75rem;
+padding: var(--s-2) var(--s-4);
+border: 0;
+border-radius: 10px;
+background: none;
+color: var(--text-dim);
+font: inherit;
+font-size: var(--fs-small);
+font-weight: 550;
+line-height: 1.35;
+text-align: left;
+cursor: pointer;
+transition: color 200ms ease;
+}
+.org__tab.is-lit { color: var(--text); }
+.org__tab[aria-selected="true"] { color: var(--signal-text); font-weight: 750; }
+@media (forced-colors: active) {
+.org__tab[aria-selected="true"] { text-decoration: underline; }
+}
+.org__panels {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+}
+.org__panel {
+padding-block: var(--s-5);
+}
+.org__panel + .org__panel { border-top: 1px solid var(--line); }
+.org__name {
+margin-bottom: var(--s-4);
+color: var(--text-dim);
+font-size: var(--fs-body);
+font-weight: 550;
+}
+.org__logo {
+float: right;
+width: 7rem;
+height: 7rem;
+margin: 0 0 var(--s-3) var(--s-4);
+}
+.org__logo img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+.org__role + .org__role { margin-top: var(--s-6); }
+.org__points li {
+position: relative;
+padding-left: 1.15em;
+}
+.org__points li + li { margin-top: var(--s-2); }
+.org__points li::before {
+content: "";
+position: absolute;
+left: 0;
+top: calc(0.5lh - 0.2em);
+width: 0.4em;
+height: 0.4em;
+border: 1.5px solid var(--signal-text);
+border-radius: 50%;
+}
+.org__title {
+margin-block: var(--s-1) var(--s-2);
+font-size: var(--fs-h3);
+font-weight: 650;
+font-stretch: 112%;
+line-height: 1.15;
+}
+@media screen {
+.js:not(.orgs-failed) .org__menu { display: block; }
+.js:not(.orgs-failed) .org__panel {
+grid-area: 1 / 1;
+border-top: 0;
+opacity: 0;
+filter: blur(8px);
+translate: 0 1.5rem;
+visibility: hidden;
+transition: opacity 160ms ease-out, filter 160ms ease-out, translate 200ms var(--ease-out), visibility 0s 200ms;
+}
+.js:not(.orgs-failed) .org__panel.is-above { translate: 0 -1.5rem; }
+.js:not(.orgs-failed) .org__panel.is-active {
+opacity: 1;
+filter: none;
+translate: none;
+visibility: visible;
+transition: opacity 320ms ease-out 90ms, filter 320ms ease-out 90ms, translate 480ms var(--ease-out) 90ms, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+.js:not(.orgs-failed) .org__panel { translate: none !important; }
+}
+.js:not(.orgs-failed) .org__name {
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+}
+}
+.js:not(.orgs-failed) .org__panels { border-top: 1px solid var(--line); }
+@container (min-width: 44rem) {
+.js:not(.orgs-failed) .org__split {
+display: grid;
+grid-template-columns: 17.25rem minmax(0, 1fr);
+column-gap: var(--s-5);
+}
+.js:not(.orgs-failed) .org__menu { margin-right: 0; padding-block: var(--s-5); }
+.js:not(.orgs-failed) .org__panels {
+padding-left: var(--s-6);
+border-top: 0;
+border-left: 1px solid var(--line);
+}
+.org__panel { padding-block: var(--s-6); }
+.org__logo {
+width: 13rem;
+height: 13rem;
+margin-left: var(--s-6);
+}
+}
+@media print {
+.js .org__panels { padding: 0 !important; border: 0 !important; }
+.js .org__split { display: block !important; }
+}
 .about {
 display: grid;
 grid-template-columns: minmax(0, 1fr);
@@ -812,6 +1053,9 @@ max-width: 36rem;
 .about__story p + p {
 margin-top: var(--s-5);
 color: var(--text-dim);
+}
+.about__accent {
+color: var(--signal-text);
 }
 .spec {
 container-type: inline-size;
@@ -1047,7 +1291,7 @@ letter-spacing: -0.035em;
 .nosignal a {
 color: var(--signal-text);
 }
-.reveal-pending :is(.section__head, .readout, .lab__row, .about__story, .spec__row, .channel__invite, .channel__row) {
+.reveal-pending :is(.section__head, .readout, .lab__row, .org, .record__row, .record__heading, .about__story, .spec__row, .channel__invite, .channel__row) {
 opacity: 0;
 transform: translateY(12px);
 }
@@ -1070,8 +1314,122 @@ transition: opacity 200ms var(--ease-out);
 }
 }
 @media print {
+@page { margin: 14mm; }
+:root {
+color-scheme: light;
+--bg: #fff;
+--surface: #fff;
+--line: #ccc;
+--line-strong: #888;
+--text: #111;
+--text-dim: #333;
+--text-faint: #555;
+--signal-text: #0047b3;
+--signal-soft: #0047b3;
+--gutter: 0px;
+--fs-body: 10.5pt;
+--fs-label: 8pt;
+--fs-small: 9pt;
+--fs-lead: 11.5pt;
+--fs-h3: 15pt;
+--fs-h2: 20pt;
+--fs-display: 32pt;
+}
+.skip-link,
+.statusbar,
+.scroll-fade,
+.dev-cursor,
+.dev-cursor-tag,
+.menu,
+.portrait,
+.telemetry,
+.lab__preview,
+.readout__link,
+.channel__action,
+.project-head__back,
+.project-next {
+display: none !important;
+}
+main * {
+scale: none !important;
+filter: none !important;
+}
 .reveal-ready [data-reveal],
-.reveal-pending :is(.section__head, .readout, .lab__row, .about__story, .spec__row, .channel__invite, .channel__row) { opacity: 1; transform: none; }
+.reveal-pending :is(.section__head, .readout, .lab__row, .org, .record__row, .record__heading, .about__story, .spec__row, .channel__invite, .channel__row) {
+opacity: 1;
+transform: none;
+}
+.hero {
+min-height: 0;
+padding-block: 0 6mm;
+}
+.hero__name {
+margin: 0;
+align-self: flex-start;
+font-size: var(--fs-display);
+-webkit-text-stroke: 0;
+}
+.hero__intro {
+margin: 4mm 0 0;
+text-align: left;
+}
+.section { padding-block: 5mm; }
+.section__head { gap: 1.5mm; margin-bottom: 4mm; }
+.readouts { gap: 4mm; }
+.readout {
+grid-template-columns: 42mm minmax(0, 1fr);
+gap: 6mm;
+align-items: start;
+}
+.readout__title { margin-top: 1.5mm; }
+.readout__summary { margin-top: 1.5mm; }
+.readout__stack { margin-top: 2mm; }
+.org__panel { padding-block: 3mm; break-inside: avoid; }
+.org__name { margin-bottom: 1.5mm; }
+.org__logo { width: 18mm; height: 18mm; margin: 0; padding: 1.5mm; border-radius: 2mm; background: #0b0b0c; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.org__role + .org__role { margin-top: 3mm; }
+.org__title { margin-block: 0 0.5mm; font-size: 12pt; }
+.record__heading { margin-block: 5mm 2mm; break-after: avoid; }
+.record__row {
+grid-template-columns: 24mm minmax(0, 1fr) 62mm;
+align-items: baseline;
+padding-block: 1.5mm;
+break-inside: avoid;
+}
+.record__heading + .record { break-inside: avoid; }
+.record__details { grid-column: 2; }
+.record__title { font-size: 12pt; }
+.record__result { margin-top: 1mm; }
+.lab__row {
+grid-template-columns: 2.5rem minmax(0, 1fr) auto 30mm;
+grid-template-areas: "num title meta status";
+padding-block: 1.5mm;
+}
+.lab__title { font-size: 12pt; }
+.about { gap: 5mm; }
+.about__story p + p { margin-top: 3mm; }
+.spec__row,
+.channel__row { padding-block: 2mm; }
+.channel__row { grid-template-columns: 9rem minmax(0, 1fr); }
+.channel__row dt { grid-column: auto; }
+.channel__list { margin-top: 3mm; }
+.channel__value { font-size: 11pt; }
+.project-head { padding-block: 0 6mm; }
+.project-head__summary { margin-top: 4mm; }
+.project-media { max-width: 120mm; }
+.project-body { gap: 7mm; padding-block: 7mm 0; }
+.log__block + .log__block { margin-top: 5mm; }
+.log__block p,
+.log__block li { max-width: none; }
+.readout,
+.lab__row,
+.spec__row,
+.channel__row,
+.project-media,
+.log__block li { break-inside: avoid; }
+.section__head,
+.log__block h2 { break-after: avoid; }
+.site-footer { padding-block: 5mm 0; }
 }
 .swap {
 display: inline-flex;
@@ -1147,15 +1505,30 @@ opacity: var(--scroll-fade-top, 0);
 top: var(--bar-h);
 }
 .scroll-fade--bottom {
-bottom: 0;
+bottom: -1px;
 background: linear-gradient(to top, var(--bg), transparent);
 opacity: var(--scroll-fade-bottom, 0);
+}
+.scroll-fade.scroll-fade--blur {
+height: calc(var(--scroll-fade-size, 48px) * 1.5);
+background: none;
+-webkit-backdrop-filter: blur(var(--scroll-fade-blur, 4px));
+backdrop-filter: blur(var(--scroll-fade-blur, 4px));
+}
+.scroll-fade--blur.scroll-fade--top {
+-webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.scroll-fade--blur.scroll-fade--bottom {
+-webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+mask-image: linear-gradient(to top, #000 40%, transparent);
 }
 .scroll-fade-easing .scroll-fade {
 transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }</style>
-    <link rel="icon" href="/harshbachun/assets/img/favicon.svg" type="image/svg+xml" />
-    <script>/* Hide reveal targets and the plain portrait from first paint; if their scripts haven't taken over in 3s, show both. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("reveal-ready"))c.remove("reveal-pending");if(!c.contains("portrait-ready"))c.add("portrait-failed")},3000);</script>
+    <link rel="icon" href="/harshbachun/assets/img/favicon.svg?v=a6227dd0" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/harshbachun/assets/img/apple-touch-icon.png?v=a2433e6b" />
+    <script>/* Hide reveal targets, the plain portrait and all but one organisation from first paint; if their scripts haven't taken over in 3s, show them. */document.documentElement.classList.add("js","reveal-pending");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("reveal-ready"))c.remove("reveal-pending");if(!c.contains("portrait-ready"))c.add("portrait-failed");if(!c.contains("orgs-ready"))c.add("orgs-failed")},3000);</script>
     
   </head>
   <body data-page="404">
@@ -1168,6 +1541,7 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
         <nav class="statusbar__nav label" aria-label="Sections">
           <ol>
             <li><a href="/harshbachun/#about" data-nav="about">About</a></li>
+            <li><a href="/harshbachun/#experience" data-nav="experience">Experience</a></li>
             <li><a href="/harshbachun/#work" data-nav="work">Work</a></li>
             <li><a href="/harshbachun/#lab" data-nav="lab">Lab</a></li>
             <li><a href="/harshbachun/#contact" data-nav="contact">Contact</a></li>
@@ -1184,9 +1558,10 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
         <a class="menu__close key label" href="#" data-menu-close><span class="key__top">Close</span></a>
         <ol class="menu__list">
           <li><a href="/harshbachun/#about" data-menu-link><span class="label">00</span>About</a></li>
-          <li><a href="/harshbachun/#work" data-menu-link><span class="label">01</span>Work</a></li>
-          <li><a href="/harshbachun/#lab" data-menu-link><span class="label">02</span>Lab</a></li>
-          <li><a href="/harshbachun/#contact" data-menu-link><span class="label">03</span>Contact</a></li>
+          <li><a href="/harshbachun/#experience" data-menu-link><span class="label">01</span>Experience</a></li>
+          <li><a href="/harshbachun/#work" data-menu-link><span class="label">02</span>Work</a></li>
+          <li><a href="/harshbachun/#lab" data-menu-link><span class="label">03</span>Lab</a></li>
+          <li><a href="/harshbachun/#contact" data-menu-link><span class="label">04</span>Contact</a></li>
         </ol>
       </div>
     </dialog>
@@ -1195,17 +1570,19 @@ transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
       <section class="nosignal wrap" data-section="-- /// No signal">
         <p class="label section__index">Error 404</p>
         <h1 class="nosignal__title">No signal.</h1>
-        <p>This page doesn't exist, or it moved. <a href="/harshbachun/">Return to the start</a>.</p>
+        <p>This page doesn&#x27;t exist, or it moved. <a href="/harshbachun/">Return to the start</a>.</p>
       </section>
 
     </main>
 
     <footer class="site-footer">
-      <div class="wrap label">
-        <span>© 2026 Harsh Bachun</span>
+      <div class="wrap site-footer__stage">
+        <span class="visually-hidden">© 2027 Harsh Bachun</span>
+        <span class="site-footer__year" aria-hidden="true" data-year-from="2026">2027</span>
+        <span class="site-footer__name label" aria-hidden="true" data-year="2027">© Harsh Bachun</span>
       </div>
     </footer>
 
-    <script type="module" src="/harshbachun/assets/js/main.js"></script>
+    <script type="module" src="/harshbachun/assets/js/main.js?v=95a08984"></script>
   </body>
 </html>

@@ -59,12 +59,60 @@
 }
 
 .site-footer {
-  padding-block: var(--s-6);
+  padding-block: var(--s-8) var(--s-6);
+  overflow: clip; /* the year's new digit rises from below: it mustn't lengthen the page */
   color: var(--text-faint);
 }
 
-.site-footer .wrap {
-  text-align: center;
+/* The year, large and faint, with the name solid in front of its middle.
+   Size, colour and timing (footer-year.js) set by Harsh on a slider page, 2027-01-01. */
+.site-footer__stage {
+  display: grid;
+  place-items: center;
+}
+
+.site-footer__stage > * {
+  grid-area: 1 / 1;
+}
+
+.site-footer__year {
+  color: rgb(181 204 238 / 0.25);
+  font-size: clamp(1.6rem, 11.6vw, 9.6rem);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Held back until footer-year.js has put last year in, so the number never
+   jumps. If the script doesn't run, it appears by itself. */
+.js .site-footer__year {
+  opacity: 0;
+  animation: footer-year 0.6s 3s forwards;
+}
+.js .site-footer__year.is-ready {
+  animation-delay: 0s;
+}
+@keyframes footer-year {
+  to { opacity: 1; }
+}
+
+.site-footer__name {
+  position: relative;
+  color: var(--text);
+  font-size: clamp(var(--fs-label), 1.3vw, 1.125rem);
+}
+
+/* High contrast and print: no number behind the name; the year follows it. */
+@media print, (forced-colors: active) {
+  .site-footer__year {
+    display: none;
+  }
+  .site-footer__name::after {
+    content: " " attr(data-year);
+  }
 }
 
 @media (min-width: 64rem) {

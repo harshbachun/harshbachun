@@ -6,7 +6,7 @@ function meta(name) {
 
 export async function initTelemetry() {
   // Without the swap animation the clock still runs; its text just changes.
-  const { createSwapText } = await import("./swap-text.js").catch(() => ({
+  const { createSwapText } = await import("./swap-text.js" + new URL(import.meta.url).search).catch(() => ({
     createSwapText: (el) => (text) => { el.textContent = text; },
   }));
   const timeZone = meta("hb:timezone") || "Indian/Mauritius";

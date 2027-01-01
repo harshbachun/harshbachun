@@ -1,8 +1,9 @@
 // Entry point. Each feature is optional: the page works fully without JavaScript.
 // Every feature loads and starts on its own, so if one file fails to load or
 // throws, the others still run and its part of the page falls back to plain HTML.
+const version = new URL(import.meta.url).search; // the build's ?v= code, passed on so files never mix
 const start = (file, run, fallback) =>
-  import(file).then(run).catch((error) => {
+  import(file + version).then(run).catch((error) => {
     console.error(`${file} didn't start:`, error);
     fallback?.();
   });
@@ -13,6 +14,12 @@ start("./scroll-fade.js", (m) => m.initScrollFade());
 start("./telemetry.js", (m) => m.initTelemetry());
 start("./reveal.js", (m) => m.initReveal(), () => root.classList.remove("reveal-pending", "reveal-ready"));
 start("./dev-cursor.js", (m) => m.initDevCursor("Harsh B"));
+
+const footerYear = document.querySelector("[data-year-from]");
+if (footerYear) start("./footer-year.js", (m) => m.initFooterYear(footerYear), () => footerYear.classList.add("is-ready"));
+
+const orgs = document.querySelector("[data-orgs]");
+if (orgs) start("./orgs.js", (m) => m.initOrgs(orgs), () => root.classList.add("orgs-failed"));
 
 const portrait = document.querySelector("[data-portrait]");
 if (portrait) {

@@ -27,6 +27,9 @@ const SHRINK = 0.03;
 const BLUR = 4; // px
 const REACH = SIZE * 1.75;
 
+// Never items: no box of their own to move, or left alone on purpose.
+const SKIP = "[data-portrait], [data-year-from], script, template, dialog, br, wbr, .visually-hidden";
+
 // Elements that are one item, never opened up.
 const LEAF = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "A", "BUTTON", "IMG", "SVG", "CANVAS", "PRE", "FIGCAPTION", "LABEL", "INPUT", "TEXTAREA", "SELECT", "BLOCKQUOTE", "VIDEO", "PICTURE"]);
 
@@ -40,8 +43,15 @@ function isBlock(el) {
 // the fade can sensibly reach) are left alone, and so is the hero portrait.
 function collect(el, out) {
   for (const child of el.children) {
-    if (child.matches("[data-portrait], script, template, dialog, .visually-hidden")) continue;
-    if (!isBlock(child)) continue;
+    if (child.matches(SKIP)) continue;
+    if (!isBlock(child)) {
+      // A link or button beside blocks is an item too. "contents" has no box
+      // of its own (a contact row's value and button), so it's opened up.
+      const d = getComputedStyle(child).display;
+      if (d === "contents") collect(child, out);
+      else if (d !== "none") out.push(child);
+      continue;
+    }
     const blocks = [...child.children].filter(isBlock);
     // A wrapper with even one block inside (a section's .wrap) is opened too.
     // An element with its own text (a row of words and a flag) is one item.
@@ -55,15 +65,23 @@ function collect(el, out) {
 export function initScrollFade() {
   const root = document.documentElement;
   const bar = document.querySelector(".statusbar");
-  const main = document.querySelector("main");
+  const areas = document.querySelectorAll("main, .site-footer");
   const top = document.createElement("div");
   const bottom = document.createElement("div");
   top.className = "scroll-fade scroll-fade--top";
   bottom.className = "scroll-fade scroll-fade--bottom";
   top.setAttribute("aria-hidden", "true");
   bottom.setAttribute("aria-hidden", "true");
+  // A blur strip under each fade. Items blur by their centre, so a picture or
+  // a long paragraph would cross the edge sharp; the strip blurs whatever is there.
+  const strips = [top, bottom].map((edge) => {
+    const strip = edge.cloneNode();
+    strip.classList.add("scroll-fade--blur");
+    return strip;
+  });
+  root.style.setProperty("--scroll-fade-blur", `${BLUR}px`);
   // After the status bar, so its docked state can place the top fade below it.
-  (bar || document.body.firstElementChild).after(top, bottom);
+  (bar || document.body.firstElementChild).after(...strips, top, bottom);
   root.style.setProperty("--scroll-fade-size", `${SIZE}px`);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,9 +93,8 @@ export function initScrollFade() {
   // the last values written (so unchanged items cost nothing).
   let items = [];
   const measure = () => {
-    if (!main) return;
     const els = [];
-    collect(main, els);
+    for (const area of areas) collect(area, els);
     const y = window.scrollY;
     const maxH = window.innerHeight * 0.6;
     const next = [];
@@ -132,7 +149,9 @@ export function initScrollFade() {
       const off = c + it.half < topEdge || c - it.half > vh;
       const p = off ? 0 : Math.max(pTop, pBot);
       const s = still ? 1 : +(1 - SHRINK * p).toFixed(4);
-      const bl = it.ownFilter ? 0 : +(BLUR * p).toFixed(2);
+      // Taller than both reaches: only the strip blurs it, at the edge, so a
+      // picture isn't blurred whole while half of it is still in view.
+      const bl = it.ownFilter || it.half > REACH ? 0 : +(BLUR * p).toFixed(2);
       if (s !== it.s) {
         it.el.style.scale = s === 1 ? "" : String(s);
         it.s = s;
